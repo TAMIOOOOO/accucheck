@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Accucheck Diagnostic Clinic</title>
+
+    <link rel="icon" type="image/png" href="images/logo-small.png">
+
+    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="stylesheet" href="css/dashboard.css?v=20">
+    <link rel="stylesheet" href="css/queue.css?v=58">
+
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <button
+                class="sidebar-close-toggle"
+                id="sidebarCloseToggle"
+                type="button"
+                aria-label="Close menu"
+                aria-controls="sidebar"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+
+            <div class="sidebar-brand">
+                <img src="images/logo-small.png" alt="Accucheck logo" class="sidebar-logo">
+                <span class="sidebar-brand__text">ACCUCHECK</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <img src="images/dashboardico.png" alt="" class="nav-icon">
+                    <span>Dashboard</span>
+                </a>
+                <a href="patients.html" class="nav-link">
+                    <img src="images/patientico.png" alt="" class="nav-icon">
+                    <span>Patients</span>
+                </a>
+                <a href="queue.html" class="nav-link active">
+                    <img src="images/listico.png" alt="" class="nav-icon">
+                    <span>Queue</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <img src="images/scheduleico.png" alt="" class="nav-icon">
+                    <span>Schedule</span>
+                </a>
+            </nav>
+
+            <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+
+                <div class="topbar-heading">
+                    <h1 class="topbar-title">Queue</h1>
+                </div>
+
+                <div class="topbar-user">Dr. Angelita Soberano</div>
+            </header>
+
+            <main class="content">
+
+                <div class="content-header">
+                    <div></div>
+                </div>
+
+                <div class="queue-board">
+
+                    <div class="queue-column queue-column--main">
+                        <div class="queue-column__title">
+                            <span class="icon icon--addqueue"></span>
+                            Waiting &amp; In Progress
+                        </div>
+                        <div class="queue-list" id="queueList"></div>
+                    </div>
+
+                    <div class="queue-sidebar">
+
+                        <div class="queue-column queue-column--side">
+                            <div class="queue-column__title">
+                                <span class="icon icon--check"></span>
+                                Completed Today
+                            </div>
+                            <div class="queue-side-list" id="completedList"></div>
+                        </div>
+
+                        <div class="queue-column queue-column--side">
+                            <div class="queue-column__title">
+                                <span class="icon icon--noshow"></span>
+                                No-Show Today
+                            </div>
+                            <div class="queue-side-list" id="noShowList"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ===========================
+         NO SHOW CONFIRMATION MODAL
+    =========================== -->
+    <div class="modal-overlay" id="noShowConfirmOverlay">
+        <div
+            class="modal-box modal-box--confirmation"
+            id="noShowConfirmModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="noShowConfirmTitle"
+            aria-describedby="noShowConfirmMessage"
+        >
+            <div class="confirmation-icon" aria-hidden="true">
+                <span class="confirmation-icon__mark">?</span>
+            </div>
+
+            <h2 class="confirmation-title" id="noShowConfirmTitle">
+                NO SHOW CONFIRMATION
+            </h2>
+
+            <p class="confirmation-message" id="noShowConfirmMessage">
+                Are you sure you want to mark this patient as No Show?
+            </p>
+
+            <div class="confirmation-actions">
+                <button type="button" class="confirmation-btn confirmation-btn--cancel" id="cancelNoShowBtn">
+                    Cancel
+                </button>
+                <button type="button" class="confirmation-btn confirmation-btn--confirm" id="confirmNoShowBtn">
+                    Confirm No Show
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ===========================
+         QUEUE DETAILS PANEL
+    =========================== -->
+    <div class="modal-overlay queue-modern-overlay" id="queueDetailsOverlay">
+        <section
+            class="modal-box modal-box--queue-details queue-modern-panel"
+            id="queueDetailsModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="queueDetailsPatientName"
+        >
+            <header class="queue-modern-header">
+                <div class="queue-modern-header__identity">
+                    <span class="queue-details__avatar" id="queueDetailsAvatar"></span>
+
+                    <div>
+                        <h2 class="queue-details__name" id="queueDetailsPatientName"></h2>
+                        <span class="queue-details__status" id="queueDetailsStatus"></span>
+                    </div>
+                </div>
+
+                <button
+                    class="queue-modern-close"
+                    id="closeQueueDetailsBtn"
+                    type="button"
+                    aria-label="Close queue details"
+                >
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <dl class="queue-details__meta queue-modern-meta">
+                <div>
+                    <dt>Patient ID</dt>
+                    <dd id="queueDetailsPatientId"></dd>
+                </div>
+                <div>
+                    <dt>Queue No.</dt>
+                    <dd id="queueDetailsQueueNumber"></dd>
+                </div>
+                <div>
+                    <dt>Date Added</dt>
+                    <dd id="queueDetailsDateAdded"></dd>
+                </div>
+                <div>
+                    <dt>Time Added</dt>
+                    <dd id="queueDetailsTimeAdded"></dd>
+                </div>
+            </dl>
+
+            <div class="queue-details__body queue-modern-body">
+                <section class="queue-details__section queue-modern-section">
+                    <h3>Chief Complaint</h3>
+                    <p id="queueDetailsChiefComplaint"></p>
+                </section>
+
+                <section class="queue-details__section queue-modern-section">
+                    <h3>Vitals</h3>
+
+                    <ul class="queue-details__vitals queue-modern-vitals">
+                        <li>
+                            <span>Weight</span>
+                            <span id="queueDetailsWeight"></span>
+                        </li>
+                        <li>
+                            <span>Blood Pressure</span>
+                            <span id="queueDetailsBP"></span>
+                        </li>
+                        <li>
+                            <span>Pulse Rate</span>
+                            <span id="queueDetailsPulse"></span>
+                        </li>
+                        <li>
+                            <span>Temperature</span>
+                            <span id="queueDetailsTemp"></span>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="queue-details__section queue-modern-section">
+                    <h3>
+                        <span class="icon icon--laboratory" aria-hidden="true"></span>
+                        Lab Results
+                    </h3>
+
+                    <div id="queueDetailsLabResults"></div>
+                </section>
+
+                <button
+                    type="button"
+                    class="queue-details__edit-btn queue-modern-edit-btn"
+                    id="editQueueDetailsBtn"
+                >
+                    <img
+                        src="images/editico.png"
+                        alt=""
+                        class="queue-details__edit-icon"
+                    >
+                    <span>Edit Queue Details</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===========================
+         SEPARATE EDIT QUEUE PANEL
+    =========================== -->
+    <div class="modal-overlay queue-modern-overlay" id="queueEditOverlay">
+        <section
+            class="modal-box queue-modern-edit-panel"
+            id="queueDetailsEditMode"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="queueEditTitle"
+        >
+            <header class="queue-modern-edit-header">
+                <h2 class="queue-edit__title" id="queueEditTitle">
+                    Edit Queue Details
+                </h2>
+
+                <button
+                    type="button"
+                    class="queue-modern-edit-close"
+                    id="closeQueueEditBtn"
+                    aria-label="Close edit queue details"
+                >
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <div class="queue-modern-edit-body">
+                <div class="queue-edit__field">
+                    <label for="editChiefComplaint">
+                        Chief Complaint
+                        <span class="queue-edit__required">*</span>
+                    </label>
+
+                    <textarea
+                        id="editChiefComplaint"
+                        rows="3"
+                        placeholder="Describe the chief complaint..."
+                    ></textarea>
+                </div>
+
+                <div class="queue-edit__vitals-grid">
+                    <div class="queue-edit__field">
+                        <label for="editWeight">Weight</label>
+                        <input
+                            type="text"
+                            id="editWeight"
+                            placeholder="e.g. 65 kg"
+                        >
+                    </div>
+
+                    <div class="queue-edit__field">
+                        <label for="editBP">Blood Pressure</label>
+                        <input
+                            type="text"
+                            id="editBP"
+                            placeholder="e.g. 100/80"
+                        >
+                    </div>
+
+                    <div class="queue-edit__field">
+                        <label for="editPulse">Pulse Rate</label>
+                        <input
+                            type="text"
+                            id="editPulse"
+                            placeholder="e.g. 72 bpm"
+                        >
+                    </div>
+
+                    <div class="queue-edit__field">
+                        <label for="editTemp">Temperature</label>
+                        <input
+                            type="text"
+                            id="editTemp"
+                            placeholder="e.g. 36.5 °C"
+                        >
+                    </div>
+                </div>
+
+                <section class="queue-edit__section queue-modern-edit-lab">
+                    <h3>
+                        <span class="icon icon--laboratory" aria-hidden="true"></span>
+                        Laboratory Results
+                    </h3>
+
+                    <div id="queueEditLabList"></div>
+                    <div id="queueEditLabPending"></div>
+
+                    <input
+                        type="file"
+                        id="editLabFileInput"
+                        multiple
+                        accept="image/*,application/pdf"
+                        multiple
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="queue-edit__lab-add-btn"
+                        id="editLabAddBtn"
+                    >
+                        + Add Laboratory File
+                    </button>
+                </section>
+
+                <p
+                    class="queue-edit__status"
+                    id="queueEditStatusMessage"
+                    hidden
+                ></p>
+
+                <div class="queue-edit__actions queue-modern-edit-actions">
+                    <button
+                        type="button"
+                        class="confirmation-btn confirmation-btn--cancel"
+                        id="cancelEditQueueBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="button"
+                        class="confirmation-btn confirmation-btn--confirm"
+                        id="saveEditQueueBtn"
+                    >
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+
+    <!-- ===========================
+         REMOVE LABORATORY RESULT CONFIRMATION
+    =========================== -->
+    <div class="modal-overlay" id="removeLabConfirmOverlay">
+        <div
+            class="modal-box modal-box--confirmation modal-box--confirmation-delete"
+            id="removeLabConfirmModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="removeLabConfirmTitle"
+            aria-describedby="removeLabConfirmMessage"
+        >
+            <div class="confirmation-icon confirmation-icon--delete" aria-hidden="true">
+                <span class="icon icon--delete confirmation-delete-icon"></span>
+            </div>
+
+            <h2 class="confirmation-title confirmation-title--delete" id="removeLabConfirmTitle">
+                REMOVE LABORATORY RESULT
+            </h2>
+
+            <p class="confirmation-message" id="removeLabConfirmMessage">
+                Are you sure you want to remove this laboratory result from the current consultation?
+            </p>
+
+            <div class="confirmation-actions">
+                <button type="button" class="confirmation-btn confirmation-btn--cancel" id="cancelRemoveLabBtn">
+                    Cancel
+                </button>
+                <button type="button" class="confirmation-btn confirmation-btn--delete" id="confirmRemoveLabBtn">
+                    Remove
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===========================
+         LABORATORY PDF VIEWER
+    =========================== -->
+    <div class="modal-overlay" id="labPdfOverlay">
+        <div class="modal-box modal-box--lab-pdf" id="labPdfModal">
+
+            <button
+                class="modal-close lab-pdf-close"
+                id="closeLabPdfBtn"
+                type="button"
+                aria-label="Close laboratory result"
+            >
+                <img src="images/closeico.png" alt="">
+            </button>
+
+            <div class="lab-pdf-header">
+
+                <div class="lab-pdf-header__icon">
+                    <span class="icon icon--laboratory" aria-hidden="true"></span>
+                </div>
+
+                <div class="lab-pdf-header__text">
+                    <h2 class="lab-pdf-title" id="labPdfTitle">Laboratory Result</h2>
+                    <p class="lab-pdf-subtitle">PDF laboratory document</p>
+                </div>
+
+            </div>
+
+            <div class="lab-pdf-viewer">
+                <iframe
+                    class="lab-pdf-frame"
+                    id="labPdfFrame"
+                    src="about:blank"
+                    title="Laboratory result PDF"
+                ></iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/pdf-libs.js?v=1" data-libs="jspdf"></script>
+    <script src="js/auth-guard.js?v=56"></script>
+    <script src="js/live-sync.js?v=2" data-warm-patients></script>
+    <script src="js/script.js?v=25"></script>
+    <script src="js/queue.js?v=47"></script>
+    <script src="js/clinic-notifications.js?v=22"></script>
+
+</body>
+</html>

@@ -1,0 +1,2090 @@
+[
+  {
+    "id": "ea2f96fb-9c6e-4707-a5e0-950cb8aef730",
+    "sequence": 271,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:07:36.690223",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "1dc4be02-a80d-457f-a72d-2a3568158bda",
+    "sequence": 272,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:07:39.651878",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d6a25ac2-11ab-4711-b637-7b29ee62c59f",
+    "sequence": 273,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:08:09.896778",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c70bab8b-e508-4751-80ec-066ef354c139",
+    "sequence": 274,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-19T01:08:12.255722",
+    "metadata": {
+      "entryId": "07cb7b0d-b2d4-4a21-b240-10586323c861",
+      "patientId": "ACPT-3707",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "82c2bb0c-768e-4155-a09d-f61cc6c62a41",
+    "sequence": 275,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Lawrence L..",
+    "createdAt": "2026-07-19T01:26:39.484650",
+    "metadata": {
+      "entryId": "3a12b07d-5a1c-4bfd-883b-39b8b5b824b2",
+      "patientId": "ACPT-3240",
+      "patientName": "Poniente, Lawrence L."
+    }
+  },
+  {
+    "id": "39b9b348-68b4-4850-94a2-2028ac4efb8a",
+    "sequence": 276,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:26:44.198074",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f2807b30-9dac-4416-89e3-56e4ff481bc1",
+    "sequence": 277,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:26:47.260559",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "063f1a01-9d79-46c8-b5b5-bc67842e9924",
+    "sequence": 278,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T01:26:48.195739",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3a0f3533-5480-4b09-a494-8e7eaf35c6a7",
+    "sequence": 279,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T10:02:24.476971",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "64f30e4e-07d1-4fae-8ef9-fdf043c4e034",
+    "sequence": 280,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T10:02:26.460988",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d6b2b57f-dcc4-45e2-a168-f0a553c7f342",
+    "sequence": 281,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T10:02:30.668721",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c49d2e19-fe4c-4e5b-aa77-a9016cc651c3",
+    "sequence": 282,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T10:02:33.102291",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "9bab8ce6-b211-4127-86b6-6dfb21d9f01d",
+    "sequence": 283,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente.",
+    "createdAt": "2026-07-19T10:02:36.058226",
+    "metadata": {
+      "entryId": "29bbf060-8ba4-4a79-8981-fdbc9aac41bd",
+      "patientId": "ACPT-5850",
+      "patientName": "Poniente"
+    }
+  },
+  {
+    "id": "6f02b44f-84c9-497a-ad0d-1a0b120775d4",
+    "sequence": 284,
+    "type": "consultation_finished",
+    "message": "Consultation finished for poniente, sophie.",
+    "createdAt": "2026-07-19T10:23:01.479918",
+    "metadata": {
+      "entryId": "1e3a2e80-8fb2-4ee0-b828-999e6a9c3a3f",
+      "patientId": "ACPT-3097",
+      "patientName": "poniente, sophie"
+    }
+  },
+  {
+    "id": "571f771c-87bd-4db4-a1d2-a2970e64b8f9",
+    "sequence": 285,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T13:35:14.740796",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "cd736a95-e5be-4ce7-8b15-68f674100649",
+    "sequence": 286,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Raquel L..",
+    "createdAt": "2026-07-19T13:36:13.979386",
+    "metadata": {
+      "entryId": "fd7cfc32-f5ac-4dea-88dc-5ac5f467de68",
+      "patientId": "ACPT-8733",
+      "patientName": "Poniente, Raquel L."
+    }
+  },
+  {
+    "id": "e9a746c8-5d8c-4b21-a57b-48040a476d80",
+    "sequence": 287,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-19T15:40:47.548073",
+    "metadata": {
+      "entryId": "e69dea4e-5255-4aa0-ac37-f767c343c230",
+      "patientId": "ACPT-6091",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "df4bf6d8-db1e-421a-aabe-2d4ebf9c4638",
+    "sequence": 288,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T15:40:51.198406",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "cd6ddf4e-1a85-462b-acba-6c77435d8f98",
+    "sequence": 289,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T15:40:53.143176",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c4948a0b-d92c-4b1c-a83d-897a71860495",
+    "sequence": 290,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Lawrence L..",
+    "createdAt": "2026-07-19T15:42:20.761435",
+    "metadata": {
+      "entryId": "e372f668-77fb-44c8-a5ff-2713e392597d",
+      "patientId": "ACPT-6609",
+      "patientName": "Poniente, Lawrence L."
+    }
+  },
+  {
+    "id": "ac8a46c0-e63a-4318-b0f5-306e66514dcb",
+    "sequence": 291,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:45.356293",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "308c229f-bb79-4467-a792-018cdc20d392",
+    "sequence": 292,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:47.532629",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "076d19a7-8bfc-4ada-bccb-c69079a897f7",
+    "sequence": 293,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:48.983214",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "61efc442-b636-4569-8271-f2f039b68299",
+    "sequence": 294,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:50.217297",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f5b83085-3d94-48db-bde4-4d20f10fd5c4",
+    "sequence": 295,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:51.536630",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "66e7ffc6-858c-4509-b557-08f31c790cca",
+    "sequence": 296,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:52.852520",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "ab532a29-1593-4f14-9f2e-9adf4f7d60ee",
+    "sequence": 297,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:54.330412",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a4f50d9f-77b8-4519-9242-c5dac254dc92",
+    "sequence": 298,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:55.251592",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d7e5ae70-73ad-4ae8-a6d3-1b2de9314465",
+    "sequence": 299,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:56.074162",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e80b2b84-0159-4929-8b1a-114bbb4606cd",
+    "sequence": 300,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:56.960644",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "ae8e2c88-826b-4e4d-9bef-a31f4644ebf6",
+    "sequence": 301,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:30:58.021251",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "01b19f3a-5108-4051-ba24-4deac613f327",
+    "sequence": 302,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Raquel L..",
+    "createdAt": "2026-07-19T22:31:00.415654",
+    "metadata": {
+      "entryId": "9c3fae39-d165-4486-a818-9f9dbabd3d3d",
+      "patientId": "ACPT-8733",
+      "patientName": "Poniente, Raquel L."
+    }
+  },
+  {
+    "id": "0c5775b5-7d51-4544-aae7-e199c7a02a49",
+    "sequence": 303,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente.",
+    "createdAt": "2026-07-19T22:31:02.961177",
+    "metadata": {
+      "entryId": "88f7f78f-fdab-4e47-84ce-ea8b47ad4123",
+      "patientId": "ACPT-5850",
+      "patientName": "Poniente"
+    }
+  },
+  {
+    "id": "29d5b5a7-3e97-4675-8c2a-3f743adfeceb",
+    "sequence": 304,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:32:08.230600",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "15f8b4a9-8d4c-4c98-ba16-6a25fd6cb945",
+    "sequence": 305,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:40:22.443311",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "12efb0f1-12f1-462d-9a09-fbb2a2aef71b",
+    "sequence": 306,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:40:25.181521",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "23b67ae2-84c7-492c-9558-79f033431953",
+    "sequence": 307,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-19T22:40:28.354233",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "79a2c038-8e06-44b8-84e7-9dea647a4125",
+    "sequence": 308,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Lawrence L..",
+    "createdAt": "2026-07-19T22:40:35.189123",
+    "metadata": {
+      "entryId": "667b64db-fee9-44d1-b563-4fbf9c3d6ddb",
+      "patientId": "ACPT-6609",
+      "patientName": "Poniente, Lawrence L."
+    }
+  },
+  {
+    "id": "fcbce575-80e6-45b7-9eb9-0ee3f91b1681",
+    "sequence": 309,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-22T01:01:35.415610",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "416bff23-1852-4fb6-9b18-dc161ee753a1",
+    "sequence": 310,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-23T23:48:33.314421",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3bd23fff-7198-4d51-89e5-a6a56925e169",
+    "sequence": 311,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-23T23:48:37.708960",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "24791dbb-e568-48cb-9e46-fc5a9963b217",
+    "sequence": 312,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-23T23:56:00.455464",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "933ec069-ad71-4366-bdce-cedca4b26e7b",
+    "sequence": 313,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Yenz.",
+    "createdAt": "2026-07-23T23:56:05.223481",
+    "metadata": {
+      "entryId": "3d0ddc5c-9d87-489a-8b8b-f3dd033621bd",
+      "patientId": "ACPT-0970",
+      "patientName": "Poniente, Yenz"
+    }
+  },
+  {
+    "id": "502f56ca-c430-489d-bb2b-632dd7907819",
+    "sequence": 314,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T08:53:59.655022",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a982c7db-3ca9-4ab8-87ba-08b8cdc77d1b",
+    "sequence": 315,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T08:54:02.113719",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "89d36413-b757-4fdf-bace-edc42353484b",
+    "sequence": 316,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T08:54:10.053936",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3f3c1251-c970-46d3-ad71-65210b0d9921",
+    "sequence": 317,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-24T08:58:18.434369",
+    "metadata": {
+      "entryId": "90d4e868-242d-4c83-9e29-94b84edc358b",
+      "patientId": "ACPT-0765",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "8e011496-092a-48f5-becc-8ad0bf4829f8",
+    "sequence": 318,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T08:58:58.979910",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "818620a5-b440-41a2-95b1-57e441823b2a",
+    "sequence": 319,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:36:59.198382",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6474cd3a-0918-4afd-af5f-783f9063f143",
+    "sequence": 320,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:37:01.141299",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "859ae62a-0092-4dce-a989-edc1f6145446",
+    "sequence": 321,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:37:05.449599",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "51917ce7-996d-4669-8e10-62e9eb9c0a01",
+    "sequence": 322,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:37:07.999859",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "94eea857-c43f-4738-85a7-afebee36a5c2",
+    "sequence": 323,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-24T09:37:16.020460",
+    "metadata": {
+      "entryId": "1d7b31d1-8f59-462a-8d9c-0e135f3333f9",
+      "patientId": "ACPT-0765",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "d8188d6d-88ba-45c5-b3c8-5e5aad279209",
+    "sequence": 324,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Yenz.",
+    "createdAt": "2026-07-24T09:37:32.052199",
+    "metadata": {
+      "entryId": "d37bb9d7-cedb-4841-8bee-caf4ea135aca",
+      "patientId": "ACPT-0970",
+      "patientName": "Poniente, Yenz"
+    }
+  },
+  {
+    "id": "5bac2a06-edeb-4ecb-b57c-08f4470b0ee0",
+    "sequence": 325,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:40:29.328906",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "69af49dc-2bed-4a3d-be06-cea3f8693daf",
+    "sequence": 326,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:40:41.840857",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "57a7a8df-3707-4786-b328-81d19a8bfa34",
+    "sequence": 327,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-24T09:41:00.306095",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "28376eab-601c-4f34-ae65-c2c1287a2843",
+    "sequence": 328,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Poniente, Yenz.",
+    "createdAt": "2026-07-24T09:42:04.977250",
+    "metadata": {
+      "entryId": "85e405af-59ff-4d9b-b6fc-d9286ad18482",
+      "patientId": "ACPT-0970",
+      "patientName": "Poniente, Yenz"
+    }
+  },
+  {
+    "id": "4607fa48-ad20-4adf-8288-fd3e1d258ac2",
+    "sequence": 329,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:48:02.480045",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "cfff6e5e-ae40-4099-a287-3e8f6bcb2791",
+    "sequence": 330,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:48:06.577739",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "de672229-f459-4ae4-904e-b8d7286c848f",
+    "sequence": 331,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:48:14.511728",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "5e12175a-7daa-460f-9e0b-7415dd906a95",
+    "sequence": 332,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-25T03:48:24.806977",
+    "metadata": {
+      "entryId": "ACQ-E6F456E68A",
+      "patientId": "ACPT-0765",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "23d30568-ca85-4966-b648-fc28132a6f72",
+    "sequence": 333,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:48:34.362533",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "18e07321-955d-48f3-b663-55eae4096fe7",
+    "sequence": 334,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:49:01.197305",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "050d05ba-d839-47d6-b4f3-28c3b50c4bc2",
+    "sequence": 335,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:49:02.390271",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6194edbe-13b1-49b0-89c7-04e27ed3f502",
+    "sequence": 336,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T03:49:35.358560",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e759367b-be06-4a64-bd1d-340352cf0d5c",
+    "sequence": 337,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:01:36.501288",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "0f2ff825-82e6-4e3d-940b-88cc5d1a0807",
+    "sequence": 338,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:01:43.264373",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "1b33a13c-ba96-4922-8e37-fdfe1e96929e",
+    "sequence": 339,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:14.872869",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "cd134614-e906-47fb-99aa-a75c0564e45c",
+    "sequence": 340,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:17.454144",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "255df598-f1c0-43d8-ae2f-78122f5372ac",
+    "sequence": 341,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:18.865063",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "2853a499-c426-4596-af35-796216c26690",
+    "sequence": 342,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:20.326350",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6c730c81-4399-4bd1-bcf9-c8692c6d930f",
+    "sequence": 343,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:20.524236",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "823e87fa-e6cd-4264-a6d2-9dc391435ef7",
+    "sequence": 344,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:20.705305",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "41fe1ef2-71a7-466a-9dc3-a3fc224e5767",
+    "sequence": 345,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:20.930671",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e828b8ba-e21e-4312-8488-b039cef16b16",
+    "sequence": 346,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.104061",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "cbed79ca-1434-4a02-83f6-fb4b3c5d4ef8",
+    "sequence": 347,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.281045",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "8f2045a5-a599-4637-af82-6cbc1278a060",
+    "sequence": 348,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.448129",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "87f2a689-8b03-4217-a561-869b1c95e513",
+    "sequence": 349,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.654885",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "666854c0-6a03-494d-aa14-7db1fc2ed32d",
+    "sequence": 350,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.801403",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "404033c2-321d-4290-8fe9-70670e8bebcf",
+    "sequence": 351,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:21.976079",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "b5f02e14-7362-4f68-baf5-cce064f71612",
+    "sequence": 352,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:22.182705",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "930e5dac-86d9-4a69-b524-8d0bd631d950",
+    "sequence": 353,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:22.468088",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3ac3ca74-7452-4e6a-b0b2-09aeec9fa0ca",
+    "sequence": 354,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:23.486331",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f6930b23-23b7-4154-9b10-cfebf28ca5fe",
+    "sequence": 355,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:26.583890",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "7b2c64a0-1b7f-409a-9b8c-37da0eba668d",
+    "sequence": 356,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:03:30.103725",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "1a94a023-218a-468f-8425-ad5bb72105ed",
+    "sequence": 357,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:27:00.836299",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d0ccd901-29e5-4ebe-bcdb-cd3ac34ae752",
+    "sequence": 358,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:28:07.353207",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6e196e47-374d-4282-9537-6e1b6df19f3b",
+    "sequence": 359,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:32:08.754802",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d1a06ddd-981b-4ce7-83ad-3b79f3b68faf",
+    "sequence": 360,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:47.164066",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c8b27de1-afa2-41fe-8b13-fa9511f0e6b4",
+    "sequence": 361,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:50.229071",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "27763c39-2e9c-4de5-aded-05fa53ee19e2",
+    "sequence": 362,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:51.527598",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c76e27e6-fb28-473a-9c98-beafbc9f1d5e",
+    "sequence": 363,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:52.243680",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d7d72263-f131-40dd-b18b-b7fa614616bc",
+    "sequence": 364,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:52.873507",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6c1fb00f-4d2d-4fea-94c8-585e62ce8138",
+    "sequence": 365,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:53.174132",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e6e52cac-cd86-46e3-8a99-f4190c6cebc4",
+    "sequence": 366,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:53.471760",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "bd014a26-94ab-4c3e-8483-25a0d6290ba9",
+    "sequence": 367,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:41:53.710927",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "73ffd1ce-f308-42c1-be4f-e4ad17f0af08",
+    "sequence": 368,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:43:51.557419",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "43871112-3714-4479-91e6-0a27162a3a7d",
+    "sequence": 369,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:43:54.409377",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a13e7fe2-d528-4a1a-91cb-9ef24811316b",
+    "sequence": 370,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T05:46:15.667997",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "53b43e7a-a625-4016-9d93-6050f1c2a64e",
+    "sequence": 371,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:30:59.727893",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "661cb3cd-8d08-4ed3-a94a-85b5dbb6c19b",
+    "sequence": 372,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:31:01.051059",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "ff10063b-11ea-4eec-aafc-ac49cd2583c2",
+    "sequence": 373,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:31:02.438895",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e5ad7bfd-dd1b-47c9-bb36-a8e8bf090e2e",
+    "sequence": 374,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:31:03.499352",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "0f6dc379-d232-40eb-afcc-828b8f25dbcc",
+    "sequence": 375,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:33:55.233164",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "349a750b-bf10-4e6e-9926-428f06c65e1a",
+    "sequence": 376,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:34:05.328986",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "8eca30de-7269-4d32-b28e-fb4b7356e0f3",
+    "sequence": 377,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:34:07.950207",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "0593fe6b-a9e3-43f8-ba82-c7a7fb685713",
+    "sequence": 378,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:44:13.899314",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "599619d6-50ea-41c1-8ad3-421279c6f499",
+    "sequence": 379,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence Try1.",
+    "createdAt": "2026-07-25T13:52:15.941836",
+    "metadata": {
+      "entryId": "8e6f7134-0be1-4720-8d94-5ffb24ca5e97",
+      "patientId": "ACPT-7490",
+      "patientName": "Lawrence Try1"
+    }
+  },
+  {
+    "id": "c460b685-4b6c-45ef-8147-fd8cc9847058",
+    "sequence": 380,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T13:52:23.780794",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "ea6ec8cb-84a2-4812-b4fd-23f44707b4fc",
+    "sequence": 381,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T14:31:07.100733",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "2fb6cf84-a32f-465a-9bbd-37191539193e",
+    "sequence": 382,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T14:31:15.762082",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e84b2499-c9a3-4e97-b85a-c32df576aa1a",
+    "sequence": 383,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T14:31:18.766957",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f109ba01-1a3e-40db-bc3d-8d78e8d88f6c",
+    "sequence": 384,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T14:31:55.982188",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d7581294-b9f9-4967-95b0-d604a8be263d",
+    "sequence": 385,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T14:36:46.838243",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "70ae304e-6ac5-45df-8cf8-5681fe6900ca",
+    "sequence": 386,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T15:24:19.729502",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "5ad3a2eb-c059-41c7-b72a-ffca2bc490c4",
+    "sequence": 387,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T17:53:28.567210",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "fe49aafd-f508-4404-9565-7cc94e6b231c",
+    "sequence": 388,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence e.",
+    "createdAt": "2026-07-25T19:21:39.542155",
+    "metadata": {
+      "entryId": "c7a75864-c407-4fab-8009-e91ae54454ed",
+      "patientId": "ACPT-2356",
+      "patientName": "Lawrence e"
+    }
+  },
+  {
+    "id": "b247efc5-d90f-41b0-b3de-f83ccf3d0574",
+    "sequence": 389,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:15.449077",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "0deada90-5786-4fb9-b016-37fbeed69aa2",
+    "sequence": 390,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:20.639204",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "5e8bcafa-2a2c-47fa-b0b8-c0d584e29215",
+    "sequence": 391,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:22.485032",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "1a96cf81-e7b5-46f4-b8b5-6b109fd44c94",
+    "sequence": 392,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:23.239495",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "371d5d7c-08e2-4c1a-a995-8845dbe082ce",
+    "sequence": 393,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:23.679279",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "af21791c-c9ee-4495-b264-f786b8d1c32b",
+    "sequence": 394,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:24.371235",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f5299d57-279c-408a-878c-23c3dada20f6",
+    "sequence": 395,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:24.897477",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "6c7022ee-b92a-470e-b41b-6d954775fc3e",
+    "sequence": 396,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:25.877070",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "2034ca31-73f9-4df1-b72c-26d7bc439852",
+    "sequence": 397,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:29.046844",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "b26f3204-474f-4930-abb7-6d0de3a805c2",
+    "sequence": 398,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:30.239399",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "659deab1-beca-4a22-b201-3acc47990b19",
+    "sequence": 399,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:31.048153",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "577dfce6-5280-47fd-be90-e9687bb188d4",
+    "sequence": 400,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:31.602256",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "87e4bad9-c6cc-4515-bf2d-c41d43c7be81",
+    "sequence": 401,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:31.971833",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "31d4f27a-32f2-4aee-9c6d-0f44ea41e39b",
+    "sequence": 402,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:32.529153",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3a4c0ce2-58a0-441c-8129-e2c486e9da50",
+    "sequence": 403,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T22:47:33.603007",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "46dada25-3e43-4f2b-9d10-b21bdf4add98",
+    "sequence": 404,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-25T23:45:51.174752",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a3e8bb36-651c-4cb5-af0d-833e4a645b3b",
+    "sequence": 405,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-25T23:48:01.277467",
+    "metadata": {
+      "entryId": "ACQ-A03FB3DAD8",
+      "patientId": "ACPT-7925",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "0c48675e-d2b9-4453-87a2-88d16cedbc52",
+    "sequence": 406,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T12:04:04.089635",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f6fd5172-b7ce-43cc-a505-630bdf7f4622",
+    "sequence": 407,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:00:47.877310",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "fbd0104b-cbb4-41c0-ba65-70515c9f44fc",
+    "sequence": 408,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:00:50.906921",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "e91a9bd4-4655-41c0-ad42-a9b6a93002ea",
+    "sequence": 409,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:01:13.341926",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "96e9eff7-6813-4e94-a53e-02e3509fb36c",
+    "sequence": 410,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:21:14.090930",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3564421f-f8a2-41d4-baad-7beac897d151",
+    "sequence": 411,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:21:32.089271",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "126085a3-4191-488b-8ede-ac5f09dc8d45",
+    "sequence": 412,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:21:32.828285",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "b33d4fef-bc2a-493c-920b-4da9d87a8451",
+    "sequence": 413,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:21:33.560464",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "619586ea-8a2f-40b8-8077-5c24591a2388",
+    "sequence": 414,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T14:21:34.324065",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "90687791-88cd-47e8-b48e-8a9256eef566",
+    "sequence": 415,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T15:33:28.340643",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d156dac8-eb35-4657-8ec3-1ee460199a3b",
+    "sequence": 416,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T15:43:55.219676",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3978ccba-94e7-42a0-8c24-eaaef80ee134",
+    "sequence": 417,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T15:53:48.702050",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a669ca2a-e977-483f-8977-cb8bd3366b8c",
+    "sequence": 418,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T16:03:00.511692",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "a82b318b-9983-4f0b-8316-f495ad52a29c",
+    "sequence": 419,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T16:03:02.115752",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "757ed20b-dc26-42d6-94e3-87875911358f",
+    "sequence": 420,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T16:05:49.145096",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "1b88b447-cf6b-4031-b990-1796ec864160",
+    "sequence": 421,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T16:05:52.311347",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "04cf2464-1c3f-4e5d-9448-7bca06e9c676",
+    "sequence": 422,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-26T16:54:38.436131",
+    "metadata": {
+      "entryId": "5d33b634-b902-4a58-935f-553999012e02",
+      "patientId": "ACPT-4374",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "182ff1c6-8bd1-4e2c-8e92-37ba579db943",
+    "sequence": 423,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T16:54:51.511339",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d3f2db06-aef8-4baa-bc76-3402bb727f6b",
+    "sequence": 424,
+    "type": "consultation_finished",
+    "message": "Consultation finished for A.",
+    "createdAt": "2026-07-26T16:55:12.674776",
+    "metadata": {
+      "entryId": "5ddeb505-4e28-407f-8ef9-fd5df6a54e85",
+      "patientId": "ACPT-3868",
+      "patientName": "A"
+    }
+  },
+  {
+    "id": "9b6d0047-9258-4ab1-8386-f16ee2c604df",
+    "sequence": 425,
+    "type": "consultation_finished",
+    "message": "Consultation finished for adadad.",
+    "createdAt": "2026-07-26T16:55:51.747660",
+    "metadata": {
+      "entryId": "d9bf36e1-2584-42a7-9a90-b1d5c02340a9",
+      "patientId": "ACPT-1655",
+      "patientName": "adadad"
+    }
+  },
+  {
+    "id": "1582f5ed-aaf1-48ef-9816-954458351b00",
+    "sequence": 426,
+    "type": "consultation_finished",
+    "message": "Consultation finished for adadda.",
+    "createdAt": "2026-07-26T17:23:33.368854",
+    "metadata": {
+      "entryId": "4c19a779-b737-4063-acff-81956f86eeaf",
+      "patientId": "ACPT-6866",
+      "patientName": "adadda"
+    }
+  },
+  {
+    "id": "1e881b87-a469-412d-9f63-228a40de26f4",
+    "sequence": 427,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Ana, Bolical S..",
+    "createdAt": "2026-07-26T17:24:16.832976",
+    "metadata": {
+      "entryId": "e0b78895-0d65-4658-8f17-b5ab8124dc78",
+      "patientId": "ACPT-9866",
+      "patientName": "Ana, Bolical S."
+    }
+  },
+  {
+    "id": "332e2bd3-2a4b-4a24-a929-58f2a469f1f0",
+    "sequence": 428,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 1.",
+    "createdAt": "2026-07-26T17:41:00.562815",
+    "metadata": {
+      "entryId": "ACQ-0551B99EF8",
+      "patientId": "ACPT-3994",
+      "patientName": "1"
+    }
+  },
+  {
+    "id": "dcf6935a-acfa-4790-a8f7-e879f890f9e4",
+    "sequence": 429,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 2.",
+    "createdAt": "2026-07-26T17:41:15.757746",
+    "metadata": {
+      "entryId": "ACQ-2322F8A12F",
+      "patientId": "ACPT-8176",
+      "patientName": "2"
+    }
+  },
+  {
+    "id": "4a2dba60-26ec-436c-aacb-2a3091e9b7fd",
+    "sequence": 430,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T17:43:25.665343",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "5f70cb36-517e-4896-a7f9-4f58f8d8d289",
+    "sequence": 431,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 3.",
+    "createdAt": "2026-07-26T17:57:55.330319",
+    "metadata": {
+      "entryId": "ACQ-5CAEBDC237",
+      "patientId": "ACPT-1763",
+      "patientName": "3"
+    }
+  },
+  {
+    "id": "477e0697-5d65-4f16-9cb1-76aa1614837d",
+    "sequence": 432,
+    "type": "consultation_finished",
+    "message": "Consultation finished for davafdad.",
+    "createdAt": "2026-07-26T17:58:31.325821",
+    "metadata": {
+      "entryId": "aeea0026-75e7-4140-9f00-42455a6a5ad0",
+      "patientId": "ACPT-4686",
+      "patientName": "davafdad"
+    }
+  },
+  {
+    "id": "497a72fc-4385-4e24-a2f9-b1a93a849ec3",
+    "sequence": 433,
+    "type": "consultation_finished",
+    "message": "Consultation finished for dadad.",
+    "createdAt": "2026-07-26T18:10:58.945154",
+    "metadata": {
+      "entryId": "fc8bb2a6-f778-4b12-b12a-dceed28659e9",
+      "patientId": "ACPT-5601",
+      "patientName": "dadad"
+    }
+  },
+  {
+    "id": "cfc0ab3c-7f84-43b8-9a8c-0611b8d5bb64",
+    "sequence": 434,
+    "type": "consultation_finished",
+    "message": "Consultation finished for davafdad.",
+    "createdAt": "2026-07-26T18:20:30.521333",
+    "metadata": {
+      "entryId": "ACQ-4BED3DF5CA",
+      "patientId": "ACPT-4686",
+      "patientName": "davafdad"
+    }
+  },
+  {
+    "id": "ec3cba3a-16df-4d97-95cf-819b558e4e80",
+    "sequence": 435,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-26T18:25:56.975856",
+    "metadata": {
+      "entryId": "85cfc597-d354-4326-af2f-0f3e46b7f196",
+      "patientId": "ACPT-3308",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "0f592e55-5646-4368-ae4a-1f9b7da4c597",
+    "sequence": 436,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:26:13.887034",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "97ad70ef-16d5-4764-aacc-ffbb09897690",
+    "sequence": 437,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:27:19.381985",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "9a384de4-9185-49bc-bed9-1dba1090faf7",
+    "sequence": 438,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:27:23.204145",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d43615dc-deaf-4f13-9e1d-610c8d1fc7a0",
+    "sequence": 439,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:28:25.346924",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "51b9e57e-ffa7-4525-89e9-cfd6492c9e0a",
+    "sequence": 440,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:28:27.260589",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "54c04f8c-518c-49a7-8643-339dde15b15a",
+    "sequence": 441,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:28:28.723545",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "65247517-62d7-4daa-b6aa-3cfd39d8d70d",
+    "sequence": 442,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:28:30.446101",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "4093d310-9c3f-4dd6-a083-0815f1e6bcfe",
+    "sequence": 443,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-26T18:32:15.800205",
+    "metadata": {
+      "entryId": "9032a926-6fa8-400d-89cd-f1ffd073050b",
+      "patientId": "ACPT-9657",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "4dbd5576-2fe3-4dbf-b864-a396869e017b",
+    "sequence": 444,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T18:32:25.731501",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "58008aa1-9787-43f2-99b2-84636179de3c",
+    "sequence": 445,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 1.",
+    "createdAt": "2026-07-26T18:41:09.965268",
+    "metadata": {
+      "entryId": "24aab367-c100-41a1-a0bc-d29a928069e8",
+      "patientId": "ACPT-5171",
+      "patientName": "1"
+    }
+  },
+  {
+    "id": "ba2500d1-2464-4ceb-8fa3-fb2d5a4e2dd1",
+    "sequence": 446,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence 1.",
+    "createdAt": "2026-07-26T18:46:33.332372",
+    "metadata": {
+      "entryId": "938f3d95-1faa-4838-940f-534e43935ea8",
+      "patientId": "ACPT-7650",
+      "patientName": "Lawrence 1"
+    }
+  },
+  {
+    "id": "992aff00-52f0-4489-9ae2-200cea192f5b",
+    "sequence": 447,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence.",
+    "createdAt": "2026-07-26T19:29:58.552514",
+    "metadata": {
+      "entryId": "29f2dffc-2af0-4e85-95a2-642271af1d16",
+      "patientId": "ACPT-2504",
+      "patientName": "Lawrence"
+    }
+  },
+  {
+    "id": "cb2b1293-c500-4307-9183-c1b8e3e14fd2",
+    "sequence": 448,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence 1.",
+    "createdAt": "2026-07-26T19:31:09.342352",
+    "metadata": {
+      "entryId": "1a645097-8936-4796-ad95-de22434a7092",
+      "patientId": "ACPT-1877",
+      "patientName": "Lawrence 1"
+    }
+  },
+  {
+    "id": "75cebf41-f16e-475e-8bd1-e2dfe9553f82",
+    "sequence": 449,
+    "type": "consultation_finished",
+    "message": "Consultation finished for Lawrence 3.",
+    "createdAt": "2026-07-26T20:03:25.414648",
+    "metadata": {
+      "entryId": "85297312-bdc9-4828-b8ab-35f6ba2c1138",
+      "patientId": "ACPT-4771",
+      "patientName": "Lawrence 3"
+    }
+  },
+  {
+    "id": "a89d4d61-eddf-4daf-93e5-af973b60765c",
+    "sequence": 450,
+    "type": "consultation_finished",
+    "message": "Consultation finished for s.",
+    "createdAt": "2026-07-26T21:03:35.693942",
+    "metadata": {
+      "entryId": "7b600242-e7e3-4b78-b8cf-dad8df63d136",
+      "patientId": "ACPT-5250",
+      "patientName": "s"
+    }
+  },
+  {
+    "id": "db09087f-593c-40db-8ece-a314b161e519",
+    "sequence": 451,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 1.",
+    "createdAt": "2026-07-26T21:13:12.788164",
+    "metadata": {
+      "entryId": "2327733a-6f15-40e0-b33c-23d97c95e9ed",
+      "patientId": "ACPT-5263",
+      "patientName": "1"
+    }
+  },
+  {
+    "id": "e64eb8af-7886-4004-9d61-f55bb51dd0fc",
+    "sequence": 452,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 2.",
+    "createdAt": "2026-07-26T21:18:11.888612",
+    "metadata": {
+      "entryId": "f72cba78-18d7-4a5a-9657-eb22e9e3e9d0",
+      "patientId": "ACPT-1639",
+      "patientName": "2"
+    }
+  },
+  {
+    "id": "65f528ab-b342-4960-b0ab-b649823ba3b8",
+    "sequence": 453,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-26T22:44:40.411854",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "b0797e95-85d3-4246-b9f5-b52b1a3f5a7b",
+    "sequence": 454,
+    "type": "consultation_finished",
+    "message": "Consultation finished for e.",
+    "createdAt": "2026-07-26T23:09:54.597403",
+    "metadata": {
+      "entryId": "bda86639-8f9c-4930-ae05-347adf5bcd81",
+      "patientId": "ACPT-4461",
+      "patientName": "e"
+    }
+  },
+  {
+    "id": "e6972c07-9d59-42dd-8f6c-c853476d4d89",
+    "sequence": 455,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 2.",
+    "createdAt": "2026-07-27T00:28:38.332381",
+    "metadata": {
+      "entryId": "bb49590d-e079-41d4-ab47-daba9c934ef1",
+      "patientId": "ACPT-1639",
+      "patientName": "2"
+    }
+  },
+  {
+    "id": "ce0330a2-b774-4884-b07d-5325e32a5058",
+    "sequence": 456,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 1.",
+    "createdAt": "2026-07-27T00:39:55.007561",
+    "metadata": {
+      "entryId": "776ccbd3-8345-48db-baf2-5315b18c3652",
+      "patientId": "ACPT-5263",
+      "patientName": "1"
+    }
+  },
+  {
+    "id": "00eaa3b7-9b2f-4433-8381-9233d97dbf58",
+    "sequence": 457,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-07-27T01:29:06.998345",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "3f0017bf-798e-473b-b187-aa1b919a1d83",
+    "sequence": 458,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T10:44:36.945246",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d155c1d2-177a-4678-9c8f-1234fdaa9f29",
+    "sequence": 459,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T10:45:01.846489",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "8dd448e5-befe-47bc-8677-96bd78153fde",
+    "sequence": 460,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T10:45:12.235390",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "20934498-465f-40bf-a4b8-33cb1eff2ac6",
+    "sequence": 461,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T10:45:23.722285",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "63d50c6b-6af5-404d-bf21-c03669fc09dc",
+    "sequence": 462,
+    "type": "consultation_finished",
+    "message": "Consultation finished for 1.",
+    "createdAt": "2026-12-12T10:47:15.420792",
+    "metadata": {
+      "entryId": "3732b889-ce85-4763-9b92-65f2089eb4de",
+      "patientId": "ACPT-5263",
+      "patientName": "1"
+    }
+  },
+  {
+    "id": "26b9d0f1-552f-4fc0-bb6a-895a24f5179f",
+    "sequence": 463,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:24.585543",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "030851aa-2694-4c0d-85c7-1b21e99ce7ac",
+    "sequence": 464,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:30.330094",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "de1184c1-5869-4680-9e53-40974e18af19",
+    "sequence": 465,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:34.272336",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "ad86ba64-89b8-40f1-94a6-e111d430a914",
+    "sequence": 466,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:35.432154",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "c37113d5-cbad-4991-93c6-0dd3c386c031",
+    "sequence": 467,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:37.688961",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "180df2a0-0551-48ee-957d-b3d0a2b01b39",
+    "sequence": 468,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:04:40.187559",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "d16eb747-66bd-4e9f-9451-5a0d3151efc1",
+    "sequence": 469,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:05:05.432958",
+    "metadata": {
+      "source": "dashboard"
+    }
+  },
+  {
+    "id": "f9a25fc6-ae0e-463d-a7e2-9146cf1e6bf2",
+    "sequence": 470,
+    "type": "assistant_call",
+    "message": "Doctor Needs Assistance",
+    "createdAt": "2026-12-12T11:05:15.715114",
+    "metadata": {
+      "source": "dashboard"
+    }
+  }
+]

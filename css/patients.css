@@ -1,0 +1,8341 @@
+.icon{
+    display:inline-block;
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+
+    background-color:var(--primary-green);
+
+    -webkit-mask-size:contain;
+    mask-size:contain;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+}
+
+.icon--birthday{
+    -webkit-mask-image:url('../images/peopleico.png');
+    mask-image:url('../images/peopleico.png');
+    align-self:flex-start;
+    margin-top:2px;
+}
+
+.icon--sex-male{
+    -webkit-mask-image:url('../images/maleico.png');
+    mask-image:url('../images/maleico.png');
+}
+
+.icon--sex-female{
+    -webkit-mask-image:url('../images/femaleico.png');
+    mask-image:url('../images/femaleico.png');
+}
+
+.icon--sex-unspecified{
+    -webkit-mask-image:url('../images/noico.png');
+    mask-image:url('../images/noico.png');
+}
+
+.icon--contact{
+    -webkit-mask-image:url('../images/callico.png');
+    mask-image:url('../images/callico.png');
+}
+
+.icon--camera{
+    width:16px;
+    height:16px;
+    -webkit-mask-image:url('../images/cameraico.png');
+    mask-image:url('../images/cameraico.png');
+}
+
+.icon--upload{
+    width:16px;
+    height:16px;
+    -webkit-mask-image:url('../images/uploadico.png');
+    mask-image:url('../images/uploadico.png');
+}
+
+.icon--edit{
+    -webkit-mask-image:url('../images/editico.png');
+    mask-image:url('../images/editico.png');
+}
+
+.icon--addqueue{
+    background-color:#E8B93D;
+    -webkit-mask-image:url('../images/addtoqueueico.png');
+    mask-image:url('../images/addtoqueueico.png');
+}
+
+/* ===========================
+   CONTENT HEADER / REGISTER BUTTON
+=========================== */
+
+.content-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:20px;
+
+    /* No longer sticky — scrolls away with the page normally */
+    background:transparent;
+    padding:12px 0;
+
+    transition:opacity 0.3s ease;
+}
+
+/* Applied via JS once the user scrolls down past the top */
+.content-header.is-scrolled{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* ===========================
+   PATIENT SEARCH
+=========================== */
+
+.search-wrap{
+    position:relative;
+    width:100%;
+    max-width:320px;
+}
+
+.search-input{
+    width:100%;
+    padding:12px 16px;
+
+    border:1px solid var(--border-gray);
+    border-radius:999px; /* fully rounded pill, matching the app's soft rounded theme */
+
+    font-size:14px;
+    font-family:var(--font);
+    color:var(--text-dark);
+
+    outline:none;
+    background:var(--white);
+
+    transition:border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus{
+    border-color:var(--primary-green);
+    box-shadow:0 0 0 3px rgba(75,149,80,0.12);
+}
+
+.search-input::placeholder{
+    color:#A9B2AC;
+}
+
+/* Dropdown results panel — slides down smoothly */
+.search-results{
+    position:absolute;
+    top:calc(100% + 8px);
+    left:0;
+    width:100%;
+
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(-8px); /* slightly tucked up when closed */
+
+    transition:max-height 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+
+    z-index:50;
+}
+
+.search-results.is-open{
+    transform:translateY(0); /* eases down into place when opening */
+}
+
+.search-results.is-open{
+    max-height:320px;
+    opacity:1;
+    overflow-y:auto;
+}
+
+.search-result-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:10px 16px;
+    cursor:pointer;
+
+    transition:background 0.15s ease;
+}
+
+.search-result-item:hover{
+    background:var(--light-green);
+}
+
+.search-result-item:not(:last-child){
+    border-bottom:1px solid var(--border-gray);
+}
+
+.search-result-avatar{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    background:var(--light-green);
+}
+
+.search-result-avatar--placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--primary-green);
+    font-weight:700;
+    font-size:13px;
+}
+
+.search-result-info{
+    min-width:0;
+}
+
+.search-result-name{
+    font-size:14px;
+    font-weight:600;
+    color:var(--text-dark);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.search-result-id{
+    font-size:12px;
+    color:#8A94A0;
+}
+
+.search-no-results{
+    padding:16px;
+    text-align:center;
+    font-size:13px;
+    color:#8A94A0;
+}
+
+@media (max-width:700px){
+    .content-header{
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .search-wrap{
+        max-width:none;
+    }
+}
+
+.btn-register{
+    background:var(--primary-green);
+    color:var(--white);
+    border:none;
+    border-radius:10px;
+    padding:12px 20px;
+    font-size:14px;
+    font-weight:600;
+    font-family:var(--font);
+    cursor:pointer;
+    transition:background 0.2s ease;
+}
+
+.btn-register:hover{
+    background:var(--dark-green);
+}
+
+/* ===========================
+   PATIENT LIST
+=========================== */
+
+.patient-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.patient-card{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:14px;
+    padding:18px 20px;
+    cursor:pointer;
+    overflow:hidden;
+    transition:box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.patient-card.is-entering{
+    animation:patientCardPopIn 0.35s ease;
+}
+
+@keyframes patientCardPopIn{
+    from{
+        opacity:0;
+        transform:scale(0.9) translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.patient-card:hover{
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+.patient-card__name{
+    font-weight:600;
+    font-size:15px;
+    color:var(--text-dark);
+    margin-bottom:4px;
+}
+
+.patient-delete{
+    position:absolute;
+    top:50%;
+    right:18px;
+    transform:translateY(-50%) scale(0.8);
+
+    width:32px;
+    height:32px;
+
+    border:none;
+    border-radius:50%;
+    background:#F4E3E2;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+
+    transition:opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.patient-card:hover .patient-delete{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(-50%) scale(1);
+}
+
+.patient-delete:hover{
+    background:#B84C43;
+}
+
+.icon--delete{
+    width:16px;
+    height:16px;
+    background-color:#B84C43;
+    -webkit-mask-image:url('../images/deleteico.png');
+    mask-image:url('../images/deleteico.png');
+    transition:background-color 0.2s ease;
+}
+
+.patient-delete:hover .icon--delete{
+    background-color:var(--white);
+}
+
+/* Smooth removal animation when deleting a card */
+.patient-card.is-removing{
+    animation:cardRemove 0.3s ease forwards;
+}
+
+@keyframes cardRemove{
+    from{
+        opacity:1;
+        transform:scale(1);
+        max-height:100px;
+        margin-bottom:12px;
+        padding-top:18px;
+        padding-bottom:18px;
+    }
+    to{
+        opacity:0;
+        transform:scale(0.92);
+        max-height:0;
+        margin-bottom:0;
+        padding-top:0;
+        padding-bottom:0;
+    }
+}
+
+/* ===========================
+   MODAL OVERLAY (blur background)
+=========================== */
+
+.modal-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(31,41,51,0.25);
+    backdrop-filter:blur(0px);
+    -webkit-backdrop-filter:blur(0px);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    pointer-events:none;
+    z-index:100;
+
+    transition:opacity 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.modal-overlay.is-open{
+    opacity:1;
+    pointer-events:auto;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+}
+
+/* ===========================
+   REGISTRATION REQUIRED NOTICE
+=========================== */
+
+.register-required-notice{
+    display:flex;
+    align-items:flex-start;
+    gap:7px;
+
+    margin:8px 0 18px;
+    padding:10px 12px;
+
+    border:1px solid #E8C95A;
+    border-radius:9px;
+
+    background:#FFF8DD;
+    color:#725708;
+
+    font-size:12px;
+    line-height:1.4;
+}
+
+.register-required-notice__mark,
+.required-mark{
+    color:#B84C43;
+    font-weight:800;
+}
+
+.field.has-error label{
+    color:#B84C43;
+}
+
+.field.has-error input{
+    border-color:#B84C43;
+    box-shadow:0 0 0 3px rgba(184,76,67,0.10);
+}
+
+/* ===========================
+   MODAL BOX (does NOT cover whole page)
+=========================== */
+
+.modal-box{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    max-height:85vh;
+    overflow-y:auto;
+
+    background:var(--white);
+    border-radius:20px;
+    padding:36px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+
+    transform:scale(0.85);
+    opacity:0;
+    transition:transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.modal-overlay.is-open .modal-box{
+    transform:scale(1);
+    opacity:1;
+}
+
+/* Pop-out state (closing) */
+.modal-overlay.is-closing .modal-box{
+    transform:scale(0.85);
+    opacity:0;
+}
+
+.modal-overlay.is-closing{
+    opacity:0;
+    backdrop-filter:blur(0px);
+    -webkit-backdrop-filter:blur(0px);
+}
+
+.modal-close{
+    position:absolute;
+    top:20px;
+    right:20px;
+
+    width:28px;
+    height:28px;
+
+    border:none;
+    background:none;
+    cursor:pointer;
+
+    padding:0;
+}
+
+.modal-close img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.modal-title{
+    font-size:22px;
+    font-weight:700;
+    color:var(--text-dark);
+    margin-bottom:24px;
+}
+
+/* ===========================
+   TWO-COLUMN FORM (no visible divider)
+=========================== */
+
+.modal-form.two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px 24px;
+}
+
+.field--full{
+    grid-column:1 / -1;
+}
+
+.modal-form .field input{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border-gray);
+    border-radius:10px;
+    font-size:14px;
+    font-family:var(--font);
+    outline:none;
+    transition:border-color 0.2s ease;
+}
+
+.modal-form .field input:focus{
+    border-color:var(--primary-green);
+}
+
+/* Read-only Patient ID field — visually distinct so it reads as "generated" */
+.modal-form .field input[readonly]{
+    background:var(--bg-gray);
+    color:#8A94A0;
+    cursor:not-allowed;
+}
+
+/* Rounded calendar picker button (Chrome/Edge only — see note below) */
+input[type="date"]{
+    border-radius:10px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator{
+    border-radius:6px;
+    padding:4px;
+    cursor:pointer;
+}
+
+.view-value{
+    font-size:15px;
+    color:var(--text-dark);
+    font-weight:600;
+    padding:10px 0;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:600px){
+    .modal-form.two-col{
+        grid-template-columns:1fr;
+    }
+    .modal-box{
+        padding:28px 24px;
+    }
+}
+
+/* ===========================
+   AVATAR (Register modal)
+=========================== */
+
+.avatar-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-bottom:28px;
+}
+
+.avatar-circle{
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    background:var(--light-green);
+    border:2px solid var(--border-gray);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible; /* allow the X button to sit outside the circle edge */
+
+    position:relative;
+}
+
+.avatar-preview{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.avatar-placeholder{
+    font-size:32px;
+    font-weight:300;
+    color:var(--primary-green);
+}
+
+/* "X" remove button — top right of the circle */
+.avatar-remove{
+    position:absolute;
+    top:-4px;
+    right:-4px;
+
+    width:24px;
+    height:24px;
+
+    border:none;
+    border-radius:50%;
+    background:var(--primary-green);
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+    padding:0;
+
+    transition:transform 0.15s ease;
+}
+
+.avatar-remove:hover{
+    transform:scale(1.1);
+}
+
+.avatar-remove img{
+    width:12px;
+    height:12px;
+    object-fit:contain;
+}
+
+.avatar-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.avatar-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    font-family:var(--font);
+    color:var(--text-dark);
+    cursor:pointer;
+    transition:background 0.2s ease, border-color 0.2s ease;
+}
+
+.avatar-btn:hover{
+    border-color:var(--primary-green);
+    background:var(--light-green);
+}
+
+.avatar-btn--primary{
+    background:var(--primary-green);
+    color:var(--white);
+    border-color:var(--primary-green);
+}
+
+.avatar-btn--primary:hover{
+    background:var(--dark-green);
+}
+
+/* ===========================
+   CAMERA MODAL
+=========================== */
+
+.modal-box--camera{
+    max-width:480px;
+    text-align:center;
+}
+
+#cameraOverlay{
+    z-index:200; /* always above other modals (Register/View/Edit), regardless of DOM order */
+}
+
+.camera-preview-wrap{
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    background:#000;
+    margin-bottom:20px;
+}
+
+.camera-video{
+    width:100%;
+    display:block;
+}
+
+.modal-box--camera .avatar-buttons{
+    justify-content:center;
+}
+
+/* ===========================
+   PROFILE VIEW MODAL (85% of screen)
+=========================== */
+
+.modal-box--profile{
+    width:85vw;
+    height:85vh;
+    max-width:none;
+    max-height:none;
+    padding:32px;
+    overflow:hidden;
+}
+
+.profile-layout{
+    display:grid;
+    grid-template-columns:minmax(280px, 330px) minmax(0, 1fr);
+
+    align-items:start;
+    gap:22px;
+
+    flex:1;
+    min-height:0;
+
+    overflow:hidden;
+}
+
+.profile-left-column{
+    min-width:0;
+    min-height:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+
+    max-height:100%;
+    overflow-y:auto;
+
+    padding-right:4px;
+}
+
+
+.profile-card{
+    width:100%;
+    flex-shrink:0;
+
+    background:var(--bg-gray);
+    border-radius:20px;
+    padding:32px 24px;
+
+    display:flex;
+    flex-direction:column;
+
+    height:fit-content;
+}
+
+.profile-header{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.avatar-circle--profile{
+    width:165px; /* 110px + 50% */
+    height:165px;
+    margin-bottom:16px;
+}
+
+.avatar-circle--profile .avatar-placeholder{
+    font-size:54px; /* scaled up proportionally too */
+}
+
+.profile-name{
+    font-size:22px;
+    font-weight:700;
+    color:var(--text-dark);
+    line-height:1.3;
+}
+
+.profile-id{
+    font-size:13px;
+    color:#8A94A0;
+    margin-top:4px;
+    letter-spacing:0.5px;
+}
+
+/* Left-aligned info block below the centered header — no divider line */
+.profile-meta{
+    margin-top:24px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.profile-meta-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    font-size:14px;
+    font-weight:600;
+    color:var(--text-dark);
+}
+
+.profile-meta-text{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.profile-meta-title{
+    font-size:16px;
+    font-weight:700;
+    color:var(--text-dark);
+    line-height:1.2;
+}
+
+.profile-meta-subtitle{
+    font-size:12px;
+    font-weight:500;
+    color:#8A94A0;
+    line-height:1.2;
+}
+
+/* Reserved area to the right — empty for now, ready for future content */
+.profile-details{
+    width:100%;
+    min-width:0;
+    min-height:0;
+
+    overflow-y:auto;
+
+    padding-right:4px;
+}
+
+@media (max-width:800px){
+    .modal-box--profile{
+        width:95vw;
+        height:90vh;
+        padding:20px;
+
+        display:flex;
+        flex-direction:column;
+    }
+
+    /* Both buttons pulled out of absolute positioning on mobile,
+       so they stack in normal document flow instead of floating */
+    .modal-box--profile .modal-close{
+        position:static;
+        align-self:flex-end;
+    }
+
+    .profile-actions{
+        position:static !important;
+        top:auto;
+        right:auto;
+
+        display:flex;
+        flex-direction:row;
+        flex-wrap:wrap;
+        gap:10px;
+
+        width:100%;
+        align-self:stretch;
+
+        margin-top:8px;
+        margin-bottom:16px;
+    }
+
+    .btn-edit-profile,
+    .btn-add-queue{
+        flex:1;
+        justify-content:center;
+        min-width:0;
+        padding:10px 12px;
+        font-size:12px;
+    }
+
+    .icon--edit,
+    .icon--addqueue{
+        flex-shrink:0;
+    }
+
+    .profile-layout{
+        flex-direction:column;
+        overflow-y:auto;
+        flex:1;
+        min-height:0; /* allows inner scroll instead of pushing the modal taller than the screen */
+    }
+
+    .profile-card{
+        width:100%;
+    }
+}
+
+/* ===========================
+   AVATAR ON PATIENT CARD (list view)
+=========================== */
+
+.patient-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.patient-card__avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    background:var(--light-green);
+}
+
+.patient-card__avatar--placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--primary-green);
+    font-weight:700;
+    font-size:16px;
+}
+
+.patient-card__info{
+    flex:1;
+    min-width:0;
+}
+
+/* ===========================
+   EDIT PROFILE BUTTON
+=========================== */
+
+.profile-actions{
+    position:absolute;
+    top:60px;
+    right:36px; /* shifted left from the original 20px */
+
+    display:flex;
+    gap:10px;
+}
+
+.btn-edit-profile,
+.btn-add-queue{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    font-family:var(--font);
+    color:var(--text-dark);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-edit-profile:hover{
+    border-color:var(--primary-green);
+    background:var(--light-green);
+}
+
+.btn-add-queue:hover{
+    border-color:#E8B93D;
+    background:#FBF3DC;
+}
+
+/* ===========================
+   ADD TO QUEUE MODAL
+=========================== */
+
+.modal-box--queue{
+    max-width:560px;
+    text-align:left;
+}
+
+.modal-title--left{
+    text-align:left;
+    margin-bottom:4px;
+}
+
+.modal-subtitle{
+    font-size:14px;
+    color:#8A94A0;
+    margin-bottom:24px;
+}
+
+.required-mark{
+    color:#B84C43;
+}
+
+.optional-mark{
+    font-weight:400;
+    color:#8A94A0;
+    font-size:12px;
+}
+
+#queueForm textarea{
+    width:100%;
+    min-height:70px;
+    padding:12px 14px;
+    border:1px solid var(--border-gray);
+    border-radius:10px;
+    font-size:14px;
+    font-family:var(--font);
+    resize:vertical;
+    outline:none;
+}
+
+#queueForm textarea:focus{
+    border-color:var(--primary-green);
+}
+
+.section-label{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-dark);
+    margin:20px 0 12px;
+}
+
+.vitals-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px 20px;
+}
+
+.queue-edit__section--noheader{
+    margin-bottom:24px;
+}
+
+.queue-edit__section--noheader h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin:0 0 10px;
+    font-size:13px;
+    font-weight:750;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:var(--dark-green);
+}
+
+.queue-edit__section--noheader h3 .icon{
+    background-color:var(--dark-green);
+    width:15px;
+    height:15px;
+}
+
+.queue-edit-lab-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+
+    padding:9px 12px;
+    margin-bottom:8px;
+    border-radius:10px;
+
+    border:1px solid var(--border-gray);
+    background:var(--white);
+}
+
+.queue-edit-lab-item__title{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-dark);
+    overflow-wrap:anywhere;
+}
+
+.queue-edit-lab-item__remove{
+    flex-shrink:0;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+
+    border:none;
+    background:#F8E8E6;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+}
+
+.queue-edit-lab-item__remove .icon--delete{
+    width:13px;
+    height:13px;
+}
+
+.queue-edit-lab-item__remove:hover{
+    background:#B84C43;
+}
+
+.queue-edit-lab-item__remove:hover .icon--delete{
+    background-color:var(--white);
+}
+
+.queue-edit__lab-add-btn{
+    margin-top:8px;
+    padding:9px 14px;
+    border-radius:9px;
+
+    border:1.5px dashed var(--primary-green);
+    background:var(--light-green);
+    color:var(--dark-green);
+
+    font-family:var(--font);
+    font-size:12.5px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.queue-edit__lab-add-btn:hover{
+    background:var(--primary-green);
+    color:var(--white);
+    border-style:solid;
+}
+
+.queue-details-lab-empty{
+    font-size:12.5px;
+    font-style:italic;
+    color:#8A94A0;
+    margin-bottom:8px;
+}
+
+.queue-edit-lab-pending{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+
+    padding:9px 12px;
+    margin-bottom:8px;
+    border-radius:10px;
+
+    border:1px dashed var(--border-gray);
+    background:var(--bg-gray);
+}
+
+.queue-edit-lab-pending__name{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-dark);
+    overflow-wrap:anywhere;
+}
+
+.queue-edit-lab-pending__status{
+    font-size:11px;
+    font-weight:600;
+    color:#68786C;
+}
+
+.queue-edit-lab-pending__status--error{
+    color:#B84C43;
+}
+
+.queue-edit-lab-pending__status--ready{
+    color:var(--dark-green);
+}
+
+.queue-edit-lab-pending__actions{
+    display:flex;
+    gap:6px;
+}
+
+.queue-edit-lab-pending__upload,
+.queue-edit-lab-pending__cancel{
+    padding:6px 10px;
+    border-radius:7px;
+
+    font-size:11.5px;
+    font-weight:700;
+    font-family:var(--font);
+
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+}
+
+.queue-edit-lab-pending__upload{
+    border:1px solid var(--primary-green);
+    background:var(--primary-green);
+    color:var(--white);
+}
+
+.queue-edit-lab-pending__upload:disabled{
+    opacity:0.5;
+    cursor:default;
+}
+
+.queue-edit-lab-pending__cancel{
+    border:1px solid var(--border-gray);
+    background:var(--white);
+    color:#5E6B62;
+}
+
+.queue-edit__status{
+    margin:10px 0 0;
+    padding:10px 12px;
+    border-radius:9px;
+    font-size:12.5px;
+    font-weight:600;
+}
+
+.queue-edit__status--success{
+    background:#E6F3E8;
+    color:#2F6E36;
+}
+
+.queue-edit__status--error{
+    background:#F8E8E6;
+    color:#8F3D35;
+}
+
+.queue-submit-btn{
+    width:100%;
+}
+
+@media (max-width:600px){
+    .vitals-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+.patient-card__header{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.patient-card__id{
+    font-size:12px;
+    color:#8A94A0;
+    font-weight:500;
+}
+
+.patient-card__meta{
+    display:flex;
+    gap:16px;
+    margin-top:4px;
+    flex-wrap:wrap;
+}
+
+.meta-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:#8A94A0;
+}
+
+.icon--sm{
+    width:14px;
+    height:14px;
+}
+
+/* ===========================
+   TOAST NOTIFICATION
+=========================== */
+
+.toast{
+    position:fixed;
+    bottom:32px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+
+    background:var(--text-dark);
+    color:var(--white);
+    padding:14px 24px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:600;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+    opacity:0;
+    pointer-events:none;
+    z-index:500;
+
+    transition:opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.is-visible{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* ===========================
+   MED. CERTIFICATE BUTTON
+=========================== */
+
+.btn-med-cert{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    background:#EAF1FB;
+    border:1px solid #B7CDEF;
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:600;
+    font-family:var(--font);
+    color:#2C5FA8;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-med-cert:hover{
+    background:#D6E4F7;
+    border-color:#7FA6DD;
+}
+
+.icon--print{
+    background-color:#2C5FA8;
+    -webkit-mask-image:url('../images/printico.png');
+    mask-image:url('../images/printico.png');
+}
+
+/* ===========================
+   MEDICAL CERTIFICATE MODAL
+=========================== */
+
+.modal-box--medcert{
+    max-width:720px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:var(--bg-gray);
+    padding:32px;
+}
+
+.medcert-paper{
+    background:var(--white);
+
+    /*
+       A5 landscape size:
+       210 mm wide × 148 mm high
+    */
+    width:210mm;
+    min-height:148mm;
+    max-width:100%;
+
+    margin:0 auto 24px;
+    padding:12mm 16mm;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.1);
+    box-sizing:border-box;
+
+    display:flex;
+    flex-direction:column;
+
+    font-size:11px;
+    color:var(--text-dark);
+    line-height:1.45;
+}
+
+.medcert-header{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    border-bottom:2px solid var(--primary-green);
+
+    padding-bottom:9px;
+    margin-bottom:14px;
+}
+
+.medcert-logo{
+    width:38px;
+    height:38px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.medcert-clinic-name{
+    font-size:13px;
+    font-weight:700;
+    color:var(--dark-green);
+}
+
+.medcert-clinic-line{
+    font-size:9px;
+    line-height:1.3;
+    color:#5A6B60;
+}
+
+.medcert-title{
+    text-align:center;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:var(--text-dark);
+    margin-bottom:14px;
+}
+
+.medcert-body{
+    margin-bottom:12px;
+
+    text-align:justify;
+    line-height:1.7;
+
+    color:var(--text-dark);
+}
+
+/* First-line indentation for the formal certificate statement */
+.medcert-body--indented{
+    text-indent:42px;
+}
+
+.medcert-body strong{
+    font-weight:700;
+}
+
+.medcert-field{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-bottom:10px;
+}
+
+.medcert-field-label{
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.medcert-blank{
+    display:inline-block;
+    border-bottom:1px solid var(--text-dark);
+}
+
+.medcert-blank--long{
+    width:100%;
+    margin-top:6px;
+}
+
+.medcert-blank--full{
+    flex:1;
+}
+
+.medcert-signature{
+    width:250px;
+
+    margin-top:auto;
+    margin-left:auto;
+
+    padding-top:24px;
+
+    text-align:center;
+}
+
+.medcert-signature-line{
+    width:100%;
+    height:32px;
+
+    margin-bottom:6px;
+
+    border-bottom:1px solid var(--text-dark);
+}
+
+.medcert-signature-space{
+    width:100%;
+    height:28px;
+
+    margin-bottom:5px;
+
+    border-bottom:1px solid var(--text-dark);
+}
+
+.medcert-doctor-name{
+    min-width:245px;
+
+    font-weight:700;
+    font-size:13px;
+    line-height:1.3;
+    white-space:nowrap;
+}
+
+.medcert-doctor-detail{
+    font-size:11px;
+    color:#5A6B60;
+}
+
+.medcert-actions{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+}
+
+.medcert-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    border-radius:10px;
+    padding:12px 22px;
+    font-size:14px;
+    font-weight:600;
+    font-family:var(--font);
+    cursor:pointer;
+    border:none;
+    transition:background 0.2s ease;
+}
+
+.medcert-btn__icon{
+    width:16px;
+    height:16px;
+    object-fit:contain;
+}
+
+.medcert-btn--cancel{
+    background:var(--bg-gray);
+    color:var(--text-dark);
+    border:1px solid var(--border-gray);
+}
+
+/* Make the Cancel button X icon black and clearly visible */
+.medcert-btn--cancel .medcert-btn__icon{
+    filter:brightness(0);
+    opacity:0.85;
+}
+
+.medcert-btn--cancel:hover{
+    background:var(--border-gray);
+}
+
+.medcert-btn--print{
+    background:var(--primary-green);
+    color:var(--white);
+}
+
+.medcert-btn--print:hover{
+    background:var(--dark-green);
+}
+
+/* ===========================
+   PRINT-ONLY VISIBILITY
+=========================== */
+
+/*
+   Removes the browser's printable margin area where the
+   date, page title, page number, and URL normally appear.
+*/
+@page{
+    size:A5 landscape;
+    margin:0;
+}
+
+@media print{
+
+    html,
+    body{
+        width:100% !important;
+        height:auto !important;
+        margin:0 !important;
+        padding:0 !important;
+        overflow:visible !important;
+        background:#FFFFFF !important;
+    }
+
+    body *{
+        visibility:hidden;
+    }
+
+    #medCertOverlay,
+    #medCertOverlay *{
+        visibility:visible;
+    }
+
+    #medCertOverlay{
+        position:absolute !important;
+        top:0 !important;
+        left:0 !important;
+        width:100% !important;
+        height:auto !important;
+        margin:0 !important;
+        padding:0 !important;
+        background:none !important;
+        opacity:1 !important;
+        overflow:visible !important;
+    }
+
+    .modal-box--medcert{
+        position:static !important;
+        width:100% !important;
+        max-width:none !important;
+        max-height:none !important;
+        margin:0 !important;
+        padding:0 !important;
+        overflow:visible !important;
+        background:none !important;
+        box-shadow:none !important;
+        transform:none !important;
+        opacity:1 !important;
+    }
+
+    #medCertPrintArea{
+    width:210mm !important;
+    min-width:210mm !important;
+    max-width:210mm !important;
+
+    height:148mm !important;
+    min-height:148mm !important;
+    max-height:148mm !important;
+
+    margin:0 !important;
+    padding:12mm 16mm !important;
+
+    box-shadow:none !important;
+    box-sizing:border-box !important;
+
+    overflow:hidden !important;
+    page-break-after:avoid !important;
+}
+
+    .medcert-actions{
+        display:none !important;
+    }
+}
+
+/* ===========================
+   PROFILE TOOLBAR
+   Reusable and ready for more buttons
+=========================== */
+
+.modal-box--profile{
+    display:flex;
+    flex-direction:column;
+}
+
+.profile-toolbar{
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-end;
+    gap:14px;
+
+    width:100%;
+    margin-bottom:20px;
+
+    flex-shrink:0;
+}
+
+/* The close button now stays inside the toolbar */
+.profile-toolbar .modal-close{
+    position:static;
+
+    width:28px;
+    height:28px;
+
+    flex-shrink:0;
+}
+
+/* Allow the profile content to use the remaining modal height */
+.modal-box--profile .profile-layout{
+    flex:1;
+    height:auto;
+    min-height:0;
+}
+
+/* ===========================
+   PROFILE ACTION GRID
+=========================== */
+
+.profile-actions{
+    position:static;
+
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,
+        minmax(145px, 1fr)
+    );
+
+    gap:10px;
+
+    width:100%;
+    max-width:570px;
+    margin-left:auto;
+}
+
+/* ===========================
+   SHARED PROFILE ACTION BUTTON
+=========================== */
+
+.profile-action-btn{
+    width:100%;
+    min-width:0;
+    min-height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:10px 15px;
+
+    background:#EAF1FB;
+    border:1px solid #B7CDEF;
+    border-radius:10px;
+
+    color:#2C5FA8;
+
+    font-family:var(--font);
+    font-size:13px;
+    font-weight:600;
+    line-height:1.2;
+
+    cursor:pointer;
+    white-space:nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.15s ease;
+}
+
+.profile-action-btn:hover{
+    background:#D6E4F7;
+    border-color:#7FA6DD;
+
+    box-shadow:0 4px 12px rgba(44,95,168,0.14);
+
+    transform:translateY(-1px);
+}
+
+.profile-action-btn:active{
+    transform:translateY(0);
+}
+
+.profile-action-btn:focus-visible{
+    outline:3px solid rgba(44,95,168,0.22);
+    outline-offset:2px;
+}
+
+/* Make every icon match the Med. Certificate button */
+.profile-action-btn .icon{
+    width:17px;
+    height:17px;
+
+    flex-shrink:0;
+
+    background-color:#2C5FA8;
+}
+
+/* Correct image path from the CSS folder */
+.icon--print{
+    background-color:#2C5FA8;
+
+    -webkit-mask-image:url('../images/printico.png');
+    mask-image:url('../images/printico.png');
+}
+
+/* The old Add to Queue icon was yellow.
+   This overrides it only inside the matching profile button. */
+.profile-action-btn .icon--addqueue{
+    background-color:#2C5FA8;
+}
+
+.profile-action-btn__label{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+/* ===========================
+   TABLET AND MOBILE PROFILE
+=========================== */
+
+@media (max-width:800px){
+
+    .modal-box--profile{
+        width:95vw;
+        height:90vh;
+        padding:20px;
+    }
+
+    .profile-toolbar{
+        display:flex;
+        flex-direction:column-reverse;
+        align-items:stretch;
+
+        gap:12px;
+        margin-bottom:16px;
+    }
+
+    .profile-toolbar .modal-close{
+        align-self:flex-end;
+    }
+
+    .profile-actions{
+        width:100%;
+        max-width:none;
+        margin:0;
+
+        grid-template-columns:repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .profile-action-btn{
+        min-height:46px;
+        padding:11px 12px;
+
+        white-space:normal;
+        text-align:center;
+    }
+
+    /*
+       When there is an odd number of buttons,
+       the final button fills the remaining row.
+
+       This also works automatically after adding
+       more buttons in the future.
+    */
+    .profile-action-btn:last-child:nth-child(odd){
+        grid-column:1 / -1;
+    }
+
+    .modal-box--profile .profile-layout{
+        flex-direction:column;
+        overflow-y:auto;
+        flex:1;
+        min-height:0;
+    }
+
+    .modal-box--profile .profile-card{
+        width:100%;
+    }
+}
+
+/* Very narrow cellphone screens */
+@media (max-width:430px){
+
+    .profile-actions{
+        grid-template-columns:1fr;
+    }
+
+    .profile-action-btn:last-child:nth-child(odd){
+        grid-column:auto;
+    }
+
+    .profile-action-btn{
+        justify-content:flex-start;
+        padding-left:18px;
+
+        text-align:left;
+    }
+}
+
+/* ===========================
+   UNIQUE PROFILE BUTTON COLORS
+=========================== */
+
+/* EDIT — clinic green */
+.profile-action-btn--edit{
+    background:#E6F3E8;
+    border-color:#B9D9BD;
+    color:#2F6E36;
+}
+
+.profile-action-btn--edit .icon{
+    background-color:#2F6E36;
+}
+
+.profile-action-btn--edit:hover{
+    background:#D3EAD6;
+    border-color:#83B889;
+    box-shadow:0 4px 12px rgba(47,110,54,0.16);
+}
+
+.profile-action-btn--edit:focus-visible{
+    outline-color:rgba(47,110,54,0.25);
+}
+
+
+/* MEDICAL CERTIFICATE — keep current blue */
+.profile-action-btn--medcert{
+    background:#EAF1FB;
+    border-color:#B7CDEF;
+    color:#2C5FA8;
+}
+
+.profile-action-btn--medcert .icon{
+    background-color:#2C5FA8;
+}
+
+.profile-action-btn--medcert:hover{
+    background:#D6E4F7;
+    border-color:#7FA6DD;
+    box-shadow:0 4px 12px rgba(44,95,168,0.14);
+}
+
+.profile-action-btn--medcert:focus-visible{
+    outline-color:rgba(44,95,168,0.25);
+}
+
+/* DOWNLOAD MEDICAL RECORD — teal, distinct from existing palette */
+.profile-action-btn--medrecord{
+    background:#E1F5F5;
+    border-color:#9FD8D8;
+    color:#0E6E6E;
+}
+
+.profile-action-btn--medrecord .icon{
+    background-color:#0E6E6E;
+}
+
+.profile-action-btn--medrecord:hover{
+    background:#CDEDED;
+    border-color:#7CC6C6;
+    box-shadow:0 4px 12px rgba(14,110,110,0.16);
+}
+
+.profile-action-btn--medrecord:focus-visible{
+    outline-color:rgba(14,110,110,0.25);
+}
+
+
+/* ADD TO QUEUE — warm yellow */
+.profile-action-btn--queue{
+    background:#FFF4D6;
+    border-color:#EBCF82;
+    color:#9A6A08;
+}
+
+.profile-action-btn--queue .icon{
+    background-color:#9A6A08;
+}
+
+.profile-action-btn--queue:hover{
+    background:#FBE7AE;
+    border-color:#D9AE3B;
+    box-shadow:0 4px 12px rgba(154,106,8,0.16);
+}
+
+.profile-action-btn--queue:focus-visible{
+    outline-color:rgba(154,106,8,0.25);
+}
+
+/* ===========================
+   MEDICAL CERTIFICATE
+   INLINE BLANK AFTER "DUE TO"
+=========================== */
+
+.medcert-blank--inline{
+    display:inline-block;
+
+    width:150px;
+    min-width:110px;
+
+    margin-left:4px;
+
+    vertical-align:baseline;
+    transform:translateY(-1px);
+}
+
+/* ===========================
+   LABORATORY RESULTS ICON
+=========================== */
+
+.icon--laboratory{
+    -webkit-mask-image:url('../images/labico.png');
+    mask-image:url('../images/labico.png');
+}
+
+
+/* ===========================
+   PROFILE DETAILS AREA
+=========================== */
+
+.profile-details{
+    flex:1;
+    min-width:0;
+    align-self:stretch;
+
+    display:flex;
+
+    overflow-y:auto;
+}
+
+
+/* ===========================
+   LABORATORY RESULTS CARD
+=========================== */
+
+.laboratory-results-card{
+    position:relative;
+
+    flex:1;
+    width:100%;
+    min-width:0;
+    min-height:420px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:linear-gradient(
+        145deg,
+        #F3FAF8 0%,
+        #E8F5F2 100%
+    );
+
+    border:1px solid #C5E1DB;
+    border-radius:20px;
+
+    padding:26px;
+
+    overflow:hidden;
+
+    box-shadow:0 6px 20px rgba(47,127,120,0.08);
+}
+
+/* Teal accent strip */
+.laboratory-results-card::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:6px;
+
+    background:#2F7F78;
+}
+
+
+/* ===========================
+   LABORATORY CARD HEADER
+=========================== */
+
+.laboratory-results-card__header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding-bottom:20px;
+    margin-bottom:20px;
+
+    border-bottom:1px solid #C5E1DB;
+}
+
+.laboratory-results-card__icon-wrap{
+    width:48px;
+    height:48px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#D3EBE6;
+    border:1px solid #B7DAD3;
+    border-radius:14px;
+}
+
+.laboratory-results-card__icon-wrap .icon{
+    width:25px;
+    height:25px;
+
+    background-color:#2F7F78;
+}
+
+.laboratory-results-card__heading{
+    min-width:0;
+}
+
+.laboratory-results-card__title{
+    margin:0;
+
+    font-size:19px;
+    font-weight:700;
+    line-height:1.3;
+
+    color:#245F5A;
+}
+
+.laboratory-results-card__subtitle{
+    margin-top:3px;
+
+    font-size:12px;
+    font-weight:500;
+    line-height:1.4;
+
+    color:#6D8D88;
+}
+
+
+/* ===========================
+   LABORATORY CARD BODY
+=========================== */
+
+.laboratory-results-card__body{
+    flex:1;
+    min-height:0;
+
+    display:flex;
+}
+
+.laboratory-results-empty{
+    flex:1;
+    min-height:220px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.58);
+    border:1px dashed #A9D1C9;
+    border-radius:16px;
+}
+
+.laboratory-results-empty__icon{
+    width:42px;
+    height:42px;
+
+    margin-bottom:14px;
+
+    background-color:#6BA69F;
+    opacity:0.75;
+}
+
+.laboratory-results-empty__title{
+    margin:0;
+
+    font-size:15px;
+    font-weight:700;
+
+    color:#245F5A;
+}
+
+.laboratory-results-empty__message{
+    max-width:310px;
+
+    margin-top:6px;
+
+    font-size:12px;
+    font-weight:500;
+    line-height:1.5;
+
+    color:#78938F;
+}
+
+
+/* ===========================
+   TABLET AND MOBILE LAYOUT
+=========================== */
+
+@media (max-width:800px){
+
+    .profile-details{
+        width:100%;
+        flex:none;
+
+        overflow:visible;
+    }
+
+    .laboratory-results-card{
+        width:100%;
+        min-height:300px;
+
+        padding:22px;
+    }
+
+    .laboratory-results-empty{
+        min-height:180px;
+    }
+}
+
+
+/* ===========================
+   SMALL CELLPHONE LAYOUT
+=========================== */
+
+@media (max-width:430px){
+
+    .laboratory-results-card{
+        min-height:270px;
+
+        padding:18px;
+
+        border-radius:16px;
+    }
+
+    .laboratory-results-card__header{
+        gap:11px;
+
+        padding-bottom:16px;
+        margin-bottom:16px;
+    }
+
+    .laboratory-results-card__icon-wrap{
+        width:42px;
+        height:42px;
+
+        border-radius:12px;
+    }
+
+    .laboratory-results-card__icon-wrap .icon{
+        width:22px;
+        height:22px;
+    }
+
+    .laboratory-results-card__title{
+        font-size:16px;
+    }
+
+    .laboratory-results-card__subtitle{
+        font-size:11px;
+    }
+
+    .laboratory-results-empty{
+        min-height:160px;
+
+        padding:24px 16px;
+    }
+}
+
+/* ===========================
+   LABORATORY FILE STATUS
+=========================== */
+
+.lab-file-name{
+    line-height:1.4;
+    word-break:break-word;
+}
+
+.lab-file-name.is-processing{
+    color:#8A6A18;
+}
+
+.lab-file-name.is-ready{
+    color:#2F7F78;
+}
+
+.lab-file-name.is-error{
+    color:#B84C43;
+}
+
+.queue-submit-btn:disabled{
+    cursor:wait;
+    opacity:0.7;
+}
+
+
+/* ===========================
+   LABORATORY RESULTS LIST
+=========================== */
+
+.laboratory-results-card__body{
+    flex:1;
+    min-height:0;
+
+    display:block;
+
+    overflow-y:auto;
+}
+
+.laboratory-results-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+    width:100%;
+}
+
+.laboratory-results-empty[hidden]{
+    display:none !important;
+}
+
+
+/* ===========================
+   CLICKABLE LAB RESULT
+=========================== */
+
+.laboratory-result-item{
+    width:100%;
+    min-width:0;
+
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    padding:14px 15px;
+
+    background:rgba(255,255,255,0.78);
+    border:1px solid #C5E1DB;
+    border-radius:14px;
+
+    font-family:var(--font);
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.laboratory-result-item:hover{
+    background:#FFFFFF;
+    border-color:#77B5AA;
+
+    box-shadow:
+        0 7px 18px
+        rgba(47,127,120,0.13);
+
+    transform:translateY(-2px);
+}
+
+.laboratory-result-item:focus-visible{
+    outline:3px solid
+        rgba(47,127,120,0.22);
+
+    outline-offset:2px;
+}
+
+.laboratory-result-item.is-entering{
+    animation:
+        laboratoryResultPopIn
+        0.4s
+        cubic-bezier(
+            0.34,
+            1.56,
+            0.64,
+            1
+        );
+}
+
+@keyframes laboratoryResultPopIn{
+    from{
+        opacity:0;
+        transform:
+            scale(0.88)
+            translateY(-10px);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+.laboratory-result-item__icon{
+    width:42px;
+    height:42px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#D3EBE6;
+    border-radius:12px;
+}
+
+.laboratory-result-item__icon .icon{
+    width:22px;
+    height:22px;
+
+    background-color:#2F7F78;
+}
+
+.laboratory-result-item__content{
+    flex:1;
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.laboratory-result-item__title{
+    overflow:hidden;
+
+    color:#245F5A;
+
+    font-size:13px;
+    font-weight:700;
+    line-height:1.35;
+
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.laboratory-result-item__details{
+    color:#78938F;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.laboratory-result-item__open{
+    flex-shrink:0;
+
+    padding:6px 10px;
+
+    background:#E3F2EF;
+    border-radius:999px;
+
+    color:#2F7F78;
+
+    font-size:11px;
+    font-weight:700;
+}
+
+
+/* ===========================
+   LABORATORY PDF MODAL
+=========================== */
+
+#labPdfOverlay{
+    z-index:260;
+}
+
+.modal-box--lab-pdf{
+    width:85vw;
+    height:85vh;
+
+    max-width:none;
+    max-height:none;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:0;
+
+    overflow:hidden;
+
+    background:#F4FAF8;
+    border:1px solid #C5E1DB;
+    border-radius:22px;
+}
+
+.lab-pdf-close{
+    top:18px;
+    right:18px;
+
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:8px;
+
+    background:#FFFFFF;
+    border:1px solid #C5E1DB;
+    border-radius:50%;
+
+    box-shadow:
+        0 3px 10px
+        rgba(31,41,51,0.12);
+
+    z-index:5;
+}
+
+.lab-pdf-close img{
+    filter:brightness(0);
+}
+
+.lab-pdf-header{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    min-height:88px;
+
+    padding:
+        18px
+        72px
+        18px
+        24px;
+
+    background:#FFFFFF;
+    border-bottom:1px solid #C5E1DB;
+
+    flex-shrink:0;
+}
+
+.lab-pdf-header__icon{
+    width:46px;
+    height:46px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#D3EBE6;
+    border-radius:13px;
+}
+
+.lab-pdf-header__icon .icon{
+    width:25px;
+    height:25px;
+
+    background-color:#2F7F78;
+}
+
+.lab-pdf-header__text{
+    min-width:0;
+}
+
+.lab-pdf-title{
+    margin:0;
+
+    overflow:hidden;
+
+    color:#245F5A;
+
+    font-size:17px;
+    font-weight:700;
+    line-height:1.3;
+
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.lab-pdf-subtitle{
+    margin-top:3px;
+
+    color:#78938F;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.lab-pdf-viewer{
+    flex:1;
+    min-height:0;
+
+    margin:18px;
+
+    overflow:hidden;
+
+    background:#DCE7E4;
+    border:1px solid #C5E1DB;
+    border-radius:16px;
+
+    box-shadow:
+        inset 0 1px 4px
+        rgba(31,41,51,0.08);
+}
+
+.lab-pdf-frame{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    border:0;
+
+    background:#FFFFFF;
+}
+
+
+/* ===========================
+   LABORATORY READING PDF VIEWER
+   (pastel violet theme)
+=========================== */
+
+.modal-box--lab-reading-pdf{
+    width:85vw;
+    height:85vh;
+
+    max-width:none;
+    max-height:none;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:0;
+
+    overflow:hidden;
+
+    background:#FAF5FC;
+    border:1px solid #E3D3EA;
+    border-radius:22px;
+}
+
+.lab-reading-pdf-close{
+    position:absolute;
+    top:18px;
+    right:18px;
+
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:8px;
+
+    background:#FFFFFF;
+    border:1px solid #E3D3EA;
+    border-radius:50%;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 3px 10px
+        rgba(86,48,95,0.14);
+
+    z-index:5;
+}
+
+.lab-reading-pdf-close img{
+    filter:brightness(0);
+}
+
+.lab-reading-pdf-header{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    min-height:88px;
+
+    padding:
+        18px
+        72px
+        18px
+        24px;
+
+    background:#FFFFFF;
+    border-bottom:1px solid #E3D3EA;
+
+    flex-shrink:0;
+}
+
+.lab-reading-pdf-header__icon{
+    width:46px;
+    height:46px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#EADDF1;
+    border-radius:13px;
+}
+
+.lab-reading-pdf-header__icon .icon{
+    width:25px;
+    height:25px;
+
+    background-color:#6F3F7A;
+}
+
+.lab-reading-pdf-header__text{
+    min-width:0;
+}
+
+.lab-reading-pdf-title{
+    margin:0;
+
+    overflow:hidden;
+
+    color:#4D2856;
+
+    font-size:17px;
+    font-weight:700;
+    line-height:1.3;
+
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.lab-reading-pdf-subtitle{
+    margin-top:3px;
+
+    color:#8B7690;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.lab-reading-pdf-viewer{
+    flex:1;
+    min-height:0;
+
+    margin:18px;
+
+    overflow:hidden;
+
+    background:#EFE1F3;
+    border:1px solid #E3D3EA;
+    border-radius:16px;
+
+    box-shadow:
+        inset 0 1px 4px
+        rgba(86,48,95,0.10);
+}
+
+.lab-reading-pdf-frame{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    border:0;
+
+    background:#FFFFFF;
+}
+
+@media (max-width:800px){
+
+    .modal-box--lab-reading-pdf{
+        width:95vw;
+        height:90vh;
+
+        border-radius:18px;
+    }
+
+    .lab-reading-pdf-header{
+        min-height:80px;
+
+        padding:
+            15px
+            60px
+            15px
+            16px;
+    }
+
+    .lab-reading-pdf-viewer{
+        margin:12px;
+        border-radius:12px;
+    }
+}
+
+@media (max-width:430px){
+
+    .lab-reading-pdf-header__icon{
+        width:40px;
+        height:40px;
+    }
+
+    .lab-reading-pdf-title{
+        font-size:14px;
+    }
+
+    .lab-reading-pdf-viewer{
+        margin:8px;
+    }
+}
+
+
+/* ===========================
+   MOBILE LAB RESULTS
+=========================== */
+
+@media (max-width:800px){
+
+    .modal-box--lab-pdf{
+        width:95vw;
+        height:90vh;
+
+        border-radius:18px;
+    }
+
+    .lab-pdf-header{
+        min-height:80px;
+
+        padding:
+            15px
+            60px
+            15px
+            16px;
+    }
+
+    .lab-pdf-viewer{
+        margin:12px;
+        border-radius:12px;
+    }
+}
+
+@media (max-width:430px){
+
+    .laboratory-result-item{
+        gap:10px;
+
+        padding:12px;
+    }
+
+    .laboratory-result-item__icon{
+        width:38px;
+        height:38px;
+    }
+
+    .laboratory-result-item__title{
+        white-space:normal;
+    }
+
+    .laboratory-result-item__open{
+        display:none;
+    }
+
+    .lab-pdf-header__icon{
+        width:40px;
+        height:40px;
+    }
+
+    .lab-pdf-title{
+        font-size:14px;
+    }
+
+    .lab-pdf-viewer{
+        margin:8px;
+    }
+}
+
+/* ===========================
+   LABORATORY RESULT DELETE
+=========================== */
+
+.laboratory-result-item{
+    position:relative;
+    overflow:hidden;
+
+    /*
+       Extra space prevents the View label
+       and file name from touching the
+       delete button.
+    */
+    padding-right:64px;
+}
+
+.laboratory-result-item__open{
+    margin-right:34px;
+}
+
+
+/* Same appearance as patient deletion */
+.laboratory-result-delete{
+    position:absolute;
+    top:50%;
+    right:14px;
+
+    width:32px;
+    height:32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+
+    background:#F4E3E2;
+    border:none;
+    border-radius:50%;
+
+    cursor:pointer;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:
+        translateY(-50%)
+        scale(0.8);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.laboratory-result-item:hover
+.laboratory-result-delete,
+.laboratory-result-item:focus-within
+.laboratory-result-delete{
+    opacity:1;
+    pointer-events:auto;
+
+    transform:
+        translateY(-50%)
+        scale(1);
+}
+
+.laboratory-result-delete:hover{
+    background:#B84C43;
+}
+
+.laboratory-result-delete:active{
+    transform:
+        translateY(-50%)
+        scale(0.92);
+}
+
+.laboratory-result-delete:focus-visible{
+    opacity:1;
+    pointer-events:auto;
+
+    outline:3px solid
+        rgba(184,76,67,0.22);
+
+    outline-offset:2px;
+
+    transform:
+        translateY(-50%)
+        scale(1);
+}
+
+.laboratory-result-delete .icon--delete{
+    width:16px;
+    height:16px;
+
+    background-color:#B84C43;
+
+    transition:
+        background-color 0.2s ease;
+}
+
+.laboratory-result-delete:hover
+.icon--delete{
+    background-color:#FFFFFF;
+}
+
+.laboratory-result-delete:disabled{
+    cursor:wait;
+    opacity:0.55;
+}
+
+
+/* ===========================
+   LABORATORY DELETE ANIMATION
+=========================== */
+
+.laboratory-result-item.is-removing{
+    pointer-events:none;
+
+    animation:
+        laboratoryResultRemove
+        0.3s ease forwards;
+}
+
+@keyframes laboratoryResultRemove{
+    from{
+        opacity:1;
+
+        max-height:100px;
+
+        margin-bottom:0;
+        padding-top:14px;
+        padding-bottom:14px;
+
+        transform:scale(1);
+    }
+
+    to{
+        opacity:0;
+
+        max-height:0;
+
+        margin-bottom:-12px;
+        padding-top:0;
+        padding-bottom:0;
+
+        border-width:0;
+
+        transform:scale(0.92);
+    }
+}
+
+
+/* ===========================
+   MOBILE DELETE CONTROL
+=========================== */
+
+@media (max-width:800px){
+
+    /*
+       Phones do not have hover, so the
+       delete button stays visible.
+    */
+    .laboratory-result-delete{
+        opacity:1;
+        pointer-events:auto;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+    }
+
+    .laboratory-result-item{
+        padding-right:58px;
+    }
+
+    .laboratory-result-item__open{
+        margin-right:28px;
+    }
+}
+
+/* ===========================
+   LOCATION ICON
+=========================== */
+
+.icon--location{
+    -webkit-mask-image:url('../images/locico.png');
+    mask-image:url('../images/locico.png');
+}
+
+/* ===========================
+   PATIENT INFORMATION FORMS
+=========================== */
+
+.patient-information-form{
+    max-height:none;
+    padding-right:0;
+    overflow:visible;
+}
+
+/* ===========================
+   REGISTER AND EDIT MODALS
+   One scrollbar for all content
+=========================== */
+
+#registerModal,
+#editModal{
+    width:min(92vw, 760px);
+    max-width:760px;
+    max-height:88vh;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    padding:32px;
+}
+
+#registerModal .avatar-section,
+#editModal .avatar-section{
+    flex-shrink:0;
+}
+
+#registerModal .modal-form,
+#editModal .modal-form{
+    overflow:visible;
+}
+
+@media (max-width:700px){
+
+    #registerModal,
+    #editModal{
+        width:94vw;
+        max-height:90vh;
+        padding:24px 18px;
+    }
+
+    #registerModal .two-col,
+    #editModal .two-col{
+        grid-template-columns:1fr;
+    }
+}
+
+.patient-information-form textarea{
+    width:100%;
+    resize:vertical;
+
+    min-height:76px;
+    padding:11px 12px;
+
+    border:1px solid var(--border-gray);
+    border-radius:9px;
+
+    background:var(--white);
+    color:var(--text-dark);
+
+    font-family:var(--font);
+    font-size:14px;
+    line-height:1.45;
+
+    outline:none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.patient-information-form textarea:focus{
+    border-color:var(--primary-green);
+    box-shadow:0 0 0 3px rgba(75,149,80,0.12);
+}
+
+.register-required-notice{
+    display:flex;
+    align-items:flex-start;
+    gap:7px;
+
+    margin-bottom:4px;
+    padding:10px 12px;
+
+    border:1px solid #E8C95A;
+    border-radius:9px;
+
+    background:#FFF8DD;
+    color:#725708;
+
+    font-size:12px;
+    line-height:1.4;
+}
+
+.register-required-notice__mark,
+.required-mark{
+    color:#E43E46;
+    font-weight:800;
+}
+
+.optional-mark{
+    color:#8A94A0;
+    font-size:11px;
+    font-weight:500;
+}
+
+.field-description{
+    margin:3px 0 7px;
+
+    color:#7B8780;
+    font-size:11px;
+    line-height:1.4;
+}
+
+.form-section-heading{
+    margin-top:6px;
+    padding-top:15px;
+
+    border-top:1px solid var(--border-gray);
+}
+
+.form-section-heading h3{
+    color:var(--dark-green);
+    font-size:15px;
+}
+
+.form-section-heading p{
+    margin-top:3px;
+
+    color:#849089;
+    font-size:11px;
+}
+
+.social-history-fieldset{
+    padding:14px;
+
+    border:1px solid var(--border-gray);
+    border-radius:12px;
+}
+
+.social-history-fieldset legend{
+    padding:0 5px;
+
+    color:var(--text-dark);
+    font-size:13px;
+    font-weight:700;
+}
+
+.social-history-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.social-history-option{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:9px 12px;
+
+    border:1px solid var(--border-gray);
+    border-radius:9px;
+
+    background:var(--bg-gray);
+
+    font-size:13px;
+    cursor:pointer;
+}
+
+.social-history-option input{
+    width:16px;
+    height:16px;
+
+    accent-color:var(--primary-green);
+}
+
+/* Required-field error effect */
+.field.has-error label{
+    color:#E43E46;
+}
+
+.field.has-error input,
+.field.has-error textarea{
+    border-color:#F15B64;
+    box-shadow:0 0 0 3px rgba(241,91,100,0.12);
+}
+
+.field.has-error input:focus,
+.field.has-error textarea:focus{
+    border-color:#E43E46;
+    box-shadow:0 0 0 3px rgba(241,91,100,0.18);
+}
+
+/* ===========================
+   PROFILE ADDRESS
+=========================== */
+
+.profile-meta-row--address{
+    align-items:flex-start;
+}
+
+.profile-meta-title--small{
+    font-size:13px;
+}
+
+.profile-meta-subtitle--address{
+    max-width:230px;
+
+    color:#5F6D65;
+    line-height:1.45;
+
+    white-space:normal;
+    overflow-wrap:anywhere;
+}
+
+/* ===========================
+   MEDICAL INFORMATION CARD
+=========================== */
+
+.profile-details-stack{
+    width:100%;
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.medical-information-card{
+    position:relative;
+
+    width:100%;
+    overflow:hidden;
+
+    background:var(--white);
+
+    border:1px solid #E3E8E5;
+    border-top:4px solid #F15B64;
+    border-radius:14px;
+
+    box-shadow:0 2px 7px rgba(31,41,51,0.06);
+}
+
+.medical-information-card__header{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    padding:15px 18px 9px;
+}
+
+.medical-information-card__warning{
+    color:#F0444D;
+    font-size:17px;
+    line-height:1;
+}
+
+.medical-information-card__title{
+    color:#F0444D;
+    font-size:14px;
+    font-weight:750;
+}
+
+.medical-information-card__body{
+    display:flex;
+    flex-direction:column;
+
+    gap:16px;
+    padding:10px 20px 20px;
+}
+
+.medical-information-item{
+    min-width:0;
+}
+
+.medical-information-item h4{
+    margin-bottom:5px;
+
+    color:#1E3454;
+    font-size:13px;
+    font-weight:700;
+}
+
+.medical-information-item p,
+.social-history-display{
+    color:#2F4D75;
+    font-size:13px;
+    line-height:1.5;
+
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.medical-information-card__header{
+    padding:14px 18px 8px;
+}
+
+.medical-information-item h4{
+    margin-bottom:4px;
+}
+
+.medical-information-item p,
+.social-history-display{
+    font-size:13px;
+    line-height:1.45;
+}
+
+.social-history-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.social-history-tag{
+    display:inline-flex;
+    align-items:center;
+
+    padding:5px 9px;
+
+    border-radius:999px;
+
+    background:#FFF0B8;
+    border:1px solid #E8C95A;
+    color:#765700;
+
+    font-size:11px;
+    font-weight:700;
+}
+
+/* ===========================
+   MOBILE PATIENT INFORMATION
+=========================== */
+
+@media (max-width:800px){
+
+    .patient-information-form{
+        max-height:65vh;
+    }
+
+    .medical-information-card__body{
+        grid-template-columns:1fr;
+    }
+
+    .medical-information-item:last-child{
+        grid-column:auto;
+    }
+
+    .social-history-options{
+        flex-direction:column;
+    }
+
+    .social-history-option{
+        width:100%;
+    }
+}
+
+/* ===========================
+   UPDATED MOBILE PROFILE
+=========================== */
+
+@media (max-width:800px){
+
+    .modal-box--profile{
+        width:95vw;
+        height:92vh;
+        padding:18px;
+
+        display:flex;
+        flex-direction:column;
+    }
+
+    .profile-toolbar{
+        flex-shrink:0;
+    }
+
+    .profile-layout{
+        display:flex;
+        flex-direction:column;
+
+        gap:16px;
+
+        overflow-y:auto;
+        overflow-x:hidden;
+    }
+
+    .profile-left-column{
+        width:100%;
+        max-height:none;
+
+        overflow:visible;
+        padding-right:0;
+    }
+
+    .profile-details{
+        width:100%;
+        min-height:auto;
+
+        overflow:visible;
+        padding-right:0;
+    }
+
+    .profile-card,
+    .medical-information-card,
+    .laboratory-results-card{
+        width:100%;
+    }
+}
+
+
+/* =========================================================
+   FINAL PROFILE / FORM LAYOUT FIXES
+   Added after the existing rules so these declarations win.
+========================================================= */
+
+/* Register and Edit modals use only the modal's main scrollbar. */
+.patient-information-form,
+#registerModal .patient-information-form,
+#editModal .patient-information-form{
+    max-height:none !important;
+    overflow:visible !important;
+    padding-right:0 !important;
+}
+
+/* Textareas receive the same red required-field effect as inputs. */
+.field.has-error input,
+.field.has-error textarea{
+    border-color:#F15B64 !important;
+    box-shadow:0 0 0 3px rgba(241,91,100,0.12) !important;
+}
+
+/* The complete patient profile area is the single scroll container. */
+.modal-box--profile{
+    overflow:hidden;
+}
+
+.modal-box--profile .profile-layout{
+    flex:1;
+    min-height:0;
+
+    display:grid;
+    grid-template-columns:minmax(280px, 330px) minmax(0, 1fr);
+    align-items:start;
+    gap:22px;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    padding-right:6px;
+}
+
+/* Do not create separate scrollbars inside either profile column. */
+.modal-box--profile .profile-left-column,
+.modal-box--profile .profile-details{
+    width:100%;
+    min-width:0;
+    max-height:none;
+
+    overflow:visible;
+    padding-right:0;
+}
+
+.modal-box--profile .profile-left-column{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.modal-box--profile .profile-details{
+    display:block;
+}
+
+/* Address is displayed as the main value beside the location icon. */
+.profile-meta-row--address{
+    align-items:flex-start;
+}
+
+.profile-meta-subtitle--address{
+    display:block;
+
+    max-width:none;
+
+    color:var(--text-dark);
+    font-size:14px;
+    font-weight:600;
+    line-height:1.45;
+
+    white-space:normal;
+    overflow-wrap:anywhere;
+}
+
+/* Hide the old small "Address" heading if it remains in the HTML. */
+.profile-meta-row--address .profile-meta-title--small{
+    display:none;
+}
+
+/* Medical Alerts stays below the basic patient card. */
+.medical-information-card{
+    flex-shrink:0;
+}
+
+/* Keep Laboratory Results in the right profile column. */
+.laboratory-results-card{
+    width:100%;
+}
+
+/* Mobile: one vertical scroll for the whole patient profile. */
+@media (max-width:800px){
+
+    .modal-box--profile{
+        width:95vw;
+        height:92vh;
+        padding:18px;
+    }
+
+    .modal-box--profile .profile-layout{
+        display:flex;
+        flex-direction:column;
+
+        gap:16px;
+
+        overflow-x:hidden;
+        overflow-y:auto;
+    }
+
+    .modal-box--profile .profile-left-column,
+    .modal-box--profile .profile-details{
+        width:100%;
+        overflow:visible;
+    }
+
+    .patient-information-form,
+    #registerModal .patient-information-form,
+    #editModal .patient-information-form{
+        max-height:none !important;
+        overflow:visible !important;
+    }
+}
+
+
+/* =========================================================
+   PATIENT LIST — CLINIC GREEN THEME
+========================================================= */
+
+.patient-list{
+    gap:14px;
+}
+
+.patient-card{
+    position:relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #F3FAF5 100%
+        );
+
+    border:1px solid #CFE2D2;
+    border-radius:16px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(47,110,54,0.06);
+}
+
+.patient-card::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:5px;
+    height:100%;
+
+    background:#4B9550;
+}
+
+.patient-card:hover{
+    border-color:#8FBE95;
+
+    box-shadow:
+        0 10px 24px
+        rgba(47,110,54,0.13);
+
+    transform:translateY(-2px);
+}
+
+.patient-card__avatar{
+    border:2px solid #B9D9BD;
+    background:#E6F3E8;
+}
+
+.patient-card__avatar--placeholder{
+    color:#2F6E36;
+}
+
+.patient-card__name{
+    color:#244B2A;
+}
+
+.patient-card__id{
+    color:#6D8B72;
+}
+
+.patient-card__meta .meta-item{
+    color:#66796B;
+}
+
+.patient-card__meta .icon{
+    background-color:#4B9550;
+}
+
+/* =========================================================
+   EDIT CONFIRMATION MODAL
+========================================================= */
+
+#editConfirmOverlay{
+    z-index:240;
+}
+
+.modal-box--confirmation{
+    width:min(92vw, 440px);
+    max-width:440px;
+
+    padding:30px 28px;
+
+    overflow:visible;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #F3FAF5 100%
+        );
+
+    border:1px solid #C9DFC9;
+    border-radius:20px;
+
+    text-align:center;
+}
+
+/* Valid border override (kept separate for browser compatibility). */
+.modal-box--confirmation{
+    border-color:#C9DFC9;
+}
+
+
+.confirmation-icon{
+    width:58px;
+    height:58px;
+
+    margin:0 auto 16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#E6F3E8;
+    border:2px solid #8FBE95;
+
+    box-shadow:
+        0 5px 14px
+        rgba(47,110,54,0.14);
+}
+
+.confirmation-icon__mark{
+    color:#2F6E36;
+
+    font-size:28px;
+    font-weight:800;
+    line-height:1;
+}
+
+.confirmation-title{
+    margin:0;
+
+    color:#244B2A;
+
+    font-size:21px;
+    font-weight:750;
+}
+
+.confirmation-message{
+    max-width:350px;
+
+    margin:10px auto 22px;
+
+    color:#68786C;
+
+    font-size:13px;
+    line-height:1.55;
+}
+
+.confirmation-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+}
+
+.confirmation-btn{
+    min-height:43px;
+
+    padding:10px 14px;
+
+    border-radius:10px;
+
+    font-family:var(--font);
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.confirmation-btn:active{
+    transform:scale(0.97);
+}
+
+.confirmation-btn--cancel{
+    background:#FFFFFF;
+    border:1px solid #D1DDD4;
+    color:#5E6B62;
+}
+
+.confirmation-btn--cancel:hover{
+    background:#F3F6F4;
+    border-color:#AEBDB2;
+}
+
+.confirmation-btn--confirm{
+    background:#4B9550;
+    border:1px solid #4B9550;
+    color:#FFFFFF;
+
+    box-shadow:
+        0 4px 12px
+        rgba(75,149,80,0.20);
+}
+
+.confirmation-btn--confirm:hover{
+    background:#2F6E36;
+    border-color:#2F6E36;
+}
+
+.confirmation-btn:focus-visible{
+    outline:3px solid rgba(75,149,80,0.22);
+    outline-offset:2px;
+}
+
+@media (max-width:520px){
+
+    .modal-box--confirmation{
+        padding:26px 20px;
+    }
+
+    .confirmation-actions{
+        grid-template-columns:1fr;
+    }
+
+    .confirmation-btn--confirm{
+        order:-1;
+    }
+}
+
+/* =========================================================
+   DELETE PATIENT CONFIRMATION
+========================================================= */
+
+#deletePatientConfirmOverlay{
+    z-index:250;
+}
+
+.modal-box--confirmation-delete{
+    border-color:#E8C3BF;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #FFF6F5 100%
+        );
+}
+
+.confirmation-icon--delete{
+    background:#F8E8E6;
+    border-color:#D9928A;
+
+    box-shadow:
+        0 5px 14px
+        rgba(184,76,67,0.14);
+}
+
+.confirmation-delete-icon{
+    width:25px;
+    height:25px;
+
+    background-color:#B84C43;
+}
+
+.confirmation-title--delete{
+    color:#8F3D35;
+}
+
+.confirmation-patient-name{
+    margin:-8px auto 14px;
+
+    color:#26372D;
+
+    font-size:14px;
+    font-weight:750;
+
+    overflow-wrap:anywhere;
+}
+
+.confirmation-warning{
+    margin:-4px auto 20px;
+    padding:10px 12px;
+
+    background:#F8E8E6;
+    border:1px solid #E8C3BF;
+    border-radius:9px;
+
+    color:#93443B;
+
+    font-size:11px;
+    line-height:1.45;
+}
+
+.confirmation-btn--delete{
+    background:#B84C43;
+    border:1px solid #B84C43;
+    color:#FFFFFF;
+
+    box-shadow:
+        0 4px 12px
+        rgba(184,76,67,0.20);
+}
+
+.confirmation-btn--delete:hover{
+    background:#963E36;
+    border-color:#963E36;
+}
+
+.confirmation-btn--delete:disabled{
+    cursor:wait;
+    opacity:0.65;
+}
+
+/* =========================================================
+   VERSION 44 — MEDICAL CERTIFICATE AND MOBILE PROFILE FIXES
+========================================================= */
+
+/* Medical certificate header is approximately 40% larger. */
+.medcert-header{
+    gap:14px;
+    padding-bottom:13px;
+    margin-bottom:18px;
+}
+
+.medcert-logo{
+    width:53px;
+    height:53px;
+}
+
+.medcert-clinic-name{
+    font-size:18px;
+    line-height:1.2;
+}
+
+.medcert-clinic-line{
+    font-size:12.5px;
+    line-height:1.35;
+}
+
+/* Three writing lines for longer recommendations. */
+.medcert-field--recommendation{
+    display:block;
+    width:100%;
+    margin-bottom:10px;
+}
+
+.medcert-recommendation-first-line{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    width:100%;
+}
+
+.medcert-recommendation-first-line .medcert-blank--full{
+    flex:1;
+    min-width:0;
+}
+
+/*
+   The two lines below Recommendation span the entire usable
+   certificate width, from the far-left edge to the far-right edge.
+*/
+.medcert-recommendation-lines{
+    display:block;
+    width:100%;
+    margin:7px 0 0;
+    padding:0;
+}
+
+.medcert-recommendation-line{
+    display:block;
+    width:100%;
+    height:22px;
+    margin:0;
+    padding:0;
+    border-bottom:1px solid var(--text-dark);
+    box-sizing:border-box;
+}
+
+/* Force a true top-to-bottom mobile document flow. */
+@media (max-width:800px){
+    .modal-box--profile .profile-layout{
+        display:flex !important;
+        flex-direction:column !important;
+        align-items:stretch !important;
+        overflow-x:hidden !important;
+        overflow-y:auto !important;
+    }
+
+    .modal-box--profile .profile-left-column{
+        order:1;
+        position:relative !important;
+        z-index:1;
+        flex:0 0 auto !important;
+        width:100% !important;
+        min-height:max-content;
+    }
+
+    .modal-box--profile .profile-details{
+        order:2;
+        position:relative !important;
+        inset:auto !important;
+        z-index:0;
+        flex:0 0 auto !important;
+        width:100% !important;
+        min-height:0 !important;
+        overflow:visible !important;
+    }
+
+    .modal-box--profile .laboratory-results-card{
+        position:relative !important;
+        inset:auto !important;
+        width:100% !important;
+        min-height:300px;
+        margin:0 !important;
+        transform:none !important;
+    }
+}
+
+@media (max-width:520px){
+    .medcert-header{
+        align-items:flex-start;
+    }
+
+    .medcert-logo{
+        width:46px;
+        height:46px;
+    }
+
+    .medcert-clinic-name{
+        font-size:15px;
+    }
+
+    .medcert-clinic-line{
+        font-size:10px;
+    }
+}
+/* =========================================================
+   PHASE 1 ADDITIONS (v48)
+   - Download Patient List button
+   - Schedule button (profile toolbar)
+   - Clickable avatar + lightbox
+   - Last Check-Up meta row
+========================================================= */
+
+/* ---------- Content header: Download List + Register group ---------- */
+
+.content-header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+}
+
+.btn-download-list{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    background:var(--white);
+    color:var(--dark-green);
+
+    border:1px solid var(--primary-green);
+    border-radius:10px;
+
+    padding:12px 18px;
+
+    font-size:14px;
+    font-weight:600;
+    font-family:var(--font);
+
+    cursor:pointer;
+    white-space:nowrap;
+
+    transition:background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-download-list:hover{
+    background:var(--light-green);
+    box-shadow:0 4px 12px rgba(75,149,80,0.16);
+}
+
+.btn-download-list:active{
+    transform:translateY(1px);
+}
+
+.btn-download-list:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* Self-contained inline SVG so no new image asset is required */
+.icon--downloadlist{
+    width:16px;
+    height:16px;
+    background-color:var(--dark-green);
+
+    -webkit-mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v10.5m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    mask-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3v10.5m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    -webkit-mask-size:contain;
+    mask-size:contain;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+}
+
+@media (max-width:700px){
+    .content-header-actions{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .btn-download-list,
+    .content-header-actions .btn-register{
+        flex:1;
+        justify-content:center;
+        text-align:center;
+    }
+}
+
+/* ---------- Schedule button (profile toolbar) ---------- */
+/* Matches the existing profile-action-btn system, so grid
+   layout, spacing, and mobile stacking already work — see
+   .profile-actions / .profile-action-btn rules above. */
+
+.icon--schedule{
+    -webkit-mask-image:url('../images/scheduleico.png');
+    mask-image:url('../images/scheduleico.png');
+}
+
+.profile-action-btn--schedule{
+    background:#EDE7F6;
+    border-color:#C9B7E8;
+    color:#5B3E96;
+}
+
+.profile-action-btn--schedule .icon{
+    background-color:#5B3E96;
+}
+
+.profile-action-btn--schedule:hover{
+    background:#DFD3F2;
+    border-color:#AD8ED9;
+    box-shadow:0 4px 12px rgba(91,62,150,0.16);
+}
+
+.profile-action-btn--schedule:focus-visible{
+    outline-color:rgba(91,62,150,0.25);
+}
+
+/* ---------- Clickable patient avatar ---------- */
+
+.avatar-circle--clickable{
+    /* Reset default <button> styling so it looks identical
+       to the previous plain <div> avatar circle */
+    border:none;
+    padding:0;
+    font:inherit;
+    appearance:none;
+    -webkit-appearance:none;
+
+    cursor:pointer;
+
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.avatar-circle--clickable:hover{
+    transform:scale(1.035);
+    box-shadow:0 6px 18px rgba(31,41,51,0.18);
+}
+
+.avatar-circle--clickable:focus-visible{
+    outline:3px solid rgba(75,149,80,0.35);
+    outline-offset:3px;
+}
+
+/* ---------- Avatar lightbox ---------- */
+
+.avatar-lightbox-overlay{
+    background:rgba(15,20,15,0.82);
+    z-index:600; /* above the profile modal (z-index:100) */
+}
+
+.avatar-lightbox-box{
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    max-width:min(90vw, 520px);
+    max-height:85vh;
+
+    transform:scale(0.85);
+    opacity:0;
+
+    transition:transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.avatar-lightbox-overlay.is-open .avatar-lightbox-box{
+    transform:scale(1);
+    opacity:1;
+}
+
+.avatar-lightbox-overlay.is-closing .avatar-lightbox-box{
+    transform:scale(0.85);
+    opacity:0;
+}
+
+.avatar-lightbox-image{
+    display:block;
+
+    max-width:100%;
+    max-height:85vh;
+
+    width:auto;
+    height:auto;
+
+    object-fit:contain;
+    border-radius:16px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+}
+
+.avatar-lightbox-close{
+    position:absolute;
+    top:-14px;
+    right:-14px;
+
+    width:34px;
+    height:34px;
+
+    background:var(--white);
+    border-radius:50%;
+
+    box-shadow:0 4px 14px rgba(0,0,0,0.3);
+}
+
+@media (max-width:600px){
+    .avatar-lightbox-box{
+        max-width:92vw;
+    }
+
+    .avatar-lightbox-close{
+        top:-12px;
+        right:0;
+    }
+}
+
+/* ---------- Last Check-Up meta row ---------- */
+
+.icon--lastcheckup{
+    -webkit-mask-image:url('../images/checkico.png');
+    mask-image:url('../images/checkico.png');
+    background-color:var(--primary-green);
+}
+
+.profile-meta-row--checkup .profile-meta-title{
+    color:var(--dark-green);
+}
+
+/* =========================================================
+   PHASE 2 ADDITIONS (v49)
+   - Themed <select> for the new Sex field
+     (Register + Edit patient forms)
+========================================================= */
+
+.modal-form .field select.theme-select{
+    width:100%;
+    padding:12px 40px 12px 14px;
+
+    border:1px solid var(--border-gray);
+    border-radius:10px;
+
+    font-size:14px;
+    font-family:var(--font);
+    color:var(--text-dark);
+
+    background-color:var(--white);
+
+    /* Custom dropdown arrow drawn in the clinic green so it
+       matches the rest of the theme instead of the browser default */
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="%232F6E36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    background-size:16px;
+
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+
+    outline:none;
+    cursor:pointer;
+
+    transition:border-color 0.2s ease;
+}
+
+.modal-form .field select.theme-select:focus{
+    border-color:var(--primary-green);
+    box-shadow:0 0 0 3px rgba(75,149,80,0.12);
+}
+
+/* Placeholder option renders muted, like an empty input */
+.modal-form .field select.theme-select:invalid{
+    color:#8A94A0;
+}
+
+.modal-form .field select.theme-select option{
+    color:var(--text-dark);
+}
+
+/* Reuse the existing red error state for the select too */
+.field.has-error select.theme-select{
+    border-color:#B84C43;
+    box-shadow:0 0 0 3px rgba(184,76,67,0.10);
+}
+
+.sex-icon{
+    width:16px;
+    height:16px;
+
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+/* ===========================
+   PHASE 1 — SCHEDULE APPOINTMENT
+=========================== */
+.icon--schedule{
+    -webkit-mask-image:url('../images/scheduleico.png');
+    mask-image:url('../images/scheduleico.png');
+}
+.profile-action-btn--schedule{background:#EFF7F0;color:#2F6E36;}
+.profile-action-btn--schedule .icon{background-color:#2F6E36;}
+.profile-action-btn--schedule:hover{background:#DDF3E0;transform:translateY(-1px);}
+.modal-box--schedule{width:min(680px,calc(100vw - 32px));max-height:90vh;overflow-y:auto;padding:30px;border-radius:22px;}
+.modal-box--schedule #scheduleForm{display:flex;flex-direction:column;gap:16px;}
+.modal-box--schedule textarea{width:100%;min-height:92px;resize:vertical;padding:12px 14px;border:1px solid var(--border-gray);border-radius:12px;font-family:var(--font);font-size:14px;outline:none;}
+.modal-box--schedule textarea:focus,.modal-box--schedule input:focus{border-color:var(--primary-green);box-shadow:0 0 0 3px rgba(75,149,80,.12);}
+.modal-box--schedule input[type="file"]{width:100%;padding:11px;border:1px dashed var(--border-gray);border-radius:12px;background:#F8FAF9;}
+.schedule-file-name{margin-top:8px;font-size:12px;color:#718078;word-break:break-word;}
+.schedule-submit-btn{width:100%;margin-top:4px;}
+.schedule-submit-btn:disabled{opacity:.65;cursor:not-allowed;}
+@media(max-width:600px){.modal-box--schedule{padding:24px 18px 20px}.modal-box--schedule .vitals-grid{grid-template-columns:1fr;}}
+
+/* ==================================================
+   SCHEDULE APPOINTMENT LABORATORY UPLOAD — V54
+================================================== */
+
+.modal-box--schedule{
+    width:min(680px, calc(100vw - 32px));
+    max-height:calc(100vh - 40px);
+    max-height:calc(100dvh - 40px);
+    overflow-y:auto;
+}
+
+#scheduleLabInput{
+    display:none;
+}
+
+#scheduleLabPending{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.schedule-lab-pending{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) auto auto;
+    align-items:center;
+    gap:12px;
+
+    width:100%;
+    padding:10px 12px;
+
+    background:#F7FAF8;
+    border:1px dashed var(--border-gray);
+    border-radius:11px;
+}
+
+.schedule-lab-pending__name{
+    min-width:0;
+
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-dark);
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.schedule-lab-pending__status{
+    font-size:11px;
+    font-weight:600;
+    color:var(--dark-green);
+    white-space:nowrap;
+}
+
+.schedule-lab-pending__status.is-processing{
+    color:#946C12;
+}
+
+.schedule-lab-pending__status.is-error{
+    color:#B84C43;
+}
+
+.schedule-lab-action{
+    min-width:62px;
+    padding:8px 11px;
+
+    border:none;
+    border-radius:8px;
+
+    font-family:var(--font);
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.schedule-lab-action:hover:not(:disabled){
+    transform:translateY(-1px);
+}
+
+.schedule-lab-action:disabled{
+    opacity:0.55;
+    cursor:not-allowed;
+}
+
+.schedule-lab-action--upload{
+    color:#FFFFFF;
+    background:var(--primary-green);
+}
+
+.schedule-lab-action--upload:hover:not(:disabled){
+    background:var(--dark-green);
+}
+
+.schedule-lab-action--cancel{
+    color:#48554D;
+    background:#FFFFFF;
+    border:1px solid var(--border-gray);
+}
+
+.schedule-lab-action--cancel:hover:not(:disabled){
+    background:#F0F5F1;
+}
+
+.schedule-lab-confirmed{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+
+    padding:11px 13px;
+
+    background:var(--light-green);
+    border:1px solid rgba(75,149,80,0.25);
+    border-radius:11px;
+}
+
+.schedule-lab-confirmed__info{
+    min-width:0;
+}
+
+.schedule-lab-confirmed__name{
+    display:block;
+
+    color:var(--text-dark);
+    font-size:13px;
+    font-weight:700;
+
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.schedule-lab-confirmed__status{
+    display:block;
+    margin-top:2px;
+
+    color:var(--dark-green);
+    font-size:11px;
+    font-weight:600;
+}
+
+.schedule-lab-remove-btn{
+    flex-shrink:0;
+
+    padding:7px 10px;
+
+    color:#A63B34;
+    background:#FFFFFF;
+
+    border:1px solid rgba(184,76,67,0.25);
+    border-radius:8px;
+
+    font-family:var(--font);
+    font-size:12px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.schedule-lab-remove-btn:hover{
+    color:#FFFFFF;
+    background:#B84C43;
+}
+
+#scheduleLabEmpty{
+    margin-bottom:10px;
+}
+
+@media (max-width:600px){
+
+    .schedule-lab-pending{
+        grid-template-columns:minmax(0, 1fr) auto;
+    }
+
+    .schedule-lab-pending__status{
+        grid-column:1 / -1;
+        grid-row:2;
+    }
+
+    .schedule-lab-action--upload{
+        grid-column:2;
+        grid-row:1;
+    }
+
+    .schedule-lab-action--cancel{
+        grid-column:2;
+        grid-row:2;
+    }
+
+}
+
+/* ==================================================
+   MOBILE PROFILE — ONE SCROLLABLE SURFACE (v17)
+================================================== */
+@media (max-width:800px){
+    .modal-box--profile{overflow-y:auto;overscroll-behavior:contain;}
+    .modal-box--profile .profile-toolbar{flex:0 0 auto;}
+    .modal-box--profile .profile-layout{flex:0 0 auto;overflow:visible;min-height:auto;}
+    .modal-box--profile .profile-details{overflow:visible;min-height:auto;padding-right:0;}
+}
+
+.confirmation-modal{width:min(420px,92vw);height:auto;padding:28px;text-align:center;}
+.confirmation-modal__message{margin:12px 0 22px;color:#526057;line-height:1.55;}
+.confirmation-modal__actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.confirmation-modal__actions .btn-secondary,.confirmation-modal__actions .btn-danger{min-height:42px;border-radius:10px;font:700 13px var(--font);cursor:pointer;}
+.confirmation-modal__actions .btn-secondary{border:1px solid var(--border-gray);background:#fff;color:var(--text-dark);}
+.confirmation-modal__actions .btn-danger{border:1px solid #c85b52;background:#b84c43;color:#fff;}
+
+/* v18 laboratory reading */
+.profile-action-btn--reading{background:#557A95;color:#fff}
+.profile-reading-card{margin-top:18px;padding:18px;border:1px solid #B9CDD9;border-radius:16px;background:#F3F8FB}
+.profile-reading-card h3{margin:0 0 12px;color:#35576E;font-size:13px}
+.profile-reading-list{display:grid;gap:10px}.profile-reading-item{padding:12px;border-radius:12px;background:#fff;border:1px solid #D7E4EB}
+.profile-reading-item__name{font-weight:800;color:#35576E}.profile-reading-item__findings{margin-top:8px;font-size:13px;white-space:pre-wrap}
+.lab-reading-upload-modal{max-width:560px}.lab-reading-pending-list{display:grid;gap:8px;margin:14px 0}.lab-reading-pending-item{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--border-gray);border-radius:10px}
+
+
+/* =========================================================
+   V19 — PATIENT PROFILE: LABORATORY FOR READING ACTION
+   The button remains part of the existing profile action grid.
+========================================================= */
+
+.icon--laboratory-reading{
+    width:17px;
+    height:17px;
+    background-color:#0F7180;
+    -webkit-mask-image:url('../images/labico.png');
+    mask-image:url('../images/labico.png');
+    -webkit-mask-size:contain;
+    mask-size:contain;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+}
+
+.profile-action-btn--reading{
+    background:linear-gradient(145deg, #E8F8FA 0%, #DDF3F5 100%);
+    border-color:#9ED6DC;
+    color:#0F7180;
+    box-shadow:0 3px 9px rgba(15,113,128,0.07);
+}
+
+.profile-action-btn--reading:hover{
+    background:#D3EEF1;
+    border-color:#58B5C0;
+    color:#0A5D69;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(15,113,128,0.13);
+}
+
+.profile-action-btn--reading:hover .icon--laboratory-reading{
+    background-color:#0A5D69;
+}
+
+.profile-action-btn--reading:focus-visible{
+    outline:3px solid rgba(15,113,128,0.20);
+    outline-offset:2px;
+}
+
+/* =========================================================
+   V20 — LABORATORY FOR READING CARD
+   Mirrors the Laboratory Results card structure and motion,
+   but uses a distinct plum-violet clinic-compatible palette.
+========================================================= */
+.icon--laboratory-reading{
+    background-color:#6F3F7A;
+    -webkit-mask-image:url('../images/readingico.svg');
+    mask-image:url('../images/readingico.svg');
+}
+.profile-action-btn--reading{
+    background:linear-gradient(145deg,#F5EDF7 0%,#EADDED 100%);
+    border-color:#D1B7D7;
+    color:#6F3F7A;
+    box-shadow:0 3px 9px rgba(111,63,122,0.08);
+}
+.profile-action-btn--reading:hover{
+    background:#E5D3E9;
+    border-color:#A97AB3;
+    color:#56305F;
+    transform:translateY(-1px);
+    box-shadow:0 6px 14px rgba(111,63,122,0.15);
+}
+.profile-action-btn--reading:hover .icon--laboratory-reading{background-color:#56305F;}
+.profile-action-btn--reading:focus-visible{outline:3px solid rgba(111,63,122,0.20);outline-offset:2px;}
+
+.profile-details{
+    flex-direction:column;
+    gap:18px;
+}
+.profile-reading-card{
+    position:relative;
+    width:100%;
+    min-width:0;
+    min-height:260px;
+    display:flex;
+    flex-direction:column;
+    margin-top:0;
+    padding:26px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#FBF7FC 0%,#F1E7F3 100%);
+    border:1px solid #DCCBE2;
+    border-radius:20px;
+    box-shadow:0 6px 20px rgba(111,63,122,0.09);
+    animation:profileReadingCardIn 0.38s ease both;
+}
+.profile-reading-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:#6F3F7A;
+}
+.profile-reading-card__header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding-bottom:20px;
+    margin-bottom:20px;
+    border-bottom:1px solid #DCCBE2;
+}
+.profile-reading-card__icon-wrap{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#EADDED;
+    border:1px solid #D1B7D7;
+    border-radius:14px;
+    transition:none;
+}
+.profile-reading-card:hover .profile-reading-card__icon-wrap{
+    transform:translateY(-2px) rotate(-2deg);
+    box-shadow:0 7px 14px rgba(111,63,122,.14);
+}
+.profile-reading-card__icon-wrap .icon{width:25px;height:25px;background-color:#6F3F7A;}
+.profile-reading-card__heading{min-width:0;}
+.profile-reading-card__title{margin:0;color:#56305F;font-size:19px;font-weight:700;line-height:1.3;text-transform:none;}
+.profile-reading-card__subtitle{margin-top:3px;color:#88738D;font-size:12px;font-weight:500;line-height:1.4;}
+.profile-reading-card__body{flex:1;min-height:0;display:block;overflow-y:auto;}
+.profile-reading-list{display:flex;flex-direction:column;gap:12px;width:100%;}
+.profile-reading-item{
+    position:relative;
+    overflow:hidden;
+    padding:14px 52px 14px 16px;
+    background:rgba(255,255,255,.88);
+    border:1px solid #E2D5E5;
+    border-radius:14px;
+    box-shadow:0 4px 12px rgba(86,48,95,.05);
+    animation:profileReadingItemIn .32s ease both;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.profile-reading-item::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#9A68A6;}
+.profile-reading-item:hover{transform:translateY(-2px);border-color:#CDB5D3;box-shadow:0 8px 18px rgba(86,48,95,.10);}
+.profile-reading-item__name{color:#56305F;font-weight:800;}
+.profile-reading-item__filebtn{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+    background:none;
+    border:none;
+    font:inherit;
+    text-align:left;
+    text-decoration:none;
+    cursor:pointer;
+    transition:color .15s ease;
+}
+.profile-reading-item__filebtn:hover,
+.profile-reading-item__filebtn:focus-visible{
+    color:#4D2856;
+    text-decoration:none;
+}
+.profile-reading-item__filebtn:focus-visible{
+    outline:2px solid rgba(111,63,122,.35);
+    outline-offset:3px;
+    border-radius:4px;
+}
+.profile-reading-item a{display:inline-flex;margin-top:7px;color:#6F3F7A;font-size:12px;font-weight:800;text-decoration:none;}
+.profile-reading-item a:hover{text-decoration:underline;color:#4D2856;}
+.profile-reading-item__findings{margin-top:10px;padding-top:10px;border-top:1px solid #E9DFEB;color:#5E5261;font-size:13px;line-height:1.5;white-space:pre-wrap;}
+
+/* Delete button — revealed on hover, same treatment as the
+   Laboratory Results card's delete control. */
+.profile-reading-item__delete{
+    position:absolute;
+    top:14px;
+    right:14px;
+
+    width:30px;
+    height:30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:0;
+
+    background:#F4E3E2;
+    border:none;
+    border-radius:50%;
+
+    cursor:pointer;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:scale(0.8);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.profile-reading-item:hover .profile-reading-item__delete,
+.profile-reading-item:focus-within .profile-reading-item__delete{
+    opacity:1;
+    pointer-events:auto;
+    transform:scale(1);
+}
+
+.profile-reading-item__delete:hover{
+    background:#B84C43;
+}
+
+.profile-reading-item__delete:active{
+    transform:scale(0.92);
+}
+
+.profile-reading-item__delete:focus-visible{
+    opacity:1;
+    pointer-events:auto;
+    outline:3px solid rgba(184,76,67,0.22);
+    outline-offset:2px;
+    transform:scale(1);
+}
+
+.profile-reading-item__delete .icon--delete{
+    width:15px;
+    height:15px;
+    background-color:#B84C43;
+    transition:background-color 0.2s ease;
+}
+
+.profile-reading-item__delete:hover .icon--delete{
+    background-color:#FFFFFF;
+}
+
+.profile-reading-item__delete:disabled{
+    cursor:wait;
+    opacity:0.55;
+}
+
+/* Phones do not have hover, so keep the delete button visible. */
+@media (max-width:800px){
+    .profile-reading-item__delete{
+        opacity:1;
+        pointer-events:auto;
+        transform:scale(1);
+    }
+}
+
+.profile-reading-item.is-removing{
+    pointer-events:none;
+    animation:profileReadingItemRemove 0.3s ease forwards;
+}
+
+@keyframes profileReadingItemRemove{
+    from{
+        opacity:1;
+        max-height:240px;
+        margin-bottom:12px;
+        padding-top:14px;
+        padding-bottom:14px;
+        transform:scale(1);
+    }
+    to{
+        opacity:0;
+        max-height:0;
+        margin-bottom:0;
+        padding-top:0;
+        padding-bottom:0;
+        border-width:0;
+        transform:scale(0.92);
+    }
+}
+.profile-reading-card{
+    margin-top:12px;
+}
+
+.profile-reading-empty{
+    flex:1;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    margin:0;
+    padding:30px 20px;
+    color:#857389;
+    background:rgba(255,255,255,.62);
+    border:1px dashed #D2BDD7;
+    border-radius:16px;
+    text-align:center;
+}
+
+.profile-reading-empty__icon{
+    width:42px;
+    height:42px;
+    margin-bottom:14px;
+    background-color:#6F3F7A;
+}
+
+.profile-reading-empty__title{
+    margin:0;
+    color:#56305F;
+    font-size:14px;
+    font-weight:700;
+}
+
+.profile-reading-empty__message{
+    max-width:310px;
+    margin:7px 0 0;
+    color:#88738D;
+    font-size:12px;
+    font-weight:500;
+    line-height:1.5;
+}
+@keyframes profileReadingCardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes profileReadingItemIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:430px){
+    .profile-reading-card{min-height:230px;padding:18px;border-radius:16px;}
+    .profile-reading-card__header{gap:11px;padding-bottom:16px;margin-bottom:16px;}
+    .profile-reading-card__icon-wrap{width:42px;height:42px;border-radius:12px;}
+    .profile-reading-card__icon-wrap .icon{width:22px;height:22px;}
+    .profile-reading-card__title{font-size:16px;}
+    .profile-reading-card__subtitle{font-size:11px;}
+}
+
+
+/* =========================================================
+   V25 — NEW LAB READING POP-UP ANIMATION
+========================================================= */
+.profile-reading-item.is-new-reading{
+    animation:labReadingPopIn 0.52s cubic-bezier(.2,.9,.25,1.18) both;
+    transform-origin:center;
+}
+
+.profile-reading-item.is-new-reading::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    border-radius:inherit;
+    box-shadow:0 0 0 0 rgba(75,149,80,.28);
+    animation:labReadingHighlight 0.9s ease-out both;
+}
+
+@keyframes labReadingPopIn{
+    0%{opacity:0;transform:translateY(18px) scale(.88);}
+    65%{opacity:1;transform:translateY(-3px) scale(1.025);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+}
+
+@keyframes labReadingHighlight{
+    0%{box-shadow:0 0 0 0 rgba(75,149,80,.34);}
+    100%{box-shadow:0 0 0 14px rgba(75,149,80,0);}
+}
+
+@media (prefers-reduced-motion:reduce){
+    .profile-reading-item.is-new-reading,
+    .profile-reading-item.is-new-reading::after{
+        animation:none;
+    }
+}
+
+
+/* =========================================================
+   V40 — PATIENTS MODULE: SOFT CLINIC TEAL PALETTE
+   Styling only. Existing HTML structure, responsiveness,
+   animations, IDs, classes, and functionality are preserved.
+========================================================= */
+
+/* ---------- Patient cards ---------- */
+
+.patient-list{
+    gap:14px;
+}
+
+.patient-card{
+    position:relative;
+
+    background:#F4FBFC !important;
+    border:1px solid #B9DCE3 !important;
+    border-radius:18px !important;
+
+    box-shadow:
+        0 4px 14px rgba(59,138,158,.06);
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease !important;
+}
+
+/*
+   Preserve the existing left-accent structure while changing
+   only its clinic-module color.
+*/
+.patient-card::before{
+    width:5px !important;
+    height:100% !important;
+    background:#3B8A9E !important;
+    border-radius:18px 0 0 18px;
+}
+
+.patient-card:hover{
+    background:#EAF6F8 !important;
+    border-color:#8FC5CF !important;
+
+    box-shadow:
+        0 10px 25px rgba(59,138,158,.18) !important;
+
+    transform:translateY(-2px);
+}
+
+.patient-card__name{
+    color:#1F3A44 !important;
+}
+
+.patient-card__id,
+.patient-card__meta,
+.patient-card__meta .meta-item{
+    color:#5F6F74 !important;
+}
+
+.patient-card__meta .icon{
+    background-color:#3B8A9E !important;
+}
+
+.patient-card__avatar{
+    background:#E7F5F7 !important;
+    border-color:#B9DCE3 !important;
+}
+
+.patient-card__avatar--placeholder{
+    color:#3B8A9E !important;
+}
+
+/* ---------- Register Patient: primary action ---------- */
+
+.btn-register,
+.content-header-actions .btn-register{
+    min-height:44px;
+
+    padding:12px 20px;
+
+    color:#FFFFFF !important;
+    background:#3B8A9E !important;
+
+    border:1px solid #3B8A9E !important;
+    border-radius:12px !important;
+
+    box-shadow:
+        0 3px 9px rgba(59,138,158,.10);
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease !important;
+}
+
+.btn-register:hover,
+.content-header-actions .btn-register:hover{
+    color:#FFFFFF !important;
+    background:#2F7485 !important;
+    border-color:#2F7485 !important;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(59,138,158,.25) !important;
+}
+
+.btn-register:active,
+.content-header-actions .btn-register:active{
+    transform:translateY(0);
+}
+
+/* ---------- Download List: secondary action ---------- */
+
+.btn-download-list{
+    min-height:44px;
+
+    color:#3B8A9E !important;
+    background:#FFFFFF !important;
+
+    border:1px solid #3B8A9E !important;
+    border-radius:12px !important;
+
+    box-shadow:
+        0 3px 9px rgba(59,138,158,.06);
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease !important;
+}
+
+.btn-download-list .icon,
+.btn-download-list .icon--downloadlist{
+    background-color:#3B8A9E !important;
+}
+
+.btn-download-list:hover{
+    color:#2F7485 !important;
+    background:#F0FAFC !important;
+    border-color:#2F7485 !important;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(59,138,158,.16) !important;
+}
+
+.btn-download-list:hover .icon,
+.btn-download-list:hover .icon--downloadlist{
+    background-color:#2F7485 !important;
+}
+
+.btn-download-list:active{
+    transform:translateY(0);
+}
+
+/* ---------- Responsive protection ---------- */
+
+@media(max-width:700px){
+    .btn-download-list,
+    .content-header-actions .btn-register{
+        min-height:44px;
+        border-radius:12px !important;
+    }
+
+    .patient-card{
+        border-radius:18px !important;
+    }
+
+    .patient-card::before{
+        border-radius:18px 0 0 18px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .patient-card,
+    .btn-register,
+    .btn-download-list{
+        transition:none !important;
+    }
+}
+
+
+/* =========================================================
+   V41 — PATIENT SEARCH + PATIENT INFORMATION MODAL
+   CLINIC-TEAL VISUAL SYSTEM
+   Styling only; existing structure and functionality remain.
+========================================================= */
+
+/* ---------------- Patient search field ---------------- */
+
+.search-wrap{
+    max-width:320px;
+}
+
+.search-input{
+    color:#1F3A44 !important;
+    background:#F9FDFE !important;
+
+    border:1px solid #B9DCE3 !important;
+    border-radius:16px !important;
+
+    box-shadow:
+        0 3px 10px rgba(59,138,158,.06);
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease !important;
+}
+
+.search-input:hover{
+    background:#F4FBFC !important;
+    border-color:#8FC5CF !important;
+}
+
+.search-input:focus{
+    color:#1F3A44 !important;
+    background:#FFFFFF !important;
+    border-color:#3B8A9E !important;
+
+    box-shadow:
+        0 0 0 4px rgba(59,138,158,.13),
+        0 8px 20px rgba(59,138,158,.10) !important;
+}
+
+.search-input::placeholder{
+    color:#819398 !important;
+}
+
+/* ---------------- Search results dropdown ---------------- */
+
+.search-results{
+    background:#FFFFFF !important;
+    border:1px solid #B9DCE3 !important;
+    border-radius:16px !important;
+
+    box-shadow:
+        0 14px 34px rgba(31,58,68,.14) !important;
+}
+
+.search-result-item{
+    min-height:54px;
+    padding:10px 16px;
+
+    background:#FFFFFF;
+
+    transition:
+        background-color .2s ease,
+        transform .2s ease !important;
+}
+
+.search-result-item:hover{
+    background:#EAF6F8 !important;
+}
+
+.search-result-item:active{
+    transform:scale(.992);
+}
+
+.search-result-item:not(:last-child){
+    border-bottom:1px solid #DCECEF !important;
+}
+
+.search-result-avatar{
+    background:#DFF2F5 !important;
+    border:1px solid #B9DCE3;
+}
+
+.search-result-avatar--placeholder{
+    color:#2F7485 !important;
+    background:#DFF2F5 !important;
+}
+
+.search-result-name{
+    color:#1F3A44 !important;
+    font-weight:700 !important;
+}
+
+.search-result-id{
+    color:#6F8287 !important;
+}
+
+.search-no-results{
+    color:#6F8287 !important;
+    background:#F4FBFC;
+}
+
+/* ---------------- Main patient profile modal ---------------- */
+
+.modal-box--profile{
+    background:
+        linear-gradient(145deg, #FFFFFF 0%, #F4FBFC 100%) !important;
+
+    border:1px solid #B9DCE3 !important;
+    border-radius:22px !important;
+
+    box-shadow:
+        0 24px 65px rgba(31,58,68,.20),
+        inset 0 1px 0 rgba(255,255,255,.90) !important;
+}
+
+/* Toolbar separation stays subtle and medical. */
+.profile-toolbar{
+    padding-bottom:18px;
+    border-bottom:1px solid #D7E9EC;
+}
+
+/* Left patient identity card */
+.profile-card{
+    background:
+        linear-gradient(145deg, #F4FBFC 0%, #EAF6F8 100%) !important;
+
+    border:1px solid #B9DCE3 !important;
+    border-radius:20px !important;
+
+    box-shadow:
+        0 8px 22px rgba(59,138,158,.08);
+}
+
+.avatar-circle--profile{
+    background:#DDF3F5 !important;
+    border:1px solid #A9D4DB !important;
+
+    box-shadow:
+        0 8px 20px rgba(59,138,158,.12);
+}
+
+.avatar-circle--profile .avatar-placeholder{
+    color:#3B8A9E !important;
+}
+
+.profile-name{
+    color:#1F3A44 !important;
+}
+
+.profile-id{
+    color:#71858A !important;
+}
+
+.profile-meta-row{
+    color:#1F3A44 !important;
+}
+
+.profile-meta-row .icon{
+    background-color:#3B8A9E !important;
+}
+
+.profile-meta-title{
+    color:#1F3A44 !important;
+}
+
+.profile-meta-subtitle{
+    color:#6A7E83 !important;
+}
+
+/* Right details column */
+.profile-details{
+    background:transparent;
+}
+
+/* Laboratory Results card */
+.laboratory-results-card{
+    background:
+        linear-gradient(145deg, #F2FBFC 0%, #E7F5F7 100%) !important;
+
+    border:1px solid #A9D4DB !important;
+    border-radius:20px !important;
+
+    box-shadow:
+        0 8px 22px rgba(59,138,158,.08) !important;
+}
+
+.laboratory-results-card::before{
+    background:#3B8A9E !important;
+}
+
+.laboratory-results-card__header{
+    border-bottom-color:#CBE3E7 !important;
+}
+
+.laboratory-results-card__icon-wrap{
+    background:#D8F0F3 !important;
+    border-color:#A9D4DB !important;
+}
+
+.laboratory-results-card__icon-wrap .icon,
+.laboratory-results-card .icon--laboratory{
+    background-color:#3B8A9E !important;
+}
+
+.laboratory-results-card__title{
+    color:#205C66 !important;
+}
+
+.laboratory-results-card__subtitle{
+    color:#6A8489 !important;
+}
+
+.laboratory-results-empty{
+    color:#6A8489 !important;
+    background:rgba(255,255,255,.60) !important;
+    border-color:#A9D4DB !important;
+}
+
+.laboratory-results-empty__icon,
+.laboratory-results-empty .icon{
+    background-color:#7EB9C2 !important;
+}
+
+.laboratory-results-empty strong{
+    color:#205C66 !important;
+}
+
+/* Keep Lab Reading distinct but coordinated. */
+.profile-reading-card{
+    border-radius:20px !important;
+}
+
+/* Scrollbars inside the profile */
+.modal-box--profile,
+.profile-left-column,
+.profile-details,
+.profile-reading-card__body{
+    scrollbar-color:#89BCC5 transparent;
+}
+
+.modal-box--profile::-webkit-scrollbar-thumb,
+.profile-left-column::-webkit-scrollbar-thumb,
+.profile-details::-webkit-scrollbar-thumb,
+.profile-reading-card__body::-webkit-scrollbar-thumb{
+    background:#89BCC5;
+    border-radius:999px;
+}
+
+/* Close icon container */
+.profile-toolbar .modal-close{
+    background:#F1F8F9;
+    border:1px solid #C7E1E5;
+    border-radius:10px;
+}
+
+/* ---------------- Responsive preservation ---------------- */
+
+@media(max-width:800px){
+    .modal-box--profile{
+        border-radius:18px !important;
+    }
+
+    .profile-toolbar{
+        padding-bottom:14px;
+    }
+
+    .profile-card,
+    .laboratory-results-card{
+        border-radius:17px !important;
+    }
+}
+
+@media(max-width:430px){
+    .search-input{
+        border-radius:14px !important;
+    }
+
+    .search-results{
+        border-radius:14px !important;
+    }
+}
+
+
+/* =========================================================
+   V42 — SEAMLESS PATIENT PROFILE HEADER
+========================================================= */
+
+/* Remove the blue/teal border and background from the close icon. */
+.modal-box--profile .profile-toolbar .modal-close{
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    outline:none !important;
+}
+
+/* Remove the divider below the action buttons. */
+.modal-box--profile .profile-toolbar{
+    border-bottom:none !important;
+    box-shadow:none !important;
+}
+
+/* Remove any secondary pseudo-divider from the toolbar. */
+.modal-box--profile .profile-toolbar::after,
+.modal-box--profile .profile-toolbar::before{
+    display:none !important;
+    content:none !important;
+}
+
+/* Keep the transition from buttons to profile content seamless. */
+.modal-box--profile .profile-layout{
+    border-top:none !important;
+    box-shadow:none !important;
+}
+
+
+/* =========================================================
+   V43 — PATIENT PROFILE ACTION THEME CORRECTIONS
+========================================================= */
+
+/* Schedule button: coordinated pastel-green border and icon. */
+.profile-action-btn--schedule{
+    color:#2F6E3A !important;
+    background:#EFF8F0 !important;
+    border-color:#AED5B5 !important;
+    box-shadow:0 3px 9px rgba(75,149,80,.07) !important;
+}
+
+.profile-action-btn--schedule .icon,
+.profile-action-btn--schedule .icon--schedule{
+    background-color:#4B9550 !important;
+}
+
+.profile-action-btn--schedule:hover{
+    color:#245B2C !important;
+    background:#E2F2E5 !important;
+    border-color:#78B983 !important;
+    box-shadow:0 7px 15px rgba(75,149,80,.14) !important;
+}
+
+.profile-action-btn--schedule:hover .icon,
+.profile-action-btn--schedule:hover .icon--schedule{
+    background-color:#347D3E !important;
+}
+
+/* Lab Reading icon: use the same pastel-violet identity as its button. */
+.profile-action-btn--reading .icon,
+.profile-action-btn--reading .icon--laboratory-reading{
+    background-color:#765080 !important;
+}
+
+.profile-action-btn--reading:hover .icon,
+.profile-action-btn--reading:hover .icon--laboratory-reading{
+    background-color:#5E3C67 !important;
+}
+
+
+/* =========================================================
+   V44 — BLUE EDIT / REGISTER PATIENT THEME
+   Styling only. Existing forms, IDs, events, validation,
+   JavaScript, and responsive behavior remain unchanged.
+========================================================= */
+
+/* ---------------- Patient Profile Edit button ---------------- */
+
+.profile-action-btn--edit{
+    color:#285F9E !important;
+    background:#EAF3FC !important;
+    border-color:#B7D2EE !important;
+
+    box-shadow:
+        0 3px 9px rgba(40,95,158,.07) !important;
+}
+
+.profile-action-btn--edit .icon{
+    background-color:#3978B8 !important;
+}
+
+.profile-action-btn--edit:hover{
+    color:#204F86 !important;
+    background:#DCECF9 !important;
+    border-color:#7FB0DE !important;
+
+    box-shadow:
+        0 7px 15px rgba(40,95,158,.16) !important;
+}
+
+.profile-action-btn--edit:hover .icon{
+    background-color:#285F9E !important;
+}
+
+.profile-action-btn--edit:focus-visible{
+    outline:3px solid rgba(57,120,184,.22) !important;
+    outline-offset:2px;
+}
+
+/* ---------------- Register and Edit modal shells ---------------- */
+
+#registerModal,
+#editModal{
+    background:
+        linear-gradient(145deg, #FFFFFF 0%, #F1F7FD 100%) !important;
+
+    border:1px solid #BFD6EC !important;
+    border-radius:22px !important;
+
+    box-shadow:
+        0 24px 65px rgba(40,80,125,.20),
+        inset 0 1px 0 rgba(255,255,255,.92) !important;
+
+    scrollbar-color:#8CB7DE transparent;
+}
+
+#registerModal::-webkit-scrollbar-thumb,
+#editModal::-webkit-scrollbar-thumb{
+    background:#8CB7DE;
+    border-radius:999px;
+}
+
+/* Modal headings and descriptive text */
+#registerModal h2,
+#editModal h2,
+#registerModal .modal-title,
+#editModal .modal-title{
+    color:#234F7D !important;
+}
+
+#registerModal .modal-subtitle,
+#editModal .modal-subtitle,
+#registerModal .form-helper,
+#editModal .form-helper{
+    color:#6A7E92 !important;
+}
+
+/* Close buttons blend into the blue panel. */
+#registerModal .modal-close,
+#editModal .modal-close{
+    background:#EDF5FC !important;
+    border:1px solid #C5DBEF !important;
+    border-radius:11px !important;
+
+    box-shadow:none !important;
+}
+
+#registerModal .modal-close:hover,
+#editModal .modal-close:hover{
+    background:#DDECF9 !important;
+    border-color:#91BADD !important;
+}
+
+/* ---------------- Avatar/photo area ---------------- */
+
+#registerModal .avatar-section,
+#editModal .avatar-section{
+    background:#F4F9FD;
+    border:1px solid #D0E2F1;
+    border-radius:18px;
+}
+
+#registerModal .avatar-circle,
+#editModal .avatar-circle,
+#registerModal .avatar-preview-wrap,
+#editModal .avatar-preview-wrap{
+    background:#DDECF8 !important;
+    border-color:#A9CBE7 !important;
+
+    box-shadow:
+        0 7px 18px rgba(57,120,184,.10);
+}
+
+#registerModal .avatar-placeholder,
+#editModal .avatar-placeholder{
+    color:#3978B8 !important;
+}
+
+#registerModal .avatar-actions button,
+#editModal .avatar-actions button{
+    color:#285F9E !important;
+    background:#F6FAFE !important;
+    border-color:#B7D2EE !important;
+}
+
+#registerModal .avatar-actions button:hover,
+#editModal .avatar-actions button:hover{
+    background:#E4F0FA !important;
+    border-color:#7FB0DE !important;
+}
+
+/* ---------------- Form labels and fields ---------------- */
+
+#registerModal label,
+#editModal label{
+    color:#294D70 !important;
+}
+
+#registerModal input,
+#registerModal select,
+#registerModal textarea,
+#editModal input,
+#editModal select,
+#editModal textarea{
+    color:#203A52 !important;
+    background:#FFFFFF !important;
+
+    border-color:#C6DCEC !important;
+    border-radius:11px !important;
+
+    box-shadow:
+        inset 0 1px 2px rgba(40,80,125,.03);
+
+    transition:
+        border-color .22s ease,
+        box-shadow .22s ease,
+        background-color .22s ease !important;
+}
+
+#registerModal input:hover,
+#registerModal select:hover,
+#registerModal textarea:hover,
+#editModal input:hover,
+#editModal select:hover,
+#editModal textarea:hover{
+    border-color:#97BDDC !important;
+    background:#FCFEFF !important;
+}
+
+#registerModal input:focus,
+#registerModal select:focus,
+#registerModal textarea:focus,
+#editModal input:focus,
+#editModal select:focus,
+#editModal textarea:focus{
+    background:#FFFFFF !important;
+    border-color:#3978B8 !important;
+
+    box-shadow:
+        0 0 0 4px rgba(57,120,184,.12) !important;
+
+    outline:none !important;
+}
+
+#registerModal input::placeholder,
+#registerModal textarea::placeholder,
+#editModal input::placeholder,
+#editModal textarea::placeholder{
+    color:#91A2B1 !important;
+}
+
+/* Grouped sections */
+#registerModal .form-section,
+#editModal .form-section,
+#registerModal fieldset,
+#editModal fieldset{
+    background:rgba(245,250,254,.72);
+    border-color:#D3E4F1 !important;
+    border-radius:15px !important;
+}
+
+#registerModal legend,
+#editModal legend,
+#registerModal .section-title,
+#editModal .section-title{
+    color:#285F9E !important;
+}
+
+/* Required notice */
+#registerModal .register-required-notice,
+#editModal .register-required-notice{
+    color:#4F6C86 !important;
+    background:#EAF3FC !important;
+    border-color:#C4DCEF !important;
+}
+
+#registerModal .register-required-notice__mark,
+#editModal .register-required-notice__mark{
+    color:#3978B8 !important;
+}
+
+/* ---------------- Modal action buttons ---------------- */
+
+#registerModal .modal-actions,
+#editModal .modal-actions{
+    border-top-color:#D5E5F2 !important;
+}
+
+#registerModal .btn-primary,
+#editModal .btn-primary{
+    color:#FFFFFF !important;
+    background:#3978B8 !important;
+    border-color:#3978B8 !important;
+    border-radius:12px !important;
+
+    box-shadow:
+        0 5px 14px rgba(57,120,184,.18) !important;
+}
+
+#registerModal .btn-primary:hover,
+#editModal .btn-primary:hover{
+    background:#285F9E !important;
+    border-color:#285F9E !important;
+
+    transform:translateY(-1px);
+
+    box-shadow:
+        0 8px 18px rgba(57,120,184,.24) !important;
+}
+
+#registerModal .btn-secondary,
+#editModal .btn-secondary{
+    color:#285F9E !important;
+    background:#FFFFFF !important;
+    border-color:#AFCDE6 !important;
+    border-radius:12px !important;
+}
+
+#registerModal .btn-secondary:hover,
+#editModal .btn-secondary:hover{
+    color:#204F86 !important;
+    background:#EAF3FC !important;
+    border-color:#7FAFD8 !important;
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media(max-width:700px){
+    #registerModal,
+    #editModal{
+        border-radius:18px !important;
+    }
+
+    #registerModal .avatar-section,
+    #editModal .avatar-section{
+        border-radius:15px;
+    }
+
+    #registerModal input,
+    #registerModal select,
+    #registerModal textarea,
+    #editModal input,
+    #editModal select,
+    #editModal textarea{
+        border-radius:10px !important;
+    }
+}
+
+
+/* =========================================================
+   V45 — PATIENTS-ONLY BLUE CONTROLS AND SIDEBAR
+   This stylesheet is loaded only by patients.html.
+========================================================= */
+
+/* ---------------- Seamless modal close buttons ---------------- */
+
+#registerModal .modal-close,
+#editModal .modal-close{
+    background:transparent !important;
+    border:none !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    outline:none !important;
+}
+
+#registerModal .modal-close:hover,
+#editModal .modal-close:hover{
+    background:transparent !important;
+    border:none !important;
+    transform:scale(1.08);
+}
+
+/* ---------------- Seamless avatar area ---------------- */
+
+/*
+   Remove the rectangular blue container around the avatar
+   while preserving the circular photo control.
+*/
+#registerModal .avatar-section,
+#editModal .avatar-section{
+    background:transparent !important;
+    border:none !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    padding:0 !important;
+}
+
+#registerModal .avatar-circle,
+#editModal .avatar-circle{
+    background:#E7F2FC !important;
+    border:2px solid #A9CBE7 !important;
+    box-shadow:0 7px 18px rgba(57,120,184,.11) !important;
+}
+
+/* Camera and Upload buttons */
+#registerModal .avatar-btn,
+#editModal .avatar-btn{
+    color:#285F9E !important;
+    background:#EAF3FC !important;
+    border:1px solid #AFCDE6 !important;
+    border-radius:10px !important;
+    box-shadow:none !important;
+}
+
+#registerModal .avatar-btn .icon,
+#editModal .avatar-btn .icon{
+    background-color:#3978B8 !important;
+}
+
+#registerModal .avatar-btn:hover,
+#editModal .avatar-btn:hover{
+    color:#FFFFFF !important;
+    background:#3978B8 !important;
+    border-color:#3978B8 !important;
+    transform:translateY(-1px);
+}
+
+#registerModal .avatar-btn:hover .icon,
+#editModal .avatar-btn:hover .icon{
+    background-color:#FFFFFF !important;
+}
+
+/* Avatar X/remove button */
+#registerModal .avatar-remove,
+#editModal .avatar-remove{
+    color:#FFFFFF !important;
+    background:#3978B8 !important;
+    border:2px solid #FFFFFF !important;
+    box-shadow:0 4px 10px rgba(40,95,158,.24) !important;
+}
+
+#registerModal .avatar-remove:hover,
+#editModal .avatar-remove:hover{
+    background:#285F9E !important;
+    transform:scale(1.09);
+}
+
+/* ---------------- Medical Information ---------------- */
+
+#registerModal .form-section-heading h3,
+#editModal .form-section-heading h3{
+    color:#285F9E !important;
+}
+
+#registerModal .form-section-heading p,
+#editModal .form-section-heading p{
+    color:#6A7E92 !important;
+}
+
+#registerModal .social-history-fieldset legend,
+#editModal .social-history-fieldset legend{
+    color:#285F9E !important;
+}
+
+/* Native checkbox color */
+#registerModal input[type="checkbox"],
+#editModal input[type="checkbox"]{
+    accent-color:#3978B8 !important;
+}
+
+/* Checkbox option cards */
+#registerModal .social-history-option,
+#editModal .social-history-option{
+    color:#285F9E !important;
+    background:#F4F9FD !important;
+    border:1px solid #C6DCEC !important;
+    border-radius:10px !important;
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+#registerModal .social-history-option:hover,
+#editModal .social-history-option:hover{
+    background:#EAF3FC !important;
+    border-color:#8CB7DE !important;
+    transform:translateY(-1px);
+}
+
+#registerModal .social-history-option span,
+#editModal .social-history-option span{
+    color:#285F9E !important;
+}
+
+/* ---------------- Camera modal ---------------- */
+
+.modal-box--camera{
+    background:
+        linear-gradient(145deg,#FFFFFF 0%,#F1F7FD 100%) !important;
+    border:1px solid #BFD6EC !important;
+    border-radius:20px !important;
+    box-shadow:0 22px 58px rgba(40,80,125,.20) !important;
+}
+
+.modal-box--camera .avatar-btn{
+    min-width:120px;
+    justify-content:center;
+    border-radius:11px !important;
+}
+
+/* Capture: solid blue */
+.modal-box--camera #captureBtn{
+    color:#FFFFFF !important;
+    background:#3978B8 !important;
+    border:1px solid #3978B8 !important;
+    box-shadow:0 5px 14px rgba(57,120,184,.18) !important;
+}
+
+.modal-box--camera #captureBtn:hover{
+    background:#285F9E !important;
+    border-color:#285F9E !important;
+}
+
+/* Cancel: blue secondary */
+.modal-box--camera #cancelCameraBtn{
+    color:#285F9E !important;
+    background:#EAF3FC !important;
+    border:1px solid #AFCDE6 !important;
+}
+
+.modal-box--camera #cancelCameraBtn:hover{
+    color:#FFFFFF !important;
+    background:#3978B8 !important;
+    border-color:#3978B8 !important;
+}
+
+/* ---------------- Mobile preservation ---------------- */
+
+@media(max-width:700px){
+    #registerModal .avatar-buttons,
+    #editModal .avatar-buttons,
+    .modal-box--camera .avatar-buttons{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    #registerModal .avatar-btn,
+    #editModal .avatar-btn{
+        flex:1 1 125px;
+        justify-content:center;
+    }
+
+    .modal-box--camera .avatar-btn{
+        flex:1 1 120px;
+        min-width:0;
+    }
+}
+
+
+
+
+/* =========================================================
+   V46 — RESTORED SHARED SIDEBAR + PASTEL-VIOLET
+   LAB READING UPLOAD PANEL
+========================================================= */
+
+/*
+   Sidebar, navigation, active Patients item, doctor name,
+   and Logout button now inherit their original shared styles
+   from style.css. No Patients-only color override is applied.
+*/
+
+/* Ensure Dr. Angelita Soberano has no blue highlight. */
+body .topbar-user{
+    color:inherit !important;
+    background:transparent !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    animation:none !important;
+}
+
+/* Keep the page title from the existing Patients theme,
+   but remove the previous forced sidebar-related animation. */
+body .topbar-title{
+    animation:none !important;
+}
+
+/* ---------------- Lab Reading upload overlay ---------------- */
+
+#labReadingUploadOverlay{
+    background:rgba(53,37,60,.34) !important;
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+}
+
+.lab-reading-upload-modal{
+    position:relative;
+
+    width:min(580px,92vw);
+    max-height:90vh;
+    overflow-y:auto;
+
+    padding:28px;
+
+    background:
+        linear-gradient(145deg,#FCF8FD 0%,#F1E7F4 100%) !important;
+
+    border:1px solid #D8C3DE !important;
+    border-radius:22px !important;
+
+    box-shadow:
+        0 24px 64px rgba(82,47,91,.23),
+        inset 0 1px 0 rgba(255,255,255,.90) !important;
+
+    scrollbar-color:#B99BC1 transparent;
+}
+
+.lab-reading-upload-modal::-webkit-scrollbar-thumb{
+    background:#B99BC1;
+    border-radius:999px;
+}
+
+/* Seamless closeico: no box, border, or background. */
+.lab-reading-upload-modal .modal-close,
+#closeLabReadingUploadBtn{
+    background:transparent !important;
+    border:none !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    outline:none !important;
+}
+
+.lab-reading-upload-modal .modal-close:hover,
+#closeLabReadingUploadBtn:hover{
+    background:transparent !important;
+    border:none !important;
+    transform:scale(1.08);
+}
+
+/* Panel title and patient information */
+.lab-reading-upload-modal h2{
+    margin-bottom:6px;
+    color:#56305F !important;
+}
+
+/* ---- LABORATORY RESULTS header (violet, mirrors the
+   green Laboratory Results card header, screenshot layout) ---- */
+.lab-reading-upload-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:18px;
+    padding-bottom:16px;
+
+    border-bottom:1px solid #DCCBE2;
+}
+
+.lab-reading-upload-header__icon{
+    width:36px;
+    height:36px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background-color:#82508D !important;
+
+    -webkit-mask-size:20px;
+    mask-size:20px;
+}
+
+.lab-reading-upload-header__text{
+    min-width:0;
+}
+
+.lab-reading-upload-header__title{
+    margin:0;
+    color:#56305F !important;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+}
+
+.lab-reading-upload-header__subtitle{
+    margin:4px 0 0;
+    color:#816B86 !important;
+    font-weight:600;
+    font-size:12.5px;
+}
+
+/* ---- Upload section (mirrors queue-edit__section, violet accents) ---- */
+.lab-reading-upload-section{
+    margin-bottom:6px;
+}
+
+.lab-reading-empty{
+    margin-bottom:10px !important;
+}
+
+.lab-reading-blocked-message{
+    margin:0 0 12px;
+    padding:10px 12px;
+
+    color:#6F3F7A;
+    background:#F4EAF6;
+    border:1px solid #D8C3DE;
+    border-radius:10px;
+
+    font-size:12px;
+    font-weight:600;
+    line-height:1.5;
+}
+
+.lab-reading-add-btn{
+    border-color:#82508D !important;
+    background:#F4EAF6 !important;
+    color:#56305F !important;
+}
+
+.lab-reading-add-btn:hover{
+    background:#82508D !important;
+    color:#FFFFFF !important;
+    border-style:solid !important;
+}
+
+.lab-reading-add-btn:disabled{
+    opacity:.5;
+    cursor:default;
+    background:#F4EAF6 !important;
+    color:#56305F !important;
+    border-style:dashed !important;
+}
+
+#labReadingPatientInfo{
+    color:#816B86 !important;
+    font-weight:600;
+}
+
+/* Pending upload list */
+.lab-reading-pending-list{
+    margin:0 0 12px;
+    display:grid;
+    gap:8px;
+}
+
+.lab-reading-pending-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+
+    padding:9px 12px;
+
+    color:#5B4260 !important;
+    background:rgba(255,255,255,.76) !important;
+
+    border:1px dashed #DDCDE2 !important;
+    border-radius:12px !important;
+
+    box-shadow:0 4px 12px rgba(86,48,95,.05);
+}
+
+.lab-reading-pending-item__name{
+    font-size:12.5px;
+    font-weight:600;
+    color:#5B4260;
+    overflow-wrap:anywhere;
+}
+
+.lab-reading-pending-item__status{
+    font-size:11px;
+    font-weight:600;
+    color:#816B86;
+}
+
+.lab-reading-pending-item__status.is-error{
+    color:#B84C43;
+}
+
+.lab-reading-pending-item__status.is-ready{
+    color:#56305F;
+}
+
+.lab-reading-pending-item__remove,
+.lab-reading-pending-item button{
+    padding:6px 10px;
+
+    color:#765080 !important;
+    background:#F4EAF6 !important;
+    border:1px solid #CEB9D4 !important;
+    border-radius:9px !important;
+
+    font-family:var(--font);
+    font-size:11.5px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.lab-reading-pending-item__remove:hover,
+.lab-reading-pending-item button:hover{
+    color:#FFFFFF !important;
+    background:#765080 !important;
+    border-color:#765080 !important;
+}
+
+/* Upload status message */
+#labReadingUploadMessage{
+    color:#6F5375 !important;
+}
+
+/* Cancel and Upload actions */
+.lab-reading-upload-modal .modal-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin-top:18px;
+}
+
+.lab-reading-upload-modal .btn-secondary,
+.lab-reading-upload-modal .btn-primary{
+    width:100%;
+    min-height:44px;
+    margin:0;
+    border-radius:11px !important;
+
+    font-size:13px;
+    font-weight:800;
+}
+
+.lab-reading-upload-modal .btn-secondary{
+    color:#65466C !important;
+    background:#F7EFF8 !important;
+    border:1px solid #CEB9D4 !important;
+}
+
+.lab-reading-upload-modal .btn-secondary:hover{
+    color:#56305F !important;
+    background:#EADBED !important;
+    border-color:#AC88B5 !important;
+}
+
+.lab-reading-upload-modal .btn-primary{
+    color:#FFFFFF !important;
+    background:#82508D !important;
+    border:1px solid #82508D !important;
+
+    box-shadow:0 5px 14px rgba(86,48,95,.18) !important;
+}
+
+.lab-reading-upload-modal .btn-primary:hover{
+    background:#693D73 !important;
+    border-color:#693D73 !important;
+
+    transform:translateY(-1px);
+
+    box-shadow:0 8px 18px rgba(86,48,95,.24) !important;
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media(max-width:600px){
+    .lab-reading-upload-modal{
+        width:100%;
+        max-height:92vh;
+        padding:22px 17px 18px;
+        border-radius:18px !important;
+    }
+
+    .lab-reading-upload-modal .modal-actions{
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+    }
+
+    .lab-reading-upload-modal .btn-secondary,
+    .lab-reading-upload-modal .btn-primary{
+        min-height:43px;
+        padding:10px 8px;
+        font-size:12px;
+    }
+}
+
+/* =========================================================
+   V45 — PATIENT PROFILE LABORATORY READING REFINEMENTS
+   Matches the Laboratory Results heading sizes, keeps the
+   reading icon still, and emphasizes interactive filenames.
+========================================================= */
+
+/* Match the Laboratory Results title and subtitle sizing. */
+.profile-reading-card__title{
+    font-size:19px !important;
+    font-weight:700 !important;
+    line-height:1.3 !important;
+}
+
+.profile-reading-card__subtitle{
+    margin-top:3px !important;
+    font-size:12px !important;
+    font-weight:500 !important;
+    line-height:1.4 !important;
+}
+
+/* Keep the Laboratory Reading icon stationary on card hover. */
+.profile-reading-card:hover .profile-reading-card__icon-wrap{
+    transform:none !important;
+    box-shadow:none !important;
+}
+
+/* Bold filename with a clear, smooth hover interaction. */
+.profile-reading-item__name,
+.profile-reading-item__filebtn{
+    font-weight:800 !important;
+}
+
+.profile-reading-item__filebtn{
+    position:relative;
+    width:auto;
+    max-width:100%;
+    transition:
+        color .18s ease,
+        transform .18s ease,
+        text-decoration-color .18s ease;
+}
+
+.profile-reading-item__filebtn:hover{
+    color:#6F3F7A !important;
+    transform:translateX(4px);
+    text-decoration:underline;
+    text-decoration-thickness:2px;
+    text-underline-offset:4px;
+    text-decoration-color:#A77BB1;
+}
+
+@media(max-width:430px){
+    .profile-reading-card__title{
+        font-size:16px !important;
+    }
+
+    .profile-reading-card__subtitle{
+        font-size:11px !important;
+    }
+}
+
+
+/* =========================================================
+   V48 — LABORATORY READING CARD ALIGNMENT AND INTERACTION
+   Cache update: patients.html now loads patients.css and
+   patients.js with version 48.
+========================================================= */
+
+/* Match the compact title/subtitle spacing of Laboratory Results. */
+.profile-reading-card__heading{
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.profile-reading-card__title{
+    margin:0 !important;
+    padding:0 !important;
+    font-size:19px !important;
+    font-weight:700 !important;
+    line-height:1.3 !important;
+}
+
+.profile-reading-card__subtitle{
+    margin:0 !important;
+    padding:0 !important;
+    font-size:12px !important;
+    font-weight:500 !important;
+    line-height:1.4 !important;
+}
+
+/* The header icon stays completely still when the main card is hovered. */
+.profile-reading-card:hover .profile-reading-card__icon-wrap,
+.profile-reading-card:focus-within .profile-reading-card__icon-wrap{
+    transform:none !important;
+    box-shadow:none !important;
+}
+
+/* Make every Laboratory Reading file card behave like a Laboratory Result. */
+.profile-reading-item{
+    width:100%;
+    min-width:0;
+    padding:14px 52px 14px 15px !important;
+    background:rgba(255,255,255,.78) !important;
+    border:1px solid #DCCBE2 !important;
+    border-radius:14px !important;
+    box-shadow:none !important;
+    cursor:pointer;
+    text-align:left;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease !important;
+}
+
+.profile-reading-item:hover{
+    background:#FFFFFF !important;
+    border-color:#B58CBE !important;
+    box-shadow:0 7px 18px rgba(86,48,95,.13) !important;
+    transform:translateY(-2px) !important;
+}
+
+.profile-reading-item:focus-visible{
+    outline:3px solid rgba(111,63,122,.22);
+    outline-offset:2px;
+}
+
+/* Match the filename typography used by Laboratory Results files. */
+.profile-reading-item__name{
+    display:block;
+    width:100%;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    color:#56305F !important;
+    font-family:var(--font) !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    text-decoration:none !important;
+    transform:none !important;
+    transition:none !important;
+}
+
+/* Remove the old filename-only hover and underline behavior. */
+.profile-reading-item:hover .profile-reading-item__name,
+.profile-reading-item__name:hover,
+.profile-reading-item__name:focus,
+.profile-reading-item__filebtn:hover,
+.profile-reading-item__filebtn:focus-visible{
+    color:#56305F !important;
+    text-decoration:none !important;
+    transform:none !important;
+}
+
+@media(max-width:430px){
+    .profile-reading-card__title{
+        font-size:16px !important;
+    }
+
+    .profile-reading-card__subtitle{
+        font-size:11px !important;
+    }
+}
+
+
+/* =========================================================
+   V50 BLUE ACTION THEMES
+   Edit confirmation and Medical Certificate controls
+========================================================= */
+#editConfirmOverlay .modal-box--confirmation{
+    background:linear-gradient(145deg, #FFFFFF 0%, #F1F7FF 100%);
+    border-color:#B9D4F4;
+}
+
+#editConfirmOverlay .confirmation-icon{
+    background:#E6F1FF;
+    border-color:#78AEE8;
+    box-shadow:0 5px 14px rgba(31, 111, 191, 0.17);
+}
+
+#editConfirmOverlay .confirmation-icon__mark,
+#editConfirmOverlay .confirmation-title{
+    color:#1F6FBF;
+}
+
+#editConfirmOverlay .confirmation-btn--cancel{
+    background:#F4F8FD;
+    border-color:#B9D4F4;
+    color:#255F96;
+}
+
+#editConfirmOverlay .confirmation-btn--cancel:hover{
+    background:#E7F1FC;
+    border-color:#86B5E5;
+}
+
+#editConfirmOverlay .confirmation-btn--confirm{
+    background:#2F80D1;
+    border-color:#2F80D1;
+    color:#FFFFFF;
+    box-shadow:0 4px 12px rgba(47, 128, 209, 0.24);
+}
+
+#editConfirmOverlay .confirmation-btn--confirm:hover{
+    background:#1F6FBF;
+    border-color:#1F6FBF;
+}
+
+#editConfirmOverlay .confirmation-btn:focus-visible{
+    outline-color:rgba(47, 128, 209, 0.25);
+}
+
+.medcert-btn--cancel{
+    background:#EAF3FC;
+    color:#245F98;
+    border:1px solid #AFCDEA;
+}
+
+.medcert-btn--cancel:hover{
+    background:#DCEBFA;
+    border-color:#7FAFDD;
+}
+
+.medcert-btn--print{
+    background:#2F80D1;
+    color:#FFFFFF;
+}
+
+.medcert-btn--print:hover{
+    background:#1F6FBF;
+}
+
+/* Stronger pop-out removal animation for Laboratory Reading cards. */
+.profile-reading-item.is-removing{
+    transform-origin:center;
+    animation:profileReadingItemPopOut 0.34s ease forwards;
+}
+
+@keyframes profileReadingItemPopOut{
+    0%{
+        opacity:1;
+        max-height:240px;
+        margin-bottom:12px;
+        padding-top:14px;
+        padding-bottom:14px;
+        transform:scale(1);
+    }
+    28%{
+        opacity:1;
+        transform:scale(1.055);
+    }
+    100%{
+        opacity:0;
+        max-height:0;
+        margin-bottom:0;
+        padding-top:0;
+        padding-bottom:0;
+        border-width:0;
+        transform:scale(0.72);
+    }
+}
+
+
+/* =========================================================
+   PATIENT ACTION MODAL THEMES — V51
+   Add to Queue follows the dashboard Waiting card.
+   Schedule Patient follows the dashboard Completed card.
+========================================================= */
+
+/* ADD TO QUEUE — dashboard waiting/yellow theme */
+.modal-box--queue{
+    background:#FFF6DA;
+    border:1px solid #F0DDA4;
+    box-shadow:0 24px 60px rgba(185,134,24,0.18);
+}
+
+.modal-box--queue .modal-title,
+.modal-box--queue .section-label,
+.modal-box--queue .queue-edit__section h3{
+    color:#7A5710;
+}
+
+.modal-box--queue .modal-subtitle,
+.modal-box--queue .optional-mark{
+    color:#8B7647;
+}
+
+.modal-box--queue input,
+.modal-box--queue textarea,
+.modal-box--queue .queue-edit-lab-item{
+    background:#FFFCF2;
+    border-color:#E7D39B;
+}
+
+.modal-box--queue input:focus,
+.modal-box--queue textarea:focus{
+    border-color:#B98618 !important;
+    box-shadow:0 0 0 3px rgba(185,134,24,0.14) !important;
+}
+
+.modal-box--queue .queue-edit__lab-add-btn{
+    color:#7A5710;
+    background:#FFF1C2;
+    border-color:#B98618;
+}
+
+.modal-box--queue .queue-edit__lab-add-btn:hover{
+    color:#FFFFFF;
+    background:#B98618;
+    border-color:#B98618;
+}
+
+.modal-box--queue .queue-submit-btn{
+    color:#FFFFFF;
+    background:#B98618;
+    border-color:#B98618;
+    box-shadow:0 8px 18px rgba(185,134,24,0.22);
+}
+
+.modal-box--queue .queue-submit-btn:hover{
+    background:#9C7014;
+    border-color:#9C7014;
+}
+
+.modal-box--queue .queue-edit__section h3 .icon,
+.modal-box--queue .icon--laboratory{
+    background-color:#B98618;
+}
+
+/* SCHEDULE PATIENT — dashboard completed/light-green theme */
+.modal-box--schedule{
+    background:#E6F3E8;
+    border:1px solid #C5DFC9;
+    box-shadow:0 24px 60px rgba(75,149,80,0.18);
+}
+
+.modal-box--schedule .modal-title,
+.modal-box--schedule .section-label,
+.modal-box--schedule .queue-edit__section h3{
+    color:#2F6E36;
+}
+
+.modal-box--schedule .modal-subtitle,
+.modal-box--schedule .optional-mark{
+    color:#5E7962;
+}
+
+.modal-box--schedule input,
+.modal-box--schedule textarea,
+.modal-box--schedule .schedule-lab-pending,
+.modal-box--schedule .queue-edit-lab-item{
+    background:#F8FCF8;
+    border-color:#B9D8BE;
+}
+
+.modal-box--schedule input:focus,
+.modal-box--schedule textarea:focus{
+    border-color:#4B9550 !important;
+    box-shadow:0 0 0 3px rgba(75,149,80,0.14) !important;
+}
+
+.modal-box--schedule .queue-edit__lab-add-btn{
+    color:#2F6E36;
+    background:#DDF0E0;
+    border-color:#4B9550;
+}
+
+.modal-box--schedule .queue-edit__lab-add-btn:hover{
+    color:#FFFFFF;
+    background:#4B9550;
+    border-color:#4B9550;
+}
+
+.modal-box--schedule .schedule-submit-btn{
+    color:#FFFFFF;
+    background:#4B9550;
+    border-color:#4B9550;
+    box-shadow:0 8px 18px rgba(75,149,80,0.22);
+}
+
+.modal-box--schedule .schedule-submit-btn:hover{
+    background:#3C7E42;
+    border-color:#3C7E42;
+}
+
+.modal-box--schedule .queue-edit__section h3 .icon,
+.modal-box--schedule .icon--laboratory{
+    background-color:#4B9550;
+}
+
+
+/* ==========================================
+   ACTIVE CONSULTATION WORKSPACE
+========================================== */
+.consultation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3vh 3vw;
+    background: rgba(24, 49, 43, 0.34);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.consultation-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.consultation-panel {
+    width: min(90vw, 1500px);
+    height: 90vh;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #f8fcfa;
+    box-shadow: 0 18px 48px rgba(23, 70, 57, 0.24);
+    transform: translateY(20px) scale(0.985);
+    transition: transform 0.24s ease;
+}
+
+.consultation-overlay.is-open .consultation-panel {
+    transform: translateY(0) scale(1);
+}
+
+.consultation-panel__header {
+    padding: 24px 28px;
+    background: #dff3ea;
+    border-bottom: 1px solid #c4e5d8;
+}
+
+.consultation-panel__eyebrow {
+    margin: 0 0 5px;
+    color: #4c8b75;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.consultation-panel__title {
+    margin: 0;
+    color: #245f4e;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+}
+
+.consultation-panel__patient {
+    margin: 6px 0 0;
+    color: #56766b;
+    font-weight: 600;
+}
+
+.consultation-panel__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 28px;
+}
+
+.consultation-panel__placeholder {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #658178;
+}
+
+.consultation-panel__icon {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin-bottom: 14px;
+}
+
+.consultation-panel__placeholder h3 {
+    margin: 0 0 8px;
+    color: #2e6957;
+}
+
+.consultation-panel__placeholder p {
+    max-width: 520px;
+    margin: 0;
+}
+
+.consultation-panel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 18px 28px;
+    background: #ffffff;
+    border-top: 1px solid #dcebe5;
+}
+
+.consultation-panel__message {
+    flex: 1 1 auto;
+    margin: 0;
+    color: #b44343;
+    font-size: 0.9rem;
+}
+
+.consultation-finish-btn {
+    min-height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 12px;
+    background: #4f9f80;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 16px rgba(56, 125, 98, 0.2);
+}
+
+.consultation-finish-btn:hover {
+    background: #438b6f;
+}
+
+.consultation-finish-btn:disabled {
+    opacity: 0.62;
+    cursor: wait;
+}
+
+body.consultation-is-open {
+    overflow: hidden;
+}
+
+@media (max-width: 700px) {
+    .consultation-overlay {
+        padding: 2.5vh 3vw;
+    }
+
+    .consultation-panel {
+        width: 94vw;
+        height: 90vh;
+        border-radius: 18px;
+    }
+
+    .consultation-panel__header,
+    .consultation-panel__body,
+    .consultation-panel__footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .consultation-panel__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .consultation-finish-btn {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   CONSULTATION PANEL OVER PATIENT PROFILE
+   Verified consultation route layout
+========================================== */
+body.consultation-is-open #viewOverlay {
+    z-index: 4900;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.consultation-is-open #viewOverlay .modal-box--profile {
+    transform: scale(1);
+    opacity: 1;
+}
+
+body.consultation-is-open .consultation-overlay {
+    z-index: 5000;
+    padding: 5vh 5vw;
+    background: rgba(20, 37, 34, 0.30);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+}
+
+body.consultation-is-open .consultation-panel {
+    width: 90vw;
+    height: 90vh;
+    max-width: none;
+    max-height: none;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f8fcfa;
+    box-shadow: 0 14px 36px rgba(23, 70, 57, 0.22);
+}
+
+@media (max-width: 700px) {
+    body.consultation-is-open .consultation-overlay {
+        padding: 5vh 5vw;
+    }
+
+    body.consultation-is-open .consultation-panel {
+        width: 90vw;
+        height: 90vh;
+        border-radius: 18px;
+    }
+}
+
+
+/* Consultation close control */
+.consultation-panel__header {
+    position: relative;
+}
+
+.consultation-panel__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(30, 65, 50, 0.14);
+}
+
+.consultation-panel__close img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.consultation-panel__close:hover {
+    background: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .consultation-panel__close {
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* =========================================================
+   V61 — FIXED PROFILE RECORD CARDS + CONSULTATION HISTORY
+========================================================= */
+
+/* All three record cards keep the same stable height. Their
+   contents scroll inside the body instead of stretching the panel. */
+.consultation-history-card,
+.laboratory-results-card,
+.profile-reading-card{
+    height:390px !important;
+    min-height:390px !important;
+    max-height:390px !important;
+    flex:none !important;
+}
+
+.consultation-history-card__body,
+.laboratory-results-card__body,
+.profile-reading-card__body{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+}
+
+.consultation-history-card__body,
+.laboratory-results-card__body{
+    padding-right:4px;
+}
+
+.consultation-history-card__body::-webkit-scrollbar,
+.laboratory-results-card__body::-webkit-scrollbar,
+.profile-reading-card__body::-webkit-scrollbar{
+    width:7px;
+}
+
+.consultation-history-card__body::-webkit-scrollbar-track,
+.laboratory-results-card__body::-webkit-scrollbar-track,
+.profile-reading-card__body::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.consultation-history-card__body::-webkit-scrollbar-thumb{
+    background:#DDA8B8;
+    border-radius:999px;
+}
+
+.laboratory-results-card__body::-webkit-scrollbar-thumb{
+    background:#89BCC5;
+    border-radius:999px;
+}
+
+.profile-reading-card__body::-webkit-scrollbar-thumb{
+    background:#BE9BC6;
+    border-radius:999px;
+}
+
+/* Pastel-pink Consultation History card. */
+.consultation-history-card{
+    position:relative;
+    width:100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    padding:26px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#FFF7F9 0%,#FBE8EE 100%);
+    border:1px solid #EBC1CE;
+    border-radius:20px;
+    box-shadow:0 8px 22px rgba(177,91,116,.09);
+    animation:consultationHistoryCardIn .38s ease both;
+    margin-bottom:14px;
+}
+
+.consultation-history-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:#C8708C;
+}
+
+.consultation-history-card__header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex:none;
+    padding-bottom:20px;
+    margin-bottom:20px;
+    border-bottom:1px solid #EBC8D3;
+}
+
+.consultation-history-card__icon-wrap{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#F9DEE6;
+    border:1px solid #E8B8C7;
+    border-radius:14px;
+    transition:none;
+}
+
+.consultation-history-card__icon{
+    width:26px;
+    height:26px;
+    object-fit:contain;
+    filter:invert(28%) sepia(31%) saturate(1600%) hue-rotate(294deg) brightness(79%) contrast(94%);
+}
+
+.consultation-history-card__heading{min-width:0;}
+.consultation-history-card__title{
+    margin:0;
+    color:#8A3F58;
+    font-size:19px;
+    font-weight:700;
+    line-height:1.3;
+}
+.consultation-history-card__subtitle{
+    margin-top:3px;
+    color:#A87887;
+    font-size:12px;
+    font-weight:500;
+    line-height:1.4;
+}
+
+.consultation-history-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:100%;
+}
+
+.consultation-history-empty{
+    min-height:220px;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:30px 20px;
+    text-align:center;
+    color:#A87887;
+    background:rgba(255,255,255,.62);
+    border:1px dashed #E4B5C3;
+    border-radius:16px;
+}
+.consultation-history-empty[hidden]{display:none !important;}
+.consultation-history-empty__icon{
+    width:43px;
+    height:43px;
+    margin-bottom:14px;
+    object-fit:contain;
+    opacity:.68;
+    filter:invert(28%) sepia(31%) saturate(1600%) hue-rotate(294deg) brightness(79%) contrast(94%);
+}
+.consultation-history-empty__title{
+    margin:0;
+    color:#8A3F58;
+    font-size:15px;
+    font-weight:700;
+}
+.consultation-history-empty__message{
+    max-width:310px;
+    margin:6px 0 0;
+    color:#A87887;
+    font-size:12px;
+    font-weight:500;
+    line-height:1.5;
+}
+
+.consultation-history-item{
+    position:relative;
+    overflow:hidden;
+    padding:15px 16px;
+    background:rgba(255,255,255,.9);
+    border:1px solid #EED3DB;
+    border-radius:14px;
+    box-shadow:0 4px 12px rgba(138,63,88,.05);
+    animation:consultationHistoryItemIn .3s ease both;
+}
+.consultation-history-item::before{
+    content:none;
+    display:none;
+}
+.consultation-history-item__top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+}
+.consultation-history-item__date{
+    color:#8A3F58;
+    font-size:13px;
+    font-weight:800;
+    line-height:1.35;
+}
+
+.consultation-history-item__delete{
+    flex:none;
+    width:30px;
+    height:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    background:#F4E3E2;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.8);
+    transition:opacity .2s ease,transform .2s ease,background .2s ease;
+}
+.consultation-history-item:hover .consultation-history-item__delete,
+.consultation-history-item:focus-within .consultation-history-item__delete{
+    opacity:1;
+    pointer-events:auto;
+    transform:scale(1);
+}
+.consultation-history-item__delete:hover{background:#B84C43;}
+.consultation-history-item__delete:active{transform:scale(.92);}
+.consultation-history-item__delete:focus-visible{
+    opacity:1;
+    pointer-events:auto;
+    outline:3px solid rgba(184,76,67,.22);
+    outline-offset:2px;
+    transform:scale(1);
+}
+.consultation-history-item__delete .icon--delete{
+    width:15px;
+    height:15px;
+    background-color:#B84C43;
+    transition:background-color .2s ease;
+}
+.consultation-history-item__delete:hover .icon--delete{background-color:#FFF;}
+.consultation-history-item__delete:disabled{cursor:wait;opacity:.55;}
+.consultation-history-item.is-removing{
+    animation:consultationHistoryItemOut .25s ease forwards;
+    pointer-events:none;
+}
+@keyframes consultationHistoryItemOut{
+    to{opacity:0;transform:translateY(-8px) scale(.98);max-height:0;margin:0;padding-top:0;padding-bottom:0;border-width:0;}
+}
+@media (max-width:800px){
+    .consultation-history-item__delete{
+        opacity:1;
+        pointer-events:auto;
+        transform:scale(1);
+    }
+}
+.consultation-history-item__status{display:none !important;}
+.consultation-history-item__complaint{
+    margin:9px 0 0;
+    color:#614C53;
+    font-size:13px;
+    font-weight:600;
+    line-height:1.45;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.consultation-history-item__vitals{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:10px;
+}
+.consultation-history-item__vital{
+    padding:5px 8px;
+    color:#765965;
+    background:#FFF7F9;
+    border:1px solid #F0D8DF;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:600;
+}
+.consultation-history-loading{
+    min-height:210px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#A87887;
+    font-size:13px;
+    font-weight:700;
+}
+
+@keyframes consultationHistoryCardIn{
+    from{opacity:0;transform:translateY(10px) scale(.985)}
+    to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes consultationHistoryItemIn{
+    from{opacity:0;transform:translateY(7px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:800px){
+    .consultation-history-card,
+    .laboratory-results-card,
+    .profile-reading-card{
+        height:340px !important;
+        min-height:340px !important;
+        max-height:340px !important;
+    }
+}
+
+@media(max-width:430px){
+    .consultation-history-card,
+    .laboratory-results-card,
+    .profile-reading-card{
+        height:310px !important;
+        min-height:310px !important;
+        max-height:310px !important;
+        padding:18px !important;
+        border-radius:16px !important;
+    }
+    .consultation-history-card__header{
+        gap:11px;
+        padding-bottom:16px;
+        margin-bottom:16px;
+    }
+    .consultation-history-card__icon-wrap{
+        width:42px;
+        height:42px;
+        border-radius:12px;
+    }
+    .consultation-history-card__icon{width:22px;height:22px;}
+    .consultation-history-card__title{font-size:16px;}
+    .consultation-history-card__subtitle{font-size:11px;}
+    .consultation-history-empty{min-height:175px;padding:24px 16px;}
+}
+
+
+/* =========================================================
+   V62 — CONSULTATION HISTORY VISUAL REFINEMENTS
+========================================================= */
+.consultation-history-card__icon-wrap:hover,
+.consultation-history-empty__icon:hover,
+.consultation-history-card__icon:hover{
+    transform:none !important;
+    box-shadow:none !important;
+}
+
+
+/* =========================================================
+   V64 — CONSULTATION HISTORY VIEWER
+========================================================= */
+body.consultation-record-open{overflow:hidden;}
+.consultation-history-item{
+    cursor:pointer;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.consultation-history-item:hover{
+    transform:translateY(-3px);
+    background:#fff;
+    border-color:#dfa9ba;
+    box-shadow:0 11px 24px rgba(138,63,88,.14);
+}
+.consultation-history-item:focus-visible{
+    outline:3px solid rgba(200,112,140,.24);
+    outline-offset:2px;
+}
+.consultation-record-overlay{
+    position:fixed;
+    inset:0;
+    z-index:16000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:3vh 3vw;
+    background:rgba(43,28,35,.36);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .24s ease,visibility .24s ease;
+}
+.consultation-record-overlay.is-open{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.consultation-record-panel{
+    width:min(80vw,1180px);
+    height:80vh;
+    min-height:520px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    background:linear-gradient(145deg,#fffafb 0%,#fbe7ed 100%);
+    border:1px solid #e4b2c1;
+    border-radius:24px;
+    box-shadow:0 28px 70px rgba(83,35,52,.28);
+    transform:translateY(22px) scale(.96);
+    opacity:0;
+}
+.consultation-record-overlay.is-open .consultation-record-panel{
+    animation:consultationRecordPopIn .3s cubic-bezier(.2,.85,.3,1) forwards;
+}
+.consultation-record-overlay.is-closing .consultation-record-panel{
+    animation:consultationRecordPopOut .24s ease forwards;
+}
+.consultation-record-panel__header{
+    flex:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:24px 28px;
+    background:rgba(255,247,250,.92);
+    border-bottom:1px solid #e8c2cd;
+}
+.consultation-record-panel__eyebrow{
+    margin:0 0 4px;
+    color:#b66a82;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+.consultation-record-panel__title{margin:0;color:#783c52;font-size:25px;line-height:1.2;}
+.consultation-record-panel__subtitle{margin:5px 0 0;color:#a16f7f;font-size:13px;font-weight:600;}
+.consultation-record-panel__header-actions{display:flex;align-items:center;gap:12px;}
+.consultation-record-print{
+    min-height:42px;
+    padding:0 20px;
+    color:#783c52;
+    background:#f7d9e3;
+    border:1px solid #daa2b4;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.consultation-record-print:hover{transform:translateY(-2px);background:#efc5d3;box-shadow:0 7px 16px rgba(145,75,101,.16);}
+.consultation-record-close{
+    width:42px;height:42px;padding:9px;display:grid;place-items:center;
+    background:#fff;border:1px solid #e4bdc8;border-radius:50%;cursor:pointer;
+    transition:transform .2s ease,background .2s ease;
+}
+.consultation-record-close:hover{transform:rotate(6deg) scale(1.05);background:#fbe4eb;}
+.consultation-record-close img{width:100%;height:100%;object-fit:contain;}
+.consultation-record-panel__body{
+    flex:1;min-height:0;overflow-y:auto;padding:26px 28px 34px;
+    scrollbar-width:thin;scrollbar-color:#d79bae transparent;
+}
+.consultation-record-panel__body::-webkit-scrollbar{width:8px;}
+.consultation-record-panel__body::-webkit-scrollbar-thumb{background:#d79bae;border-radius:999px;}
+.consultation-record-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px;}
+.consultation-record-summary>div,.consultation-record-vitals>div{
+    padding:15px 17px;background:rgba(255,255,255,.82);border:1px solid #ead0d8;border-radius:14px;
+}
+.consultation-record-summary span,.consultation-record-vitals span{display:block;color:#a47383;font-size:11px;font-weight:700;margin-bottom:5px;}
+.consultation-record-summary strong,.consultation-record-vitals strong{color:#623444;font-size:14px;overflow-wrap:anywhere;}
+.consultation-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.consultation-record-section{
+    padding:19px;background:rgba(255,255,255,.78);border:1px solid #e9cbd5;border-radius:17px;
+    box-shadow:0 5px 14px rgba(122,62,83,.05);
+}
+.consultation-record-section--wide{grid-column:1/-1;}
+.consultation-record-section h3{margin:0 0 11px;color:#843f58;font-size:14px;}
+.consultation-record-section__content{color:#5c4850;font-size:13px;font-weight:600;line-height:1.65;overflow-wrap:anywhere;}
+.consultation-record-empty-value{color:#ae8e99;font-style:italic;font-weight:500;}
+.consultation-record-vitals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.consultation-record-medicines{display:flex;flex-direction:column;gap:10px;}
+.consultation-record-medicine{
+    display:grid;grid-template-columns:minmax(180px,1.5fr) 1fr 1fr;gap:12px;align-items:center;
+    padding:13px 15px;background:#fff6f9;border:1px solid #edd5dd;border-radius:12px;
+}
+.consultation-record-medicine strong{color:#773e52;font-size:13px;}
+.consultation-record-medicine span{color:#785e68;font-size:12px;font-weight:600;}
+@keyframes consultationRecordPopIn{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes consultationRecordPopOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(18px) scale(.96)}}
+@media(max-width:800px){
+    .consultation-record-overlay{padding:12px;align-items:center;}
+    .consultation-record-panel{width:100%;height:88vh;min-height:0;border-radius:20px;}
+    .consultation-record-panel__header{align-items:flex-start;padding:18px 18px 16px;gap:12px;}
+    .consultation-record-panel__title{font-size:19px;}
+    .consultation-record-panel__header-actions{gap:8px;}
+    .consultation-record-print{min-height:38px;padding:0 14px;font-size:12px;}
+    .consultation-record-close{width:38px;height:38px;padding:8px;}
+    .consultation-record-panel__body{padding:18px 16px 26px;}
+    .consultation-record-summary,.consultation-record-grid{grid-template-columns:1fr;}
+    .consultation-record-section--wide{grid-column:auto;}
+    .consultation-record-vitals{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .consultation-record-medicine{grid-template-columns:1fr;gap:5px;}
+}
+@media(max-width:430px){
+    .consultation-record-panel__header{flex-direction:column;}
+    .consultation-record-panel__header-actions{width:100%;justify-content:space-between;}
+    .consultation-record-print{flex:1;}
+    .consultation-record-vitals{grid-template-columns:1fr;}
+}
+
+
+/* =========================================================
+   V65 — MEDICAL HISTORY DETAIL REFINEMENTS
+========================================================= */
+.consultation-record-chief-vitals{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    margin-bottom:16px;
+}
+.consultation-record-chief-complaint{margin:0!important;}
+.consultation-record-vital-section{margin:0!important;}
+.consultation-record-summary strong,
+.consultation-record-vitals strong,
+.consultation-record-section__content,
+.consultation-record-medicine strong,
+.consultation-record-medicine span{
+    color:#111!important;
+}
+.consultation-history-item__vitals{display:none!important;}
+@media(max-width:800px){
+    .consultation-record-chief-vitals{gap:18px;}
+}
+
+
+/* =========================================================
+   CONSULTATION RECORD VALUE COLORS — v66
+========================================================= */
+.consultation-record-summary strong,
+.consultation-record-section__content,
+.consultation-record-vitals strong,
+.consultation-record-medicine strong,
+.consultation-record-medicine span,
+.consultation-record-empty-value {
+    color: #000 !important;
+}
+
+
+/* =========================================================
+   V67 — RX PREVIEW AND MEDICAL HISTORY PANEL FLOW
+========================================================= */
+.consultation-record-print{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.consultation-record-print__icon,.rx-preview-btn__print-icon{width:18px;height:18px;display:inline-block;background:#8f3658;-webkit-mask:url('../images/printico.png') center/contain no-repeat;mask:url('../images/printico.png') center/contain no-repeat}
+.rx-preview-overlay{position:fixed;inset:0;z-index:15100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(75,35,53,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rx-preview-overlay.is-open{display:flex}.rx-preview-overlay.is-closing{display:flex;animation:rxBackdropOut .24s ease forwards}
+.rx-preview-panel{width:min(900px,90vw);height:min(86vh,820px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #e7b6c7;border-radius:25px;background:linear-gradient(145deg,#fffafd,#fff0f5);box-shadow:0 26px 75px rgba(105,41,67,.3);opacity:0;transform:translateY(18px) scale(.96)}
+.rx-preview-overlay.is-open .rx-preview-panel{animation:rxPanelIn .3s cubic-bezier(.2,.85,.3,1) forwards}.rx-preview-overlay.is-closing .rx-preview-panel{animation:rxPanelOut .24s ease forwards}
+.rx-preview-panel__header{padding:20px 24px;border-bottom:1px solid #ecc8d5;background:rgba(255,246,250,.92)}
+.rx-preview-panel__eyebrow{margin:0 0 3px;color:#aa607b;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.rx-preview-panel__title{margin:0;color:#783c52;font-size:24px}
+.rx-preview-panel__body{flex:1;min-height:0;overflow:auto;padding:24px;scrollbar-width:thin;scrollbar-color:#d69aaf transparent}
+.rx-preview-panel__actions{display:flex;justify-content:flex-end;gap:12px;padding:16px 22px;border-top:1px solid #ecc8d5;background:#fff7fa}
+.rx-preview-btn{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;font-weight:800;cursor:pointer;transition:.2s}.rx-preview-btn img{width:18px;height:18px;object-fit:contain}.rx-preview-btn--cancel{color:#763d52;background:#fff;border:1px solid #dfb4c3}.rx-preview-btn--print{color:#fff;background:#c45b83;border:1px solid #b94d76;box-shadow:0 8px 18px rgba(180,65,105,.2)}.rx-preview-btn--print .rx-preview-btn__print-icon{background:#fff}.rx-preview-btn:hover{transform:translateY(-2px)}
+.rx-sheet{max-width:760px;margin:0 auto;padding:30px;background:#fff;border:1px solid #ecd4dc;border-radius:18px;box-shadow:0 8px 22px rgba(115,53,77,.08);color:#111}.rx-sheet__header{display:flex;justify-content:space-between;gap:20px;padding-bottom:15px;border-bottom:2px solid #c95f87}.rx-sheet__header p{margin:0;color:#8b3e5b;font-weight:700}.rx-sheet__header h3{margin:5px 0 0;font-size:28px}.rx-sheet__header span{font-size:32px;color:#c95f87;font-weight:900}.rx-sheet__meta{display:flex;justify-content:space-between;gap:16px;margin:20px 0}.rx-sheet__meta p{margin:0}.rx-sheet__diagnosis,.rx-sheet__notes{padding:14px;border:1px solid #ead0d9;border-radius:12px;background:#fffafb}.rx-sheet__diagnosis p,.rx-sheet__notes p{margin:7px 0 0}.rx-sheet__table{width:100%;margin-top:16px;border-collapse:collapse}.rx-sheet__table th,.rx-sheet__table td{padding:11px;border-bottom:1px solid #ead2db;text-align:left}.rx-sheet__table th{background:#fff0f5;color:#7d3652}.rx-sheet__followup{margin:20px 0 0}.rx-sheet__footer{margin-top:36px;padding-top:12px;border-top:1px solid #e5cbd5;color:#7f6b73;font-size:12px;font-style:italic}
+@keyframes rxPanelIn{to{opacity:1;transform:none}}@keyframes rxPanelOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(18px) scale(.96)}}@keyframes rxBackdropOut{to{opacity:0}}
+@media(max-width:700px){.rx-preview-overlay{padding:10px}.rx-preview-panel{width:100%;height:92vh;border-radius:20px}.rx-preview-panel__body{padding:14px}.rx-sheet{padding:18px 15px;border-radius:14px}.rx-sheet__meta{flex-direction:column}.rx-sheet__table{display:block;overflow-x:auto;white-space:nowrap}.rx-preview-panel__actions{justify-content:stretch}.rx-preview-btn{flex:1;padding:0 12px}.consultation-record-panel__header-actions{align-items:center}}
+
+
+/* =========================================================
+   V68 — A5 PRESCRIPTION PREVIEW AND MULTI-PAGE PRINT
+========================================================= */
+.rx-preview-panel{width:min(980px,94vw)!important;height:min(94vh,940px)!important}
+.rx-preview-panel__body{background:#efdfe5!important;padding:22px!important}
+.rx-a5-document{display:flex;flex-direction:column;align-items:center;gap:22px}
+.rx-a5-page{position:relative;width:148mm;height:210mm;flex:0 0 auto;padding:8mm 8mm 7mm;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;box-shadow:0 14px 36px rgba(70,30,45,.24);overflow:hidden}
+.rx-a5-header{text-align:center;border-bottom:1.35px solid #000;padding-bottom:2.1mm}
+.rx-a5-header h1{margin:0;font-family:"Times New Roman",serif;font-size:14pt;line-height:1.05;letter-spacing:.15pt;color:#000}
+.rx-a5-header h2{margin:1.1mm 0 .4mm;font-family:"Times New Roman",serif;font-size:10.5pt;line-height:1.05;color:#000}
+.rx-a5-header h3{margin:0 0 1.7mm;font-family:"Times New Roman",serif;font-size:9.5pt;line-height:1.05;color:#000}
+.rx-a5-clinic-info{text-align:left;font-size:5.8pt;line-height:1.25;color:#000}
+.rx-a5-clinic-info p{margin:.2mm 0;color:#000}
+.rx-a5-patient{padding-top:2mm;font-family:"Times New Roman",serif;font-size:8pt;color:#000}
+.rx-a5-patient-row{display:flex;gap:2.2mm;margin-bottom:1.2mm}
+.rx-a5-field{display:flex;align-items:flex-end;gap:1mm;white-space:nowrap;color:#000}
+.rx-a5-field b{color:#000}.rx-a5-field em{display:block;min-height:4mm;border-bottom:1px solid #000;padding:0 .8mm .3mm;font-style:normal;color:#000;overflow:hidden;text-overflow:ellipsis}
+.rx-a5-field--patient{flex:1}.rx-a5-field--patient em{flex:1}.rx-a5-field--age{width:24mm}.rx-a5-field--age em{width:11mm}.rx-a5-field--sex{width:27mm}.rx-a5-field--sex em{width:15mm}.rx-a5-field--address{flex:1}.rx-a5-field--address em{flex:1}.rx-a5-field--date{width:39mm}.rx-a5-field--date em{width:26mm}
+.rx-a5-prescription{position:relative;margin-top:1.5mm}.rx-a5-logo{display:block;width:12mm;height:12mm;object-fit:contain;margin:0 0 1.5mm .5mm}
+.rx-a5-table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:"Times New Roman",serif;font-size:8pt;color:#000}.rx-a5-table th,.rx-a5-table td{border:1px solid #000;height:9.2mm;padding:1.1mm 1.6mm;text-align:center;vertical-align:middle;color:#000}.rx-a5-table th{height:6.5mm;font-size:7.5pt}.rx-a5-table td:first-child{text-align:left;font-size:8.5pt}.rx-a5-col-medicine{width:55%}.rx-a5-col-dosage{width:30%}.rx-a5-col-qty{width:15%}
+.rx-a5-footer{position:absolute;left:8mm;right:8mm;bottom:7mm;display:flex;align-items:flex-end;justify-content:space-between;font-family:"Times New Roman",serif;font-size:7pt;color:#000}.rx-a5-followup{display:flex;align-items:flex-end;gap:1.5mm}.rx-a5-followup-line{display:block;width:28mm;min-height:4mm;border-bottom:1px solid #000;text-align:center;padding-bottom:.4mm;color:#000}.rx-a5-doctor{width:43mm;text-align:left;color:#000}.rx-a5-signature-line{border-bottom:1px solid #000;height:8mm}.rx-a5-doctor>p{margin:.9mm 0;display:flex;justify-content:space-between;gap:2mm;color:#000}.rx-a5-doctor>p:first-of-type{justify-content:flex-end;font-size:6.5pt}.rx-a5-doctor>p span{min-width:14mm}.rx-a5-doctor>p b{width:27mm;border-bottom:1px solid #000;text-align:center;font-weight:normal;padding-bottom:.4mm}.rx-a5-page-number{position:absolute;left:50%;bottom:2.2mm;transform:translateX(-50%);font-size:5.5pt;color:#444}
+@media(max-width:700px){.rx-preview-panel{width:100%!important;height:100dvh!important;border-radius:0!important}.rx-preview-panel__body{padding:12px 8px!important}.rx-a5-document{align-items:flex-start;overflow-x:auto;padding-bottom:8px}.rx-a5-page{transform-origin:top left;box-shadow:0 10px 24px rgba(70,30,45,.2)}}
+
+
+/* =========================================================
+   V69 — RX TYPOGRAPHY, TABLE DETAILS, AND PREVIEW ICON
+========================================================= */
+.rx-a5-header h1,
+.rx-a5-header h2,
+.rx-a5-header h3{
+    font-family:"Times New Roman",Times,serif!important;
+}
+.rx-a5-clinic-info,
+.rx-a5-patient,
+.rx-a5-table,
+.rx-a5-footer{
+    font-family:Arial,Helvetica,sans-serif!important;
+}
+.rx-a5-clinic-info{
+    font-size:6.7pt!important;
+    line-height:1.34!important;
+    margin-top:1.2mm!important;
+}
+.rx-a5-clinic-info p{
+    margin:.45mm 0!important;
+}
+.rx-a5-clinic-info p:nth-child(2){
+    margin-top:.8mm!important;
+    font-size:6.9pt!important;
+    letter-spacing:.08pt;
+}
+.rx-a5-patient{
+    font-size:8.4pt!important;
+}
+.rx-a5-table{
+    border-collapse:separate!important;
+    border-spacing:0!important;
+    border:1.45px solid #000!important;
+    border-radius:2.4mm!important;
+    overflow:hidden!important;
+    font-size:8.4pt!important;
+}
+.rx-a5-table th,
+.rx-a5-table td{
+    border:0!important;
+    border-right:1.35px solid #000!important;
+    border-bottom:1.35px solid #000!important;
+}
+.rx-a5-table tr>*:last-child{
+    border-right:0!important;
+}
+.rx-a5-table tbody tr:last-child td{
+    border-bottom:0!important;
+}
+.rx-a5-table th{
+    font-size:8pt!important;
+    font-weight:700!important;
+}
+.rx-a5-table td:first-child{
+    font-size:9pt!important;
+}
+.rx-a5-footer{
+    font-size:7.5pt!important;
+}
+.rx-a5-doctor>p:first-of-type{
+    justify-content:flex-end!important;
+    font-size:7.2pt!important;
+    white-space:nowrap;
+}
+.rx-preview-btn--cancel img{
+    filter:brightness(0) saturate(100%) invert(24%) sepia(29%) saturate(2268%) hue-rotate(294deg) brightness(88%) contrast(88%)!important;
+}
+
+
+/* =========================================================
+   V70 — RX AGE, ADDRESS, AND SIGNATURE LINE REFINEMENT
+========================================================= */
+.rx-a5-signature-line{
+    display:none!important;
+}
+.rx-a5-doctor{
+    width:51mm!important;
+}
+.rx-a5-signature-name{
+    justify-content:flex-end!important;
+    margin-bottom:1.4mm!important;
+    font-size:7.4pt!important;
+    white-space:nowrap!important;
+    letter-spacing:.08pt;
+}
+
+
+/* =========================================================
+   V71 — RX PREVIEW/PRINT CONSISTENCY
+========================================================= */
+.rx-a5-field--age em{
+    font-variant-numeric:tabular-nums;
+}
+@media print{
+    .rx-a5-page{
+        box-shadow:none!important;
+    }
+}
+
+
+/* =========================================================
+   V72 — NON-HOST CP CLEARANCE A4 PREVIEW
+========================================================= */
+
+.profile-action-btn--cp-clearance{
+    background:#E9F7EE;
+    border-color:#A8D7B6;
+    color:#28673D;
+}
+
+.profile-action-btn--cp-clearance:hover{
+    background:#DDF2E4;
+    border-color:#7FC294;
+    box-shadow:0 8px 18px rgba(55, 128, 79, .14);
+    transform:translateY(-2px);
+}
+
+.icon--cp-clearance{
+    background-color:#367C4B;
+    -webkit-mask-image:url('../images/cpico.png');
+    mask-image:url('../images/cpico.png');
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+    -webkit-mask-size:contain;
+    mask-size:contain;
+}
+
+.modal-box--cp-clearance{
+    width:min(92vw, 920px);
+    max-width:920px;
+    max-height:94vh;
+    padding:24px;
+    overflow:auto;
+    background:#F1F5F2;
+}
+
+.cp-clearance-paper{
+    width:210mm;
+    min-height:297mm;
+    max-width:100%;
+    margin:0 auto 22px;
+    padding:13mm 15mm 12mm;
+    box-sizing:border-box;
+    background:#FFFFFF;
+    box-shadow:0 8px 28px rgba(20, 62, 34, .14);
+    color:#111111;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:10.2pt;
+    line-height:1.22;
+    display:flex;
+    flex-direction:column;
+}
+
+.cp-clearance-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding-bottom:10px;
+    margin-bottom:9mm;
+    border-bottom:2px solid var(--primary-green);
+}
+
+.cp-clearance-logo{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+    flex:0 0 auto;
+}
+
+.cp-clearance-header-text{
+    min-width:0;
+}
+
+.cp-clearance-clinic-name{
+    margin:0 0 3px;
+    color:var(--dark-green);
+    font-size:15pt;
+    line-height:1.05;
+    font-weight:700;
+}
+
+.cp-clearance-clinic-line{
+    margin:1px 0;
+    color:#36483B;
+    font-size:9pt;
+    line-height:1.25;
+}
+
+.cp-clearance-title{
+    margin:0 0 7mm;
+    text-align:center;
+    color:#1E452B;
+    font-size:15pt;
+    line-height:1.1;
+    font-weight:700;
+    letter-spacing:.6px;
+}
+
+.cp-clearance-identification{
+    margin-bottom:6mm;
+}
+
+.cp-clearance-row{
+    display:flex;
+    align-items:flex-end;
+    gap:8mm;
+    margin-bottom:2.5mm;
+}
+
+.cp-clearance-row--name-age{
+    align-items:flex-end;
+}
+
+.cp-clearance-row--procedure{
+    gap:5mm;
+}
+
+.cp-clearance-field{
+    display:flex;
+    align-items:flex-end;
+    gap:2mm;
+    min-width:0;
+}
+
+.cp-clearance-field--grow{
+    flex:1 1 auto;
+}
+
+.cp-clearance-field--age{
+    flex:0 0 40mm;
+}
+
+.cp-clearance-field--sex{
+    width:72mm;
+}
+
+.cp-clearance-field--medium{
+    width:105mm;
+}
+
+.cp-clearance-field--anesthesia{
+    flex:0 0 65mm;
+}
+
+.cp-clearance-label,
+.cp-clearance-section-title{
+    color:#171717;
+    font-weight:700;
+    letter-spacing:.15px;
+}
+
+.cp-clearance-value-line,
+.cp-clearance-write-line,
+.cp-clearance-short-line,
+.cp-clearance-footer-write-line,
+.cp-clearance-signature-line{
+    display:inline-block;
+    min-height:1.15em;
+    border-bottom:1.2px solid #222222;
+}
+
+.cp-clearance-value-line{
+    flex:1 1 auto;
+    padding:0 2mm .8mm;
+    color:#111111;
+    font-weight:600;
+}
+
+.cp-clearance-write-line{
+    flex:1 1 auto;
+}
+
+.cp-clearance-section{
+    margin-bottom:5.5mm;
+}
+
+.cp-clearance-section-title{
+    margin:0 0 2.4mm;
+    font-size:10.2pt;
+}
+
+.cp-clearance-writing-space{
+    width:100%;
+}
+
+.cp-clearance-writing-space--problem{
+    height:23mm;
+}
+
+.cp-clearance-writing-space--small{
+    height:8mm;
+}
+
+.cp-clearance-writing-space--medium{
+    height:18mm;
+}
+
+.cp-clearance-writing-space--plans{
+    height:25mm;
+}
+
+.cp-clearance-vitals-line{
+    display:flex;
+    align-items:flex-end;
+    gap:2mm;
+    margin-bottom:2.5mm;
+}
+
+.cp-clearance-short-line{
+    width:21mm;
+    margin-right:2mm;
+}
+
+.cp-clearance-exam-item{
+    margin-bottom:1.3mm;
+}
+
+.cp-clearance-exam-item > .cp-clearance-label{
+    display:block;
+    margin-bottom:.4mm;
+}
+
+.cp-clearance-footer{
+    margin-top:auto;
+    padding-top:8mm;
+    align-self:flex-end;
+    width:105mm;
+}
+
+.cp-clearance-clearance-line,
+.cp-clearance-date-line{
+    display:flex;
+    align-items:flex-end;
+    gap:2mm;
+    margin-bottom:2.5mm;
+}
+
+.cp-clearance-signature-line{
+    flex:1 1 auto;
+    min-width:55mm;
+}
+
+.cp-clearance-footer-write-line{
+    width:52mm;
+}
+
+.cp-clearance-actions{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+}
+
+.cp-clearance-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-width:154px;
+    padding:12px 20px;
+    border:1px solid transparent;
+    border-radius:12px;
+    font-family:var(--font);
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.cp-clearance-btn:hover{
+    transform:translateY(-1px);
+}
+
+.cp-clearance-btn__icon{
+    width:17px;
+    height:17px;
+    object-fit:contain;
+}
+
+.cp-clearance-btn--cancel{
+    color:#28673D;
+    background:#E9F7EE;
+    border-color:#A8D7B6;
+}
+
+.cp-clearance-btn--cancel .cp-clearance-btn__icon{
+    filter:brightness(0) saturate(100%) invert(35%) sepia(20%) saturate(1242%) hue-rotate(85deg) brightness(94%) contrast(91%);
+}
+
+.cp-clearance-btn--cancel:hover{
+    background:#DDF2E4;
+    box-shadow:0 7px 16px rgba(55, 128, 79, .12);
+}
+
+.cp-clearance-btn--print{
+    color:#FFFFFF;
+    background:#67A97A;
+    border-color:#67A97A;
+}
+
+.cp-clearance-btn--print:hover{
+    background:#4F8F63;
+    box-shadow:0 7px 16px rgba(55, 128, 79, .22);
+}
+
+@media (max-width:760px){
+    .modal-box--cp-clearance{
+        width:96vw;
+        max-height:95vh;
+        padding:14px 10px;
+    }
+
+    .cp-clearance-paper{
+        width:210mm;
+        min-width:210mm;
+        min-height:297mm;
+        transform-origin:top left;
+    }
+
+    .cp-clearance-actions{
+        position:sticky;
+        bottom:-1px;
+        padding:10px 4px 2px;
+        background:#F1F5F2;
+        flex-wrap:wrap;
+    }
+
+    .cp-clearance-btn{
+        flex:1 1 145px;
+    }
+}
+
+
+/* =========================================================
+   V73 — CP CLEARANCE SINGLE-PAGE A4 FIT
+========================================================= */
+
+.icon--cp-clearance{
+    background-color:#79B98B;
+}
+
+.cp-clearance-paper{
+    width:210mm;
+    height:297mm;
+    min-height:297mm;
+    max-height:297mm;
+    padding:8mm 12mm 8mm;
+    overflow:hidden;
+    font-size:9.25pt;
+    line-height:1.12;
+}
+
+.cp-clearance-header{
+    gap:14px;
+    padding-bottom:8px;
+    margin-bottom:4mm;
+}
+
+.cp-clearance-logo{
+    width:58px;
+    height:58px;
+}
+
+.cp-clearance-clinic-name{
+    font-size:17pt;
+    margin-bottom:4px;
+}
+
+.cp-clearance-clinic-line{
+    font-size:9.4pt;
+    line-height:1.2;
+}
+
+.cp-clearance-title{
+    margin-bottom:4mm;
+    font-size:16pt;
+}
+
+.cp-clearance-identification{
+    margin-bottom:3.2mm;
+}
+
+.cp-clearance-row{
+    margin-bottom:1.7mm;
+}
+
+.cp-clearance-section{
+    margin-bottom:2.7mm;
+}
+
+.cp-clearance-section-title{
+    margin-bottom:1.2mm;
+    font-size:9.4pt;
+}
+
+.cp-clearance-writing-space--problem{
+    height:13mm;
+}
+
+.cp-clearance-writing-space--small{
+    height:4.5mm;
+}
+
+.cp-clearance-writing-space--medium{
+    height:10.5mm;
+}
+
+.cp-clearance-writing-space--plans{
+    height:14mm;
+}
+
+.cp-clearance-vitals-line{
+    margin-bottom:1.2mm;
+}
+
+.cp-clearance-exam-item{
+    margin-bottom:.55mm;
+}
+
+.cp-clearance-footer{
+    width:100mm;
+    padding-top:2mm;
+}
+
+.cp-clearance-clearance-line,
+.cp-clearance-date-line{
+    margin-bottom:1.2mm;
+}
+
+@media (max-width:760px){
+    .cp-clearance-paper{
+        width:210mm;
+        min-width:210mm;
+        height:297mm;
+        min-height:297mm;
+        max-height:297mm;
+    }
+}
+
+
+/* =========================================================
+   V74 — FORCE CP CLEARANCE ICON TO PASTEL GREEN
+========================================================= */
+
+.profile-action-btn--cp-clearance .icon,
+.profile-action-btn--cp-clearance .icon--cp-clearance {
+    background-color: #79B98B !important;
+}
+
+.profile-action-btn--cp-clearance:hover .icon,
+.profile-action-btn--cp-clearance:hover .icon--cp-clearance {
+    background-color: #5FA574 !important;
+}
+
+
+/* =========================================================
+   V75 — LARGER LOWER CP CLEARANCE WRITING SPACES
+========================================================= */
+
+/* Keep the requested lower sections close together so their
+   writing areas can be larger while the form remains one A4 page. */
+.cp-clearance-section--expanded{
+    margin-bottom:1.45mm !important;
+}
+
+.cp-clearance-section--expanded .cp-clearance-section-title{
+    margin-bottom:.65mm !important;
+}
+
+/* Laboratory, past history, family history, and diagnosis. */
+.cp-clearance-section--expanded
+.cp-clearance-writing-space--medium{
+    height:13.5mm !important;
+}
+
+/* Plans and recommendations receives the largest writing area. */
+.cp-clearance-section--expanded
+.cp-clearance-writing-space--plans{
+    height:18mm !important;
+}
+
+/* Preserve room for the physician/date footer on the same A4 sheet. */
+.cp-clearance-footer{
+    padding-top:1mm !important;
+}
+
+
+/* =========================================================
+   V76 — THREE MORE WRITING LINES FOR LOWER CP SECTIONS
+========================================================= */
+
+.cp-clearance-section--expanded{
+    margin-bottom:.8mm !important;
+}
+
+.cp-clearance-section--expanded .cp-clearance-section-title{
+    margin-bottom:.35mm !important;
+}
+
+/* Adds about three more handwritten lines. */
+.cp-clearance-section--expanded
+.cp-clearance-writing-space--medium{
+    height:18mm !important;
+}
+
+.cp-clearance-section--expanded
+.cp-clearance-writing-space--plans{
+    height:22.5mm !important;
+}
+
+/* Reclaim a little space without shrinking the requested writing areas. */
+.cp-clearance-footer{
+    padding-top:0 !important;
+}
+
+.cp-clearance-clearance-line,
+.cp-clearance-date-line{
+    margin-bottom:.7mm !important;
+}
+
+
+/* ==========================================
+   PATIENT LIST: PAGINATION, EMPTY STATE, LIVE STATUS
+========================================== */
+.patient-pagination{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px 18px;
+    margin-top:18px;
+    padding:12px 16px;
+    background:var(--white);
+    border:1px solid #CFE2D2;
+    border-radius:14px;
+    box-shadow:0 4px 14px rgba(47,110,54,0.05);
+    font-family:var(--font);
+}
+
+.patient-pagination[hidden],
+.patient-list-empty[hidden],
+.patient-sync-status[hidden]{
+    display:none;
+}
+
+.patient-pagination__summary{
+    margin:0;
+    font-size:13px;
+    font-weight:600;
+    color:#5E6B61;
+}
+
+.patient-pagination__pages{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+}
+
+.patient-pagination__btn{
+    min-width:36px;
+    height:36px;
+    padding:0 10px;
+    border:1px solid #CFE2D2;
+    border-radius:10px;
+    background:var(--white);
+    color:var(--dark-green);
+    font-family:var(--font);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.patient-pagination__btn:hover:not(:disabled):not(.is-current){
+    background:var(--light-green);
+    border-color:var(--primary-green);
+}
+
+.patient-pagination__btn.is-current{
+    background:var(--primary-green);
+    border-color:var(--primary-green);
+    color:#FFFFFF;
+    cursor:default;
+}
+
+.patient-pagination__btn:disabled{
+    opacity:0.45;
+    cursor:not-allowed;
+}
+
+.patient-pagination__btn:focus-visible,
+.patient-pagination__size select:focus-visible{
+    outline:none;
+    box-shadow:0 0 0 3px rgba(75,149,80,0.22);
+}
+
+.patient-pagination__gap{
+    padding:0 4px;
+    color:#8A968D;
+    font-weight:700;
+}
+
+.patient-pagination__size{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    color:#5E6B61;
+}
+
+.patient-pagination__size select{
+    height:34px;
+    padding:0 10px;
+    border:1px solid #CFE2D2;
+    border-radius:10px;
+    background:var(--white);
+    color:var(--text-dark);
+    font-family:var(--font);
+    font-size:13px;
+    cursor:pointer;
+}
+
+.patient-list-empty{
+    padding:42px 20px;
+    text-align:center;
+    background:var(--white);
+    border:1px dashed #BED8C2;
+    border-radius:16px;
+    font-family:var(--font);
+}
+
+.patient-list-empty__title{
+    margin:0 0 6px;
+    font-size:16px;
+    font-weight:700;
+    color:var(--text-dark);
+}
+
+.patient-list-empty__message{
+    margin:0;
+    font-size:14px;
+    color:#6B776E;
+}
+
+.patient-sync-status{
+    margin:0 0 12px;
+    padding:8px 14px;
+    border-radius:10px;
+    background:#FFF6DA;
+    border:1px solid #F0DDA4;
+    color:#7A5A10;
+    font-size:13px;
+    font-weight:600;
+    font-family:var(--font);
+}
+
+.patient-sync-status[data-state="offline"]{
+    background:#F8E8E6;
+    border-color:#E8C3BF;
+    color:#8E342C;
+}
+
+@media(max-width:640px){
+    .patient-pagination{
+        flex-direction:column;
+        align-items:stretch;
+        text-align:center;
+    }
+
+    .patient-pagination__pages,
+    .patient-pagination__size{
+        justify-content:center;
+    }
+
+}
+
+/* Card clicked: its full record (with photo) is loading. */
+.patient-card.is-loading{
+    cursor:progress;
+    opacity:0.7;
+}
+
+
+/* ==================================================
+   TOUCH DEVICES (iPad, tablets, phones) — no hover,
+   so delete buttons that appear on hover stay visible.
+================================================== */
+@media (hover:none){
+    .patient-card .patient-delete{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(-50%) scale(1);
+    }
+    .laboratory-result-item .laboratory-result-delete{
+        opacity:1;
+        pointer-events:auto;
+        transform:translateY(-50%) scale(1);
+    }
+    .profile-reading-item .profile-reading-item__delete,
+    .consultation-history-item .consultation-history-item__delete{
+        opacity:1;
+        pointer-events:auto;
+        transform:scale(1);
+    }
+}

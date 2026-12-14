@@ -1,0 +1,5848 @@
+.icon{
+    display:inline-block;
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+    -webkit-mask-size:contain;
+    mask-size:contain;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+}
+
+.icon--addqueue{
+    background-color:#E8B93D; /* yellow */
+    -webkit-mask-image:url('../images/addtoqueueico.png');
+    mask-image:url('../images/addtoqueueico.png');
+}
+
+.icon--check{
+    background-color:#4B9550; /* green — matches your primary-green */
+    -webkit-mask-image:url('../images/checkico.png');
+    mask-image:url('../images/checkico.png');
+}
+
+.icon--noshow{
+    background-color:#B84C43; /* red — matches your existing error/no-show red */
+    -webkit-mask-image:url('../images/noico.png');
+    mask-image:url('../images/noico.png');
+}
+
+.icon--up{
+    -webkit-mask-image:url('../images/upico.png');
+    mask-image:url('../images/upico.png');
+}
+
+.icon--down{
+    -webkit-mask-image:url('../images/downico.png');
+    mask-image:url('../images/downico.png');
+}
+
+/* ===========================
+   QUEUE BOARD LAYOUT
+=========================== */
+
+.queue-board{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+}
+
+.queue-column--main{
+    flex:1;
+    min-width:0;
+}
+
+.queue-sidebar{
+    width:280px;
+    flex-shrink:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.queue-column__title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:14px;
+    font-weight:700;
+    color:var(--text-dark);
+    margin-bottom:12px;
+}
+
+.queue-column--side{
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:16px;
+    padding:16px;
+}
+
+/* ===========================
+   MAIN QUEUE LIST (Waiting & In Progress)
+=========================== */
+
+.queue-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.queue-card{
+    background:var(--white);
+    border:1px solid var(--border-gray);
+    border-radius:14px;
+    padding:18px 20px;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    transform-origin:center;
+}
+
+/* Pop-out animation when marking Complete or No-Show — same feel as patient delete */
+.queue-card.is-removing{
+    animation:queueCardPopOut 0.3s ease forwards;
+}
+
+.queue-card.is-entering{
+    animation:queueCardPopIn 0.35s ease;
+}
+
+@keyframes queueCardPopIn{
+    from{
+        opacity:0;
+        transform:scale(0.9) translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+@keyframes queueCardPopOut{
+    from{
+        opacity:1;
+        transform:scale(1);
+        max-height:300px;
+        margin-bottom:12px;
+    }
+    to{
+        opacity:0;
+        transform:scale(0.9);
+        max-height:0;
+        margin-bottom:0;
+        padding-top:0;
+        padding-bottom:0;
+        overflow:hidden;
+    }
+}
+
+.queue-card__avatar{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    background:var(--light-green);
+}
+
+.queue-card__avatar--placeholder{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--primary-green);
+    font-weight:700;
+    font-size:16px;
+}
+
+.queue-card__body{
+    flex:1;
+    min-width:0;
+}
+
+.queue-reorder{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:8px;
+    flex-shrink:0;
+    align-self:stretch;
+}
+
+.reorder-btn{
+    width:36px;
+    height:36px;
+
+    border:none;
+    border-radius:10px;
+    background:var(--primary-green);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+
+    transition:background 0.2s ease, transform 0.15s ease;
+}
+
+.reorder-btn:hover:not(:disabled){
+    background:var(--dark-green);
+    transform:scale(1.05);
+}
+
+.reorder-btn:disabled{
+    opacity:0.3;
+    cursor:not-allowed;
+}
+
+.reorder-btn .icon--up,
+.reorder-btn .icon--down{
+    background-color:var(--white); /* white icon against the green button background */
+    width:18px;
+    height:18px;
+}
+
+.queue-card__header{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+}
+
+.queue-card__name{
+    font-weight:700;
+    font-size:16px;
+    color:var(--text-dark);
+}
+
+.queue-card__id{
+    font-size:12px;
+    color:#8A94A0;
+}
+
+.queue-card__time{
+    font-size:12px;
+    color:#8A94A0;
+}
+
+.queue-card__complaint{
+    font-size:14px;
+    color:var(--text-dark);
+    margin-bottom:10px;
+}
+
+.queue-card__complaint strong{
+    font-weight:700;
+    color:var(--text-dark);
+}
+
+.queue-card__vitals{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.vital-chip{
+    background:#FFF4C7;
+    border:1px solid #E8B923;
+    color:#7A5700;
+    font-size:12px;
+    font-weight:600;
+    padding:5px 10px;
+    border-radius:999px;
+}
+
+.queue-card__actions{
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
+}
+
+.queue-action-btn{
+    width:36px;
+    height:36px;
+
+    border:1px solid var(--border-gray);
+    border-radius:50%;
+    background:var(--white);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+
+    transition:background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.queue-action-btn:hover{
+    transform:scale(1.08);
+}
+
+.queue-action-btn--complete:hover{
+    border-color:#4B9550;
+    background:#E3F0E4; /* soft green tint on hover */
+}
+
+.queue-action-btn--noshow:hover{
+    border-color:#B84C43;
+    background:#F4E3E2; /* soft red tint on hover */
+}
+
+.queue-empty{
+    text-align:center;
+    color:#8A94A0;
+    font-size:14px;
+    padding:40px 0;
+}
+
+/* ===========================
+   SIDE LISTS (Completed / No-Show)
+=========================== */
+
+.queue-side-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.side-entry{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    padding:10px 12px;
+    background:var(--bg-gray);
+    border-radius:10px;
+}
+
+.side-entry.is-entering{
+    animation:sideEntryPopIn 0.35s ease;
+}
+
+@keyframes sideEntryPopIn{
+    from{
+        opacity:0;
+        transform:scale(0.85) translateY(-6px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+}
+
+.side-entry__name{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text-dark);
+}
+
+.side-entry__time{
+    font-size:11px;
+    color:#8A94A0;
+}
+
+.side-empty{
+    text-align:center;
+    color:#8A94A0;
+    font-size:12px;
+    padding:16px 0;
+}
+
+/* ===========================
+   RESET BUTTON (temporary, dev stage)
+=========================== */
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:900px){
+    .queue-board{
+        flex-direction:column;
+    }
+    .queue-sidebar{
+        width:100%;
+        flex-direction:row;
+    }
+    .queue-column--side{
+        flex:1;
+    }
+}
+
+@media (max-width:600px){
+    .queue-sidebar{
+        flex-direction:column;
+    }
+}
+
+/* ===========================
+   QUEUE STATUS LABEL
+=========================== */
+
+.queue-card__identity{
+    min-width:0;
+}
+
+.queue-card__name-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+}
+
+.queue-status{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    min-height:22px;
+    padding:3px 9px;
+
+    border-radius:999px;
+
+    font-size:10px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:0.2px;
+    text-transform:uppercase;
+
+    white-space:nowrap;
+}
+
+.queue-status--waiting{
+    color:#7A5800;
+    background:#FFF0B8;
+    border:1px solid #E8C95A;
+}
+
+.queue-status--waiting::before{
+    content:'';
+
+    width:6px;
+    height:6px;
+
+    margin-right:5px;
+
+    border-radius:50%;
+    background:#E0A800;
+}
+
+@media (max-width:700px){
+
+    .queue-card__name-row{
+        align-items:flex-start;
+        gap:5px;
+    }
+
+    .queue-status{
+        min-height:19px;
+        padding:3px 7px;
+        font-size:8px;
+    }
+
+    .queue-status--waiting::before{
+        width:5px;
+        height:5px;
+        margin-right:4px;
+    }
+}
+
+
+
+/* =========================================================
+   ACCUCHECK QUEUE PAGE THEME
+   Scoped to pages containing .queue-board so the dashboard
+   queue preview keeps its existing appearance.
+========================================================= */
+
+body:has(.queue-board) .content{
+    background:
+        linear-gradient(
+            180deg,
+            #F7FBF8 0%,
+            #F3F7F5 100%
+        );
+}
+
+/* Main board spacing */
+body:has(.queue-board) .queue-board{
+    gap:22px;
+}
+
+/* ===========================
+   SECTION HEADINGS
+=========================== */
+
+body:has(.queue-board) .queue-column__title{
+    position:relative;
+
+    margin-bottom:14px;
+    padding:12px 14px 12px 18px;
+
+    background:#FFFFFF;
+    border:1px solid #D7E4DC;
+    border-radius:14px;
+
+    color:#245B35;
+
+    box-shadow:0 4px 14px rgba(31,41,51,0.05);
+}
+
+body:has(.queue-board) .queue-column__title::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:5px;
+    height:100%;
+
+    background:#4B9550;
+
+    border-radius:14px 0 0 14px;
+}
+
+/* ===========================
+   WAITING QUEUE COLUMN
+=========================== */
+
+body:has(.queue-board) .queue-column--main{
+    padding:18px;
+
+    background:#FFF9E8;
+    border:1px solid #F0DDA4;
+    border-radius:20px;
+
+    box-shadow:0 8px 24px rgba(31,41,51,0.06);
+}
+
+body:has(.queue-board) .queue-column--main .queue-column__title{
+    background:#FFF6D8;
+    border-color:#EFD487;
+    color:#805D08;
+}
+
+body:has(.queue-board) .queue-column--main .queue-column__title::before{
+    background:#D9A51B;
+}
+
+/* Waiting patient card */
+body:has(.queue-board) .queue-card{
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #FFFFFF 0%,
+            #FFFCF3 100%
+        );
+
+    border:1px solid #E9DCA9;
+    border-radius:16px;
+
+    box-shadow:0 4px 14px rgba(111,83,9,0.06);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+body:has(.queue-board) .queue-card::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:5px;
+    height:100%;
+
+    background:#E5B82D;
+}
+
+body:has(.queue-board) .queue-card:hover{
+    transform:translateY(-2px);
+
+    border-color:#D8B84A;
+
+    box-shadow:
+        0 10px 24px
+        rgba(111,83,9,0.12);
+}
+
+/* Avatar */
+body:has(.queue-board) .queue-card__avatar{
+    border:2px solid #F1D36D;
+    background:#FFF2BB;
+}
+
+body:has(.queue-board) .queue-card__avatar--placeholder{
+    color:#8B6508;
+}
+
+/* Patient identity */
+body:has(.queue-board) .queue-card__name{
+    color:#26372D;
+}
+
+body:has(.queue-board) .queue-card__id,
+body:has(.queue-board) .queue-card__time{
+    color:#8A7B50;
+}
+
+body:has(.queue-board) .queue-card__complaint strong{
+    color:#805D08;
+}
+
+/* Vitals */
+body:has(.queue-board) .vital-chip{
+    background:#FFF4C7;
+    border:1px solid #E8B923;
+    color:#7A5700;
+}
+
+/* Reorder buttons */
+body:has(.queue-board) .reorder-btn{
+    background:#3F8650;
+
+    box-shadow:
+        0 3px 8px
+        rgba(47,110,54,0.18);
+}
+
+body:has(.queue-board) .reorder-btn:hover:not(:disabled){
+    background:#2F6E36;
+}
+
+/* Action controls */
+body:has(.queue-board) .queue-action-btn{
+    box-shadow:0 2px 7px rgba(31,41,51,0.07);
+}
+
+body:has(.queue-board) .queue-action-btn--complete{
+    border-color:#B9D9BD;
+    background:#F3FAF4;
+}
+
+body:has(.queue-board) .queue-action-btn--complete:hover{
+    border-color:#4B9550;
+    background:#E3F0E4;
+}
+
+body:has(.queue-board) .queue-action-btn--noshow{
+    border-color:#E5C0BC;
+    background:#FFF7F6;
+}
+
+body:has(.queue-board) .queue-action-btn--noshow:hover{
+    border-color:#B84C43;
+    background:#F4E3E2;
+}
+
+/* Waiting label */
+body:has(.queue-board) .queue-status--waiting{
+    background:#FFF0B8;
+    border-color:#E5C65A;
+    color:#765600;
+
+    box-shadow:
+        inset 0 0 0 1px
+        rgba(255,255,255,0.45);
+}
+
+/* ===========================
+   COMPLETED / NO-SHOW SIDEBAR
+=========================== */
+
+body:has(.queue-board) .queue-sidebar{
+    gap:18px;
+}
+
+body:has(.queue-board) .queue-column--side{
+    position:relative;
+    overflow:hidden;
+
+    border-radius:18px;
+
+    box-shadow:0 6px 18px rgba(31,41,51,0.06);
+}
+
+/* First side card: Completed */
+body:has(.queue-board) .queue-column--side:first-child{
+    background:#EAF6EC;
+    border-color:#C5DFC9;
+}
+
+body:has(.queue-board) .queue-column--side:first-child::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:#4B9550;
+}
+
+body:has(.queue-board) .queue-column--side:first-child .queue-column__title{
+    background:#F3FAF4;
+    border-color:#C5DFC9;
+    color:#2F6E36;
+}
+
+body:has(.queue-board) .queue-column--side:first-child .queue-column__title::before{
+    background:#4B9550;
+}
+
+/* Second side card: No-show */
+body:has(.queue-board) .queue-column--side:last-child{
+    background:#FBEDEC;
+    border-color:#E8C3BF;
+}
+
+body:has(.queue-board) .queue-column--side:last-child::before{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:#B84C43;
+}
+
+body:has(.queue-board) .queue-column--side:last-child .queue-column__title{
+    background:#FFF6F5;
+    border-color:#E8C3BF;
+    color:#984239;
+}
+
+body:has(.queue-board) .queue-column--side:last-child .queue-column__title::before{
+    background:#B84C43;
+}
+
+/* Side list entries */
+body:has(.queue-board) .side-entry{
+    border:1px solid rgba(255,255,255,0.75);
+
+    box-shadow:0 2px 7px rgba(31,41,51,0.05);
+}
+
+body:has(.queue-board) .queue-column--side:first-child .side-entry{
+    background:#F7FCF8;
+    border-color:#D3E8D6;
+}
+
+body:has(.queue-board) .queue-column--side:last-child .side-entry{
+    background:#FFF8F7;
+    border-color:#ECD2CF;
+}
+
+body:has(.queue-board) .queue-column--side:first-child .side-entry__name{
+    color:#2F6E36;
+}
+
+body:has(.queue-board) .queue-column--side:last-child .side-entry__name{
+    color:#984239;
+}
+
+/* Empty states */
+body:has(.queue-board) .queue-empty,
+body:has(.queue-board) .side-empty{
+    border:1px dashed #CCD8D1;
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.62);
+}
+
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width:900px){
+
+    body:has(.queue-board) .queue-column--main{
+        width:100%;
+    }
+
+    body:has(.queue-board) .queue-sidebar{
+        gap:14px;
+    }
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:600px){
+
+    body:has(.queue-board) .queue-board{
+        gap:16px;
+    }
+
+    body:has(.queue-board) .queue-column--main,
+    body:has(.queue-board) .queue-column--side{
+        padding:12px;
+        border-radius:16px;
+    }
+
+    body:has(.queue-board) .queue-card{
+        display:grid;
+
+        grid-template-columns:
+            30px
+            42px
+            minmax(0, 1fr);
+
+        align-items:start;
+
+        gap:9px;
+        padding:13px 11px 13px 15px;
+    }
+
+    body:has(.queue-board) .queue-reorder{
+        grid-column:1;
+        grid-row:1;
+
+        align-self:start;
+        gap:5px;
+    }
+
+    body:has(.queue-board) .reorder-btn{
+        width:28px;
+        height:28px;
+        border-radius:8px;
+    }
+
+    body:has(.queue-board) .reorder-btn .icon--up,
+    body:has(.queue-board) .reorder-btn .icon--down{
+        width:14px;
+        height:14px;
+    }
+
+    body:has(.queue-board) .queue-card__avatar{
+        grid-column:2;
+        grid-row:1;
+
+        width:42px;
+        height:42px;
+    }
+
+    body:has(.queue-board) .queue-card__body{
+        grid-column:3;
+        grid-row:1;
+
+        width:100%;
+        min-width:0;
+    }
+
+    body:has(.queue-board) .queue-card__header{
+        align-items:flex-start;
+        gap:6px;
+    }
+
+    body:has(.queue-board) .queue-card__name{
+        font-size:14px;
+    }
+
+    body:has(.queue-board) .queue-card__complaint{
+        font-size:12px;
+        line-height:1.4;
+
+        overflow-wrap:anywhere;
+    }
+
+    body:has(.queue-board) .queue-card__vitals{
+        gap:5px;
+    }
+
+    body:has(.queue-board) .vital-chip{
+        padding:4px 7px;
+        font-size:10px;
+    }
+
+    body:has(.queue-board) .queue-action-btn{
+        width:32px;
+        height:32px;
+    }
+
+    body:has(.queue-board) .queue-sidebar{
+        flex-direction:column;
+    }
+}
+
+@media (max-width:420px){
+
+    body:has(.queue-board) .queue-card{
+        grid-template-columns:
+            27px
+            36px
+            minmax(0, 1fr);
+
+        gap:7px;
+        padding:11px 8px 11px 13px;
+    }
+
+    body:has(.queue-board) .queue-card__avatar{
+        width:36px;
+        height:36px;
+    }
+
+    body:has(.queue-board) .queue-card__header{
+        flex-direction:column;
+    }
+
+    body:has(.queue-board) .queue-card__time{
+        order:-1;
+    }
+}
+
+/* =========================================================
+   QUEUE CARD INTERACTION
+========================================================= */
+
+.queue-card{
+    cursor:pointer;
+}
+
+.queue-card:focus-visible{
+    outline:3px solid rgba(75,149,80,0.30);
+    outline-offset:3px;
+}
+
+/* Buttons remain separately clickable inside a clickable card. */
+.queue-card button{
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   READ-ONLY PATIENT PROFILE FROM QUEUE
+========================================================= */
+
+.queue-profile-overlay{
+    z-index:260;
+}
+
+.queue-profile-modal{
+    width:min(94vw, 1000px);
+    max-width:1000px;
+    height:min(88vh, 760px);
+    max-height:88vh;
+    overflow:hidden;
+    padding:30px;
+}
+
+.queue-profile-layout{
+    height:100%;
+    min-height:0;
+
+    display:grid;
+    grid-template-columns:minmax(250px, 310px) minmax(0, 1fr);
+    gap:20px;
+
+    overflow-y:auto;
+    padding:4px 6px 4px 0;
+}
+
+.queue-profile-summary,
+.queue-profile-card{
+    background:#FFFFFF;
+    border:1px solid var(--border-gray);
+    border-radius:18px;
+}
+
+.queue-profile-summary{
+    align-self:start;
+    padding:28px 22px;
+    text-align:center;
+}
+
+.queue-profile-avatar{
+    width:130px;
+    height:130px;
+    margin:0 auto 14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+    border-radius:50%;
+    background:var(--light-green);
+    color:var(--primary-green);
+
+    font-size:42px;
+    font-weight:700;
+}
+
+.queue-profile-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.queue-profile-name{
+    margin:0;
+    font-size:22px;
+    color:var(--text-dark);
+}
+
+.queue-profile-id{
+    margin:4px 0 22px;
+    color:#8A94A0;
+    font-size:13px;
+}
+
+.queue-profile-basic{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    text-align:left;
+}
+
+.queue-profile-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+
+    padding-bottom:10px;
+    border-bottom:1px solid #EDF1EE;
+
+    font-size:14px;
+}
+
+.queue-profile-row strong{
+    flex-shrink:0;
+}
+
+.queue-profile-row span{
+    min-width:0;
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.queue-profile-row--stacked{
+    flex-direction:column;
+    gap:5px;
+}
+
+.queue-profile-row--stacked span{
+    text-align:left;
+}
+
+.queue-profile-details{
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.queue-profile-card{
+    padding:22px;
+}
+
+.queue-profile-card h3{
+    margin:0 0 16px;
+    color:var(--dark-green);
+    font-size:17px;
+}
+
+.queue-profile-info-item{
+    padding:12px 0;
+    border-bottom:1px solid #EDF1EE;
+}
+
+.queue-profile-info-item:last-child{
+    border-bottom:none;
+}
+
+.queue-profile-info-item strong{
+    display:block;
+    margin-bottom:4px;
+    font-size:13px;
+}
+
+.queue-profile-info-item p{
+    margin:0;
+    color:#5F6B63;
+    font-size:14px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.queue-profile-lab-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.queue-profile-lab-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+
+    padding:12px 14px;
+    border:1px solid var(--border-gray);
+    border-radius:12px;
+    background:#F8FBF9;
+}
+
+.queue-profile-lab-item__text{
+    min-width:0;
+}
+
+.queue-profile-lab-item__title{
+    display:block;
+    font-weight:700;
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.queue-profile-lab-item__date{
+    display:block;
+    margin-top:3px;
+    color:#8A94A0;
+    font-size:12px;
+}
+
+.queue-profile-lab-item__view{
+    flex-shrink:0;
+    border:none;
+    border-radius:8px;
+    padding:8px 12px;
+
+    background:var(--primary-green);
+    color:#FFFFFF;
+
+    font-family:var(--font);
+    font-weight:700;
+    cursor:pointer;
+}
+
+.queue-profile-empty{
+    margin:0;
+    color:#8A94A0;
+    font-size:14px;
+}
+
+
+/* =========================================================
+   NO-SHOW CONFIRMATION POPUP
+========================================================= */
+
+#noShowConfirmOverlay{
+    z-index:300;
+}
+
+.queue-confirm-modal{
+    width:min(92vw, 430px);
+    max-width:430px;
+    padding:32px;
+    overflow:visible;
+    text-align:center;
+}
+
+.queue-confirm-icon{
+    width:58px;
+    height:58px;
+    margin:0 auto 16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    background:#FBE9E7;
+    color:#B84C43;
+
+    font-size:30px;
+    font-weight:800;
+}
+
+.queue-confirm-modal h2{
+    margin:0 0 10px;
+    font-size:21px;
+    color:var(--text-dark);
+}
+
+.queue-confirm-modal p{
+    margin:0;
+    color:#66736B;
+    font-size:14px;
+    line-height:1.55;
+}
+
+.queue-confirm-actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:24px;
+}
+
+.queue-confirm-btn{
+    min-width:135px;
+    border:none;
+    border-radius:10px;
+    padding:11px 16px;
+
+    font-family:var(--font);
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.queue-confirm-btn--cancel{
+    background:#EEF2EF;
+    color:var(--text-dark);
+}
+
+.queue-confirm-btn--danger{
+    background:#B84C43;
+    color:#FFFFFF;
+}
+
+.queue-confirm-btn:disabled{
+    opacity:0.65;
+    cursor:not-allowed;
+}
+
+@media (max-width:760px){
+
+    .queue-profile-modal{
+        width:95vw;
+        height:92vh;
+        padding:20px;
+    }
+
+    .queue-profile-layout{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .queue-profile-summary,
+    .queue-profile-details{
+        width:100%;
+    }
+
+    .queue-confirm-actions{
+        flex-direction:column-reverse;
+    }
+
+    .queue-confirm-btn{
+        width:100%;
+    }
+}
+
+/* =========================================================
+   NO SHOW CONFIRMATION MODAL
+   (same visual language as the confirmation modals in
+   patients.css — duplicated here because dashboard.html
+   and queue.html don't load patients.css)
+========================================================= */
+
+.modal-overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    background:rgba(31,41,51,0.25);
+    backdrop-filter:blur(0px);
+    -webkit-backdrop-filter:blur(0px);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    pointer-events:none;
+    z-index:300;
+
+    transition:opacity 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.modal-overlay.is-open{
+    opacity:1;
+    pointer-events:auto;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+}
+
+.modal-overlay.is-closing{
+    opacity:0;
+    backdrop-filter:blur(0px);
+    -webkit-backdrop-filter:blur(0px);
+}
+
+.modal-box{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    max-height:85vh;
+    overflow-y:auto;
+
+    background:var(--white);
+    border-radius:20px;
+    padding:36px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+
+    transform:scale(0.85);
+    opacity:0;
+    transition:transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.modal-overlay.is-open .modal-box{
+    transform:scale(1);
+    opacity:1;
+}
+
+.modal-overlay.is-closing .modal-box{
+    transform:scale(0.85);
+    opacity:0;
+}
+
+.modal-box--confirmation{
+    width:min(92vw, 440px);
+    max-width:440px;
+    padding:30px 28px;
+    overflow:visible;
+
+    background:linear-gradient(145deg, #FFFFFF 0%, #F3FAF5 100%);
+    border:1px solid #C9DFC9;
+    border-radius:20px;
+
+    text-align:center;
+}
+
+.confirmation-icon{
+    width:58px;
+    height:58px;
+    margin:0 auto 16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#E6F3E8;
+    border:2px solid #8FBE95;
+
+    box-shadow:0 5px 14px rgba(47,110,54,0.14);
+}
+
+.confirmation-icon__mark{
+    color:#2F6E36;
+    font-size:28px;
+    font-weight:800;
+    line-height:1;
+}
+
+.confirmation-title{
+    margin:0;
+    color:#244B2A;
+    font-size:21px;
+    font-weight:750;
+}
+
+.confirmation-message{
+    max-width:350px;
+    margin:10px auto 22px;
+    color:#806000;
+    font-size:13px;
+    line-height:1.55;
+}
+
+.confirmation-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.confirmation-btn{
+    min-height:43px;
+    padding:10px 14px;
+    border-radius:10px;
+
+    font-family:var(--font);
+    font-size:13px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.confirmation-btn:active{
+    transform:scale(0.97);
+}
+
+.confirmation-btn:disabled{
+    opacity:0.6;
+    cursor:default;
+    transform:none;
+}
+
+.confirmation-btn--cancel{
+    background:#FFFFFF;
+    border:1px solid #D1DDD4;
+    color:#5E6B62;
+}
+
+.confirmation-btn--cancel:hover{
+    background:#F3F6F4;
+    border-color:#AEBDB2;
+}
+
+.confirmation-btn--confirm{
+    background:#4B9550;
+    border:1px solid #4B9550;
+    color:#FFFFFF;
+
+    box-shadow:0 4px 12px rgba(75,149,80,0.20);
+}
+
+.confirmation-btn--confirm:hover{
+    background:#2F6E36;
+    border-color:#2F6E36;
+}
+
+.confirmation-btn:focus-visible{
+    outline:3px solid rgba(75,149,80,0.22);
+    outline-offset:2px;
+}
+
+@media (max-width:520px){
+
+    .modal-box--confirmation{
+        padding:26px 20px;
+    }
+
+    .confirmation-actions{
+        grid-template-columns:1fr;
+    }
+
+    .confirmation-btn--confirm{
+        order:-1;
+    }
+}
+
+/* =========================================================
+   QUEUE DETAILS PANEL
+========================================================= */
+
+.modal-close{
+    position:absolute;
+    top:20px;
+    right:20px;
+
+    width:28px;
+    height:28px;
+
+    border:none;
+    background:none;
+    cursor:pointer;
+    padding:0;
+
+    z-index:2;
+}
+
+.modal-close img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.modal-close--on-banner{
+    top:18px;
+    right:18px;
+    width:30px;
+    height:30px;
+
+    padding:6px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(2px);
+
+    transition:background 0.2s ease;
+}
+
+.modal-close--on-banner:hover{
+    background:rgba(255,255,255,0.4);
+}
+
+.queue-card,
+.side-entry{
+    cursor:pointer;
+}
+
+.queue-card:hover{
+    box-shadow:0 6px 18px rgba(31,41,51,0.08);
+}
+
+.side-entry:hover{
+    background:var(--light-green);
+}
+
+.modal-box--queue-details{
+    width:min(94vw, 620px);
+    max-width:620px;
+    max-height:88vh;
+    overflow-y:auto;
+
+    padding:0;
+    text-align:left;
+}
+
+.queue-details__banner{
+    position:relative;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    padding:28px 32px 22px;
+    border-radius:20px 20px 0 0;
+
+    background:linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+}
+
+.queue-details__banner::after{
+    content:'';
+    position:absolute;
+    top:-40px;
+    right:-40px;
+
+    width:140px;
+    height:140px;
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.08);
+}
+
+.queue-details__avatar{
+    position:relative;
+    z-index:1;
+    flex-shrink:0;
+
+    width:58px;
+    height:58px;
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+
+    background:rgba(255,255,255,0.18);
+    border:2px solid rgba(255,255,255,0.55);
+
+    font-size:22px;
+    font-weight:750;
+    color:var(--white);
+}
+
+.queue-details__avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.queue-details__identity{
+    position:relative;
+    z-index:1;
+
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.queue-details__name{
+    margin:0;
+    font-size:19px;
+    font-weight:750;
+    color:var(--white);
+}
+
+.queue-details__status{
+    display:inline-flex;
+    align-items:center;
+    align-self:flex-start;
+
+    padding:4px 11px;
+    border-radius:999px;
+
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    text-transform:uppercase;
+
+    background:rgba(255,255,255,0.22);
+    color:var(--white);
+}
+
+.queue-details__status--completed{
+    background:rgba(255,255,255,0.92);
+    color:#2F6E36;
+}
+
+.queue-details__status--noshow{
+    background:#FBE7E5;
+    color:#B84C43;
+}
+
+.queue-details__meta{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+
+    margin:0;
+    padding:16px 32px;
+
+    background:var(--light-green);
+    border-bottom:1px solid var(--border-gray);
+}
+
+.queue-details__meta div{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.queue-details__meta dt{
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+    color:#3E6B45;
+}
+
+.queue-details__meta dd{
+    margin:0;
+    font-size:13px;
+    font-weight:700;
+    color:var(--dark-green);
+}
+
+.queue-details__body{
+    padding:24px 32px 8px;
+}
+
+.queue-details__section{
+    margin-bottom:22px;
+    padding-left:16px;
+    border-left:3px solid var(--accent-green);
+}
+
+.queue-details__section h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin:0 0 8px;
+    font-size:13px;
+    font-weight:750;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:var(--dark-green);
+}
+
+.queue-details__section h3 .icon{
+    background-color:var(--dark-green);
+    width:15px;
+    height:15px;
+}
+
+.queue-details__section p{
+    margin:0;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--text-dark);
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.queue-details__vitals{
+    list-style:none;
+    margin:0;
+    padding:0;
+
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+}
+
+.queue-details__vitals li{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+
+    padding:8px 10px;
+    border-radius:8px;
+    background:var(--bg-gray);
+
+    font-size:13px;
+}
+
+.queue-details__vitals li span:first-child{
+    color:#5E6B62;
+    font-weight:600;
+}
+
+.queue-details__vitals li span:last-child{
+    color:var(--text-dark);
+    font-weight:700;
+}
+
+.queue-details__vitals li span.is-empty{
+    color:#9AA6A0;
+    font-weight:500;
+    font-style:italic;
+}
+
+.queue-details-lab{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid var(--border-gray);
+    background:var(--white);
+}
+
+.queue-details-lab__title{
+    font-size:13px;
+    font-weight:700;
+    color:var(--text-dark);
+    overflow-wrap:anywhere;
+}
+
+.queue-details-lab__actions{
+    display:flex;
+    gap:8px;
+    flex-shrink:0;
+}
+
+.queue-details-lab__actions a,
+.queue-details-lab__preview-btn{
+    padding:7px 12px;
+    border-radius:8px;
+
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none;
+    font-family:var(--font);
+    cursor:pointer;
+
+    border:1px solid var(--primary-green);
+    background:var(--white);
+    color:var(--primary-green);
+}
+
+.queue-details-lab__actions a:hover,
+.queue-details-lab__preview-btn:hover{
+    background:var(--primary-green);
+    color:var(--white);
+}
+
+.queue-details-lab-empty{
+    font-size:13px;
+    color:#68786C;
+    font-style:italic;
+}
+
+.queue-details-lab + .queue-details-lab{
+    margin-top:10px;
+}
+
+/* Mobile: bottom-sheet layout */
+@media (max-width:600px){
+
+    .modal-box--queue-details{
+        position:fixed;
+        left:0;
+        right:0;
+        bottom:0;
+
+        width:100%;
+        max-width:100%;
+        max-height:85vh;
+
+        margin:0;
+        border-radius:20px 20px 0 0;
+
+        transform:translateY(100%);
+    }
+
+    .modal-overlay.is-open .modal-box--queue-details{
+        transform:translateY(0);
+    }
+
+    .modal-overlay.is-closing .modal-box--queue-details{
+        transform:translateY(100%);
+    }
+
+    .queue-details__meta{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .queue-details__vitals{
+        grid-template-columns:1fr;
+    }
+}
+
+/* =========================================================
+   QUEUE DETAILS — VITALS TILES
+========================================================= */
+
+.queue-details__vitals{
+    list-style:none;
+    margin:0;
+    padding:0;
+
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+}
+
+.queue-details__vitals li{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+
+    padding:10px 12px;
+    border-radius:12px;
+
+    background:var(--bg-gray);
+    border:1px solid var(--border-gray);
+}
+
+.queue-details__vitals li span:first-child{
+    font-size:10.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:#5E6B62;
+}
+
+.queue-details__vitals li span:last-child{
+    font-size:14px;
+    font-weight:750;
+    color:var(--dark-green);
+}
+
+.queue-details__vitals li span.is-empty{
+    color:#9AA6A0;
+    font-weight:500;
+    font-style:italic;
+}
+
+/* =========================================================
+   QUEUE DETAILS — EDIT BUTTON
+========================================================= */
+
+.queue-details__edit-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    width:calc(100% - 64px);
+    margin:8px 32px 28px;
+
+    padding:12px 16px;
+    border-radius:12px;
+    border:1.5px solid var(--primary-green);
+
+    background:var(--white);
+    color:var(--primary-green);
+
+    font-family:var(--font);
+    font-size:13.5px;
+    font-weight:700;
+
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease;
+}
+
+.queue-details__edit-btn:hover{
+    background:var(--primary-green);
+    color:var(--white);
+}
+
+.queue-details__edit-icon{
+    width:16px;
+    height:16px;
+    object-fit:contain;
+}
+
+/* =========================================================
+   MASK ICONS reused on this page (already defined images,
+   just wiring up the mask rules queue.css didn't have yet)
+========================================================= */
+
+.icon--edit{
+    -webkit-mask-image:url('../images/editico.png');
+    mask-image:url('../images/editico.png');
+}
+
+.icon--delete{
+    background-color:#B84C43;
+    -webkit-mask-image:url('../images/deleteico.png');
+    mask-image:url('../images/deleteico.png');
+}
+
+.icon--laboratory{
+    -webkit-mask-image:url('../images/labico.png');
+    mask-image:url('../images/labico.png');
+}
+
+/* =========================================================
+   EDIT QUEUE DETAILS FORM
+========================================================= */
+
+.queue-edit__title{
+    margin:0;
+    padding:24px 32px 4px;
+    font-size:18px;
+    font-weight:750;
+    color:var(--dark-green);
+}
+
+.queue-edit__field{
+    padding:0 32px;
+    margin-bottom:16px;
+}
+
+.queue-edit__field label{
+    display:block;
+    margin-bottom:6px;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text-dark);
+}
+
+.queue-edit__required{
+    color:#B84C43;
+}
+
+.queue-edit__field textarea,
+.queue-edit__field input[type="text"]{
+    width:100%;
+    padding:10px 12px;
+
+    border:1px solid var(--border-gray);
+    border-radius:10px;
+
+    font-size:13.5px;
+    font-family:var(--font);
+
+    outline:none;
+    resize:vertical;
+
+    transition:border-color 0.2s ease;
+}
+
+.queue-edit__field textarea:focus,
+.queue-edit__field input[type="text"]:focus{
+    border-color:var(--primary-green);
+}
+
+.queue-edit__vitals-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 16px;
+    padding:0 32px;
+}
+
+.queue-edit__vitals-grid .queue-edit__field{
+    padding:0;
+}
+
+.queue-edit__section{
+    padding:12px 32px 0;
+    margin-bottom:16px;
+}
+
+.queue-edit__section h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin:0 0 10px;
+    font-size:13px;
+    font-weight:750;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    color:var(--dark-green);
+}
+
+.queue-edit__section h3 .icon{
+    background-color:var(--dark-green);
+    width:15px;
+    height:15px;
+}
+
+.queue-edit__lab-add-btn{
+    margin-top:8px;
+    padding:9px 14px;
+    border-radius:9px;
+
+    border:1.5px dashed var(--primary-green);
+    background:var(--light-green);
+    color:var(--dark-green);
+
+    font-family:var(--font);
+    font-size:12.5px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.queue-edit__lab-add-btn:hover{
+    background:var(--primary-green);
+    color:var(--white);
+    border-style:solid;
+}
+
+.queue-edit-lab-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+
+    padding:9px 12px;
+    margin-bottom:8px;
+    border-radius:10px;
+
+    border:1px solid var(--border-gray);
+    background:var(--white);
+}
+
+.queue-edit-lab-item__title{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-dark);
+    overflow-wrap:anywhere;
+}
+
+.queue-edit-lab-item__remove{
+    flex-shrink:0;
+    width:26px;
+    height:26px;
+    border-radius:50%;
+
+    border:none;
+    background:#F8E8E6;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+}
+
+.queue-edit-lab-item__remove .icon--delete{
+    width:13px;
+    height:13px;
+}
+
+.queue-edit-lab-item__remove:hover{
+    background:#B84C43;
+}
+
+.queue-edit-lab-item__remove:hover .icon--delete{
+    background-color:var(--white);
+}
+
+.queue-edit-lab-pending{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+
+    padding:9px 12px;
+    margin-bottom:8px;
+    border-radius:10px;
+
+    border:1px dashed #D9A800;
+    background:#FFF7CF;
+}
+
+.queue-edit-lab-pending__name{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-dark);
+    overflow-wrap:anywhere;
+}
+
+.queue-edit-lab-pending__status{
+    font-size:11px;
+    font-weight:600;
+    color:#68786C;
+}
+
+.queue-edit-lab-pending__status--error{
+    color:#B84C43;
+}
+
+.queue-edit-lab-pending__status--ready{
+    color:var(--dark-green);
+}
+
+.queue-edit-lab-pending__actions{
+    display:flex;
+    gap:6px;
+}
+
+.queue-edit-lab-pending__upload,
+.queue-edit-lab-pending__cancel{
+    padding:6px 10px;
+    border-radius:7px;
+
+    font-size:11.5px;
+    font-weight:700;
+    font-family:var(--font);
+
+    cursor:pointer;
+}
+
+.queue-edit-lab-pending__upload{
+    border:1px solid var(--primary-green);
+    background:var(--primary-green);
+    color:var(--white);
+}
+
+.queue-edit-lab-pending__upload:disabled{
+    opacity:0.5;
+    cursor:default;
+}
+
+.queue-edit-lab-pending__cancel{
+    border:1px solid var(--border-gray);
+    background:var(--white);
+    color:#5E6B62;
+}
+
+.queue-edit__status{
+    margin:4px 32px 0;
+    padding:10px 12px;
+    border-radius:9px;
+    font-size:12.5px;
+    font-weight:600;
+}
+
+.queue-edit__status--success{
+    background:#E6F3E8;
+    color:#2F6E36;
+}
+
+.queue-edit__status--error{
+    background:#F8E8E6;
+    color:#8F3D35;
+}
+
+.queue-edit__actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:20px 32px 28px;
+}
+
+/* =========================================================
+   RED "REMOVE LABORATORY RESULT" CONFIRMATION VARIANT
+   (mirrors the existing delete-confirmation styling
+   already used on the patient profile)
+========================================================= */
+
+.modal-box--confirmation-delete{
+    background:linear-gradient(145deg, #FFFFFF 0%, #FFF6F5 100%);
+    border-color:#E8C3BF;
+}
+
+.confirmation-icon--delete{
+    background:#F8E8E6;
+    border-color:#D9928A;
+    box-shadow:0 5px 14px rgba(184,76,67,0.14);
+}
+
+.confirmation-delete-icon{
+    width:25px;
+    height:25px;
+    background-color:#B84C43;
+}
+
+.confirmation-title--delete{
+    color:#8F3D35;
+}
+
+.confirmation-btn--delete{
+    background:#B84C43;
+    border:1px solid #B84C43;
+    color:#FFFFFF;
+    box-shadow:0 4px 12px rgba(184,76,67,0.20);
+}
+
+.confirmation-btn--delete:hover{
+    background:#963E36;
+    border-color:#963E36;
+}
+
+.confirmation-btn--delete:disabled{
+    cursor:wait;
+    opacity:0.65;
+}
+
+/* =========================================================
+   MOBILE — edit form & redesigned header
+========================================================= */
+
+@media (max-width:600px){
+
+    .queue-details__banner,
+    .queue-details__body,
+    .queue-details__edit-btn,
+    .queue-edit__title,
+    .queue-edit__field,
+    .queue-edit__vitals-grid,
+    .queue-edit__section,
+    .queue-edit__status,
+    .queue-edit__actions{
+        padding-left:20px;
+        padding-right:20px;
+    }
+
+    .queue-details__edit-btn{
+        width:calc(100% - 40px);
+        margin-left:20px;
+        margin-right:20px;
+    }
+
+    .queue-details__meta{
+        grid-template-columns:1fr 1fr;
+        padding:14px 20px;
+    }
+
+    .queue-details__vitals,
+    .queue-edit__vitals-grid{
+        grid-template-columns:1fr;
+    }
+
+    .queue-edit__actions{
+        grid-template-columns:1fr;
+    }
+}
+/* =========================================================
+   LABORATORY PDF VIEWER (pop-up panel, matches Patients profile)
+========================================================= */
+
+.modal-box--lab-pdf{
+    width:85vw;
+    height:85vh;
+
+    max-width:none;
+    max-height:none;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:0;
+
+    overflow:hidden;
+
+    background:#F4FAF8;
+    border:1px solid #C5E1DB;
+    border-radius:22px;
+}
+
+.lab-pdf-close{
+    top:18px;
+    right:18px;
+
+    width:34px;
+    height:34px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:8px;
+
+    background:#FFFFFF;
+    border:1px solid #C5E1DB;
+    border-radius:50%;
+
+    box-shadow:
+        0 3px 10px
+        rgba(31,41,51,0.12);
+
+    z-index:5;
+}
+
+.lab-pdf-close img{
+    filter:brightness(0);
+}
+
+.lab-pdf-header{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    min-height:88px;
+
+    padding:
+        18px
+        72px
+        18px
+        24px;
+
+    background:#FFFFFF;
+    border-bottom:1px solid #C5E1DB;
+
+    flex-shrink:0;
+}
+
+.lab-pdf-header__icon{
+    width:46px;
+    height:46px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#D3EBE6;
+    border-radius:13px;
+}
+
+.lab-pdf-header__icon .icon{
+    width:25px;
+    height:25px;
+
+    background-color:#2F7F78;
+}
+
+.lab-pdf-header__text{
+    min-width:0;
+}
+
+.lab-pdf-title{
+    margin:0;
+
+    overflow:hidden;
+
+    color:#245F5A;
+
+    font-size:17px;
+    font-weight:700;
+    line-height:1.3;
+
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.lab-pdf-subtitle{
+    margin-top:3px;
+
+    color:#78938F;
+
+    font-size:11px;
+    font-weight:500;
+}
+
+.lab-pdf-viewer{
+    flex:1;
+    min-height:0;
+
+    margin:18px;
+
+    overflow:hidden;
+
+    background:#DCE7E4;
+    border:1px solid #C5E1DB;
+    border-radius:16px;
+
+    box-shadow:
+        inset 0 1px 4px
+        rgba(31,41,51,0.08);
+}
+
+.lab-pdf-frame{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    border:0;
+
+    background:#FFFFFF;
+}
+
+@media (max-width:800px){
+
+    .modal-box--lab-pdf{
+        width:95vw;
+        height:90vh;
+
+        border-radius:18px;
+    }
+
+    .lab-pdf-header{
+        min-height:80px;
+
+        padding:
+            15px
+            60px
+            15px
+            16px;
+    }
+
+    .lab-pdf-viewer{
+        margin:12px;
+        border-radius:12px;
+    }
+}
+
+@media (max-width:430px){
+
+    .lab-pdf-header__icon{
+        width:40px;
+        height:40px;
+    }
+
+    .lab-pdf-title{
+        font-size:14px;
+    }
+
+    .lab-pdf-viewer{
+        margin:8px;
+    }
+}
+
+/* =========================================================
+   MODERN QUEUE POPUPS — SCHEDULE-MATCHED DESIGN V15
+========================================================= */
+
+.queue-modern-overlay{
+    padding:18px;
+    background:rgba(17,39,23,0.54);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+}
+
+.queue-modern-panel,
+.queue-modern-edit-panel{
+    width:min(610px,calc(100vw - 28px));
+    max-height:calc(100vh - 36px);
+    padding:0;
+    overflow:auto;
+    background:#FFFFFF;
+    border:1px solid #C9DBCE;
+    border-radius:20px;
+    box-shadow:0 24px 70px rgba(24,55,33,0.25);
+    transform-origin:center;
+}
+
+.queue-modern-overlay.is-open .queue-modern-panel,
+.queue-modern-overlay.is-open .queue-modern-edit-panel{
+    animation:queueModernPanelIn 0.30s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.queue-modern-overlay.is-closing .queue-modern-panel,
+.queue-modern-overlay.is-closing .queue-modern-edit-panel{
+    animation:queueModernPanelOut 0.24s ease both;
+}
+
+@keyframes queueModernPanelIn{
+    from{
+        opacity:0;
+        transform:translateY(18px) scale(0.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes queueModernPanelOut{
+    from{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+    to{
+        opacity:0;
+        transform:translateY(12px) scale(0.96);
+    }
+}
+
+.queue-modern-header{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-height:106px;
+    padding:22px 24px;
+    overflow:hidden;
+    color:#FFFFFF;
+    background:
+        radial-gradient(
+            circle at 100% 0,
+            rgba(255,255,255,0.12) 0,
+            rgba(255,255,255,0.12) 94px,
+            transparent 95px
+        ),
+        linear-gradient(135deg,#4B9550 0%,#2F6E36 100%);
+}
+
+.queue-modern-header__identity{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:0;
+}
+
+.queue-modern-header .queue-details__avatar{
+    width:58px;
+    height:58px;
+    flex:0 0 58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:#2F6E36;
+    background:#DDF3E0;
+    border:2px solid rgba(255,255,255,0.68);
+    border-radius:50%;
+    font-size:20px;
+    font-weight:800;
+}
+
+.queue-modern-header .queue-details__avatar img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+}
+
+.queue-modern-header .queue-details__name{
+    margin:0 0 7px;
+    overflow:hidden;
+    color:#FFFFFF;
+    font-size:20px;
+    font-weight:800;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.queue-modern-header .queue-details__status{
+    display:inline-flex;
+    align-items:center;
+    min-height:24px;
+    padding:4px 11px;
+    color:#FFFFFF;
+    background:rgba(255,255,255,0.22);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:999px;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.3px;
+    text-transform:uppercase;
+}
+
+.queue-modern-close,
+.queue-modern-edit-close{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    transition:background 0.2s ease,transform 0.15s ease;
+}
+
+.queue-modern-close{
+    background:rgba(255,255,255,0.20);
+}
+
+.queue-modern-close:hover{
+    background:rgba(255,255,255,0.32);
+    transform:scale(1.05);
+}
+
+.queue-modern-close img{
+    width:14px;
+    height:14px;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
+}
+
+.queue-modern-meta{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0;
+    margin:0;
+    padding:15px 24px;
+    background:#DDF3E0;
+    border-bottom:1px solid #C3DFC8;
+}
+
+.queue-modern-meta > div{
+    min-width:0;
+}
+
+.queue-modern-meta dt{
+    margin-bottom:4px;
+    color:#52715A;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:0.45px;
+    text-transform:uppercase;
+}
+
+.queue-modern-meta dd{
+    margin:0;
+    overflow:hidden;
+    color:#2F6E36;
+    font-size:13px;
+    font-weight:800;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.queue-modern-body{
+    padding:24px;
+}
+
+.queue-modern-section{
+    margin:0 0 22px;
+    padding:0 0 0 16px;
+    border-left:3px solid #69B56C;
+}
+
+.queue-modern-section h3{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 10px;
+    color:#2F6E36;
+    font-size:13px;
+    font-weight:850;
+    letter-spacing:0.2px;
+    text-transform:uppercase;
+}
+
+.queue-modern-section > p{
+    margin:0;
+    color:#26372D;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.queue-modern-vitals{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+
+.queue-modern-vitals li{
+    min-height:58px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:5px;
+    padding:10px 12px;
+    background:#F4F8F5;
+    border:1px solid #D4E0D7;
+    border-radius:11px;
+}
+
+.queue-modern-vitals li > span:first-child{
+    color:#66756C;
+    font-size:10px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.queue-modern-vitals li > span:last-child{
+    color:#26372D;
+    font-size:13px;
+    font-weight:750;
+}
+
+.queue-modern-vitals li > span:last-child.is-empty{
+    color:#A1ADA5;
+    font-style:italic;
+    font-weight:650;
+}
+
+.queue-modern-edit-btn{
+    width:100%;
+    min-height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin:8px 0 0;
+    color:#FFFFFF;
+    background:#2F6E36;
+    border:1px solid #2F6E36;
+    border-radius:11px;
+    box-shadow:0 5px 14px rgba(47,110,54,0.20);
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+    transition:background 0.2s ease,transform 0.15s ease,box-shadow 0.2s ease;
+}
+
+.queue-modern-edit-btn:hover{
+    color:#FFFFFF;
+    background:#245B2B;
+    border-color:#245B2B;
+    transform:translateY(-1px);
+    box-shadow:0 8px 18px rgba(47,110,54,0.26);
+}
+
+.queue-modern-edit-btn img{
+    width:17px;
+    height:17px;
+    object-fit:contain;
+    filter:brightness(0) invert(1);
+}
+
+.queue-modern-edit-header{
+    position:sticky;
+    top:0;
+    z-index:4;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:18px 20px;
+    background:#FFFFFF;
+    border-bottom:1px solid #D8E4DB;
+}
+
+.queue-modern-edit-header .queue-edit__title{
+    margin:0;
+    color:#2F6E36;
+    font-size:19px;
+    font-weight:850;
+}
+
+.queue-modern-edit-close{
+    background:#E5F2E7;
+}
+
+.queue-modern-edit-close:hover{
+    background:#D3E8D6;
+    transform:scale(1.05);
+}
+
+.queue-modern-edit-close img{
+    width:14px;
+    height:14px;
+    object-fit:contain;
+    filter:brightness(0) saturate(100%) invert(35%) sepia(17%) saturate(1400%) hue-rotate(78deg) brightness(91%) contrast(88%);
+}
+
+.queue-modern-edit-body{
+    padding:20px;
+}
+
+.queue-modern-edit-body .queue-edit__field label{
+    color:#26372D;
+    font-size:12px;
+    font-weight:800;
+}
+
+.queue-modern-edit-body .queue-edit__field textarea,
+.queue-modern-edit-body .queue-edit__field input{
+    background:#FFFFFF;
+    border:1px solid #CFDDD3;
+    border-radius:10px;
+    transition:border-color 0.2s ease,box-shadow 0.2s ease;
+}
+
+.queue-modern-edit-body .queue-edit__field textarea:focus,
+.queue-modern-edit-body .queue-edit__field input:focus{
+    border-color:#4B9550;
+    box-shadow:0 0 0 3px rgba(75,149,80,0.13);
+}
+
+.queue-modern-edit-lab{
+    margin-top:24px;
+    padding-top:20px;
+    border-top:1px solid #D8E4DB;
+}
+
+.queue-modern-edit-lab h3{
+    color:#2F6E36;
+}
+
+.queue-modern-edit-actions{
+    position:sticky;
+    bottom:0;
+    padding-top:14px;
+    background:#FFFFFF;
+}
+
+.queue-modern-edit-actions .confirmation-btn--confirm{
+    background:#4B9550;
+    border-color:#4B9550;
+}
+
+.queue-modern-edit-actions .confirmation-btn--confirm:hover{
+    background:#2F6E36;
+    border-color:#2F6E36;
+}
+
+@media (max-width:650px){
+    .queue-modern-overlay{
+        padding:10px;
+    }
+
+    .queue-modern-panel,
+    .queue-modern-edit-panel{
+        width:100%;
+        max-height:calc(100vh - 20px);
+        border-radius:16px;
+    }
+
+    .queue-modern-header{
+        min-height:96px;
+        padding:18px;
+    }
+
+    .queue-modern-meta{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:13px 10px;
+        padding:14px 18px;
+    }
+
+    .queue-modern-body,
+    .queue-modern-edit-body{
+        padding:18px;
+    }
+
+    .queue-modern-vitals{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    .queue-modern-overlay.is-open .queue-modern-panel,
+    .queue-modern-overlay.is-open .queue-modern-edit-panel,
+    .queue-modern-overlay.is-closing .queue-modern-panel,
+    .queue-modern-overlay.is-closing .queue-modern-edit-panel{
+        animation:none;
+    }
+}
+/* =========================================================
+   YELLOW QUEUE POPUPS — SIMPLE QUEUE-MATCHED DESIGN V21
+   Shared by queue.html and dashboard.html
+========================================================= */
+.queue-modern-overlay{
+    background:rgba(58,45,10,0.42);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+}
+
+.queue-modern-panel,
+.queue-modern-edit-panel{
+    width:min(590px,calc(100vw - 28px));
+    background:#FFFDF7;
+    border:1px solid #E8D38A;
+    border-radius:18px;
+    box-shadow:0 24px 70px rgba(82,63,10,0.24);
+}
+
+.queue-modern-overlay.is-open .queue-modern-panel,
+.queue-modern-overlay.is-open .queue-modern-edit-panel{
+    animation:queueYellowPopupIn 0.34s cubic-bezier(.18,.89,.32,1.18) both;
+}
+
+.queue-modern-overlay.is-closing .queue-modern-panel,
+.queue-modern-overlay.is-closing .queue-modern-edit-panel{
+    animation:queueYellowPopupOut 0.22s ease both;
+}
+
+@keyframes queueYellowPopupIn{
+    0%{opacity:0;transform:translateY(22px) scale(.94)}
+    70%{opacity:1;transform:translateY(-3px) scale(1.01)}
+    100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes queueYellowPopupOut{
+    from{opacity:1;transform:translateY(0) scale(1)}
+    to{opacity:0;transform:translateY(14px) scale(.96)}
+}
+
+.queue-modern-header{
+    min-height:96px;
+    padding:20px 22px;
+    color:#3F3208;
+    background:
+        radial-gradient(circle at 100% 0,rgba(255,255,255,.34) 0,rgba(255,255,255,.34) 88px,transparent 89px),
+        linear-gradient(135deg,#FFD85A 0%,#F3B91F 100%);
+}
+
+.queue-modern-header .queue-details__avatar{
+    width:54px;
+    height:54px;
+    flex-basis:54px;
+    color:#745607;
+    background:#FFF7D5;
+    border-color:rgba(255,255,255,.85);
+}
+
+.queue-modern-header .queue-details__name{
+    color:#3F3208;
+    font-size:19px;
+}
+
+.queue-modern-header .queue-details__status{
+    color:#5B4505;
+    background:rgba(255,255,255,.46);
+    border-color:rgba(99,73,0,.12);
+}
+
+.queue-modern-close{
+    background:rgba(255,255,255,.48);
+}
+
+.queue-modern-close:hover{
+    background:rgba(255,255,255,.72);
+}
+
+.queue-modern-close img{
+    filter:brightness(0) saturate(100%) invert(22%) sepia(30%) saturate(1122%) hue-rotate(7deg) brightness(92%) contrast(96%);
+}
+
+.queue-modern-meta{
+    padding:13px 22px;
+    background:#FFF4C7;
+    border-bottom-color:#E8D38A;
+}
+
+.queue-modern-meta dt{
+    color:#8A701D;
+}
+
+.queue-modern-meta dd{
+    color:#594407;
+}
+
+.queue-modern-body{
+    padding:22px;
+}
+
+.queue-modern-section{
+    margin-bottom:18px;
+    padding:16px;
+    background:#FFFFFF;
+    border:1px solid #EFE2AF;
+    border-left:4px solid #F3BE27;
+    border-radius:12px;
+}
+
+.queue-modern-section h3{
+    margin-bottom:9px;
+    color:#6A5108;
+    font-size:12px;
+}
+
+.queue-modern-section > p{
+    color:#3D382A;
+}
+
+.queue-modern-vitals{
+    gap:8px;
+}
+
+.queue-modern-vitals li{
+    min-height:54px;
+    padding:9px 11px;
+    background:#FFF9E7;
+    border-color:#EDDFAC;
+    border-radius:9px;
+}
+
+.queue-modern-vitals li > span:first-child{
+    color:#8A742F;
+}
+
+.queue-modern-vitals li > span:last-child{
+    color:#40350F;
+}
+
+.queue-modern-edit-btn{
+    margin-top:4px;
+    color:#3F3208;
+    background:#F7C936;
+    border-color:#E9B918;
+    box-shadow:0 5px 14px rgba(185,136,0,.22);
+}
+
+.queue-modern-edit-btn:hover{
+    color:#302500;
+    background:#F0BB1B;
+    border-color:#DDAA12;
+    box-shadow:0 8px 18px rgba(185,136,0,.28);
+}
+
+.queue-modern-edit-btn img{
+    filter:brightness(0) saturate(100%) invert(19%) sepia(24%) saturate(1254%) hue-rotate(7deg) brightness(91%) contrast(98%);
+}
+
+.queue-modern-edit-header{
+    padding:18px 20px;
+    background:linear-gradient(135deg,#FFD85A,#F3B91F);
+    border-bottom-color:#DCAE1B;
+}
+
+.queue-modern-edit-header .queue-edit__title{
+    color:#3F3208;
+}
+
+.queue-modern-edit-close{
+    background:rgba(255,255,255,.50);
+}
+
+.queue-modern-edit-close:hover{
+    background:rgba(255,255,255,.75);
+}
+
+.queue-modern-edit-close img{
+    filter:brightness(0) saturate(100%) invert(22%) sepia(30%) saturate(1122%) hue-rotate(7deg) brightness(92%) contrast(96%);
+}
+
+.queue-modern-edit-body{
+    padding:20px;
+    background:#FFFDF7;
+}
+
+.queue-modern-edit-body .queue-edit__field label{
+    color:#514314;
+}
+
+.queue-modern-edit-body .queue-edit__field textarea,
+.queue-modern-edit-body .queue-edit__field input{
+    background:#FFFFFF;
+    border-color:#E5D69E;
+}
+
+.queue-modern-edit-body .queue-edit__field textarea:focus,
+.queue-modern-edit-body .queue-edit__field input:focus{
+    border-color:#E0AE18;
+    box-shadow:0 0 0 3px rgba(238,188,35,.18);
+}
+
+.queue-modern-edit-lab{
+    border-top-color:#E9DBA7;
+}
+
+.queue-modern-edit-lab h3{
+    color:#6A5108;
+}
+
+.queue-modern-edit-actions{
+    background:#FFFDF7;
+}
+
+.queue-modern-edit-actions .confirmation-btn--confirm{
+    color:#3F3208;
+    background:#F7C936;
+    border-color:#E9B918;
+}
+
+.queue-modern-edit-actions .confirmation-btn--confirm:hover{
+    color:#302500;
+    background:#F0BB1B;
+    border-color:#DDAA12;
+}
+
+
+/* =========================================================
+   QUEUE LABORATORY YELLOW THEME — CACHE v22
+   Applies to queue.html and dashboard.html
+========================================================= */
+
+/* Simple plain-yellow patient header (no gradient decoration). */
+.queue-details__banner,
+.queue-modern-header{
+    background:#F7C936 !important;
+    background-image:none !important;
+    color:#3F3208;
+}
+
+.queue-details__banner::after,
+.queue-modern-header::before,
+.queue-modern-header::after{
+    display:none !important;
+}
+
+.queue-details__avatar,
+.queue-modern-header .queue-details__avatar{
+    color:#5B4505;
+    background:#FFE783 !important;
+    border-color:#DDAA12 !important;
+    box-shadow:none;
+}
+
+.queue-details__name,
+.queue-modern-header .queue-details__name{
+    color:#3F3208 !important;
+}
+
+.queue-details__status,
+.queue-modern-header .queue-details__status{
+    color:#5B4505;
+    background:#FFF2B5;
+    border-color:#DDAA12;
+}
+
+/* Laboratory section and full-card button. */
+.queue-details__section:has(#queueDetailsLabResults){
+    padding:16px;
+    border:1px solid #E8D38A;
+    border-left:1px solid #E8D38A;
+    border-radius:14px;
+    background:#FFFDF5;
+}
+
+.queue-details__section:has(#queueDetailsLabResults) h3{
+    color:#6A5108;
+}
+
+.queue-details__section:has(#queueDetailsLabResults) h3 .icon{
+    background-color:#8A6800;
+}
+
+.queue-details-lab{
+    width:100%;
+    min-height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:11px;
+    padding:12px 14px;
+    font-family:var(--font);
+    text-align:left;
+    cursor:pointer;
+    appearance:none;
+    border:1px solid #E2C661;
+    border-radius:12px;
+    background:#FFF4C7;
+    color:#3F3208;
+    box-shadow:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+
+.queue-details-lab:hover{
+    background:#FFE999;
+    border-color:#D7AC17;
+    transform:translateY(-1px);
+    box-shadow:0 5px 13px rgba(185,136,0,.14);
+}
+
+.queue-details-lab:active{
+    transform:translateY(0) scale(.995);
+}
+
+.queue-details-lab:focus-visible{
+    outline:3px solid rgba(224,174,24,.28);
+    outline-offset:2px;
+}
+
+.queue-details-lab__icon{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    background:#FFE178;
+}
+
+.queue-details-lab__icon .icon{
+    width:18px;
+    height:18px;
+    background-color:#795B00;
+}
+
+.queue-details-lab__title{
+    flex:1;
+    min-width:0;
+    font-size:13px;
+    font-weight:750;
+    color:#3F3208;
+    overflow-wrap:anywhere;
+}
+
+.queue-details-lab__open{
+    flex:0 0 auto;
+    color:#8A6800;
+    font-size:25px;
+    font-weight:500;
+    line-height:1;
+}
+
+.queue-details-lab__actions,
+.queue-details-lab__preview-btn{
+    display:none !important;
+}
+
+.queue-details-lab-empty{
+    color:#806815;
+}
+
+/* Yellow laboratory PDF preview popup. */
+.modal-box--lab-pdf{
+    background:#FFF8DB;
+    border-color:#E1C65E;
+}
+
+.lab-pdf-header{
+    background:#FFF4C7;
+    border-bottom-color:#E1C65E;
+}
+
+.lab-pdf-header__icon{
+    background:#FFE178;
+}
+
+.lab-pdf-header__icon .icon{
+    background-color:#795B00;
+}
+
+.lab-pdf-title{
+    color:#5B4505;
+}
+
+.lab-pdf-subtitle{
+    color:#8A731E;
+}
+
+.lab-pdf-close{
+    background:#FFF4C7;
+    border-color:#DFC24C;
+}
+
+.lab-pdf-close:hover{
+    background:#FFE999;
+}
+
+.lab-pdf-viewer{
+    background:#F0D978;
+    border-color:#D9B82D;
+}
+
+@media (max-width:600px){
+    .queue-details__section:has(#queueDetailsLabResults){
+        padding:13px;
+    }
+
+    .queue-details-lab{
+        min-height:54px;
+        padding:10px 12px;
+    }
+}
+
+
+/* ==========================================
+   QUEUE EDIT LABORATORY — YELLOW THEME V23
+========================================== */
+.queue-modern-edit-lab{
+    background:#FFFDF2;
+    border:1px solid #F0C844;
+    border-radius:14px;
+    padding:16px;
+}
+
+.queue-modern-edit-lab h3{
+    color:#755500;
+}
+
+.queue-edit-lab-item{
+    background:#FFF7CF;
+    border-color:#E7BD35;
+}
+
+.queue-edit__lab-add-btn{
+    background:#FFF3B0;
+    border-color:#D9A800;
+    color:#755500;
+}
+
+.queue-edit__lab-add-btn:hover{
+    background:#FFE98A;
+}
+
+.queue-edit-lab-pending{
+    background:#FFF7CF;
+    border-color:#D9A800;
+}
+
+.queue-action-toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    z-index:10000;
+    max-width:min(420px, calc(100vw - 32px));
+    padding:13px 18px;
+    border-radius:12px;
+    background:#4B3A00;
+    color:#FFFFFF;
+    box-shadow:0 12px 30px rgba(60, 45, 0, 0.24);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.45;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transform:translate(-50%, 18px) scale(0.96);
+    transition:opacity .22s ease, transform .22s ease;
+}
+
+.queue-action-toast.is-visible{
+    opacity:1;
+    transform:translate(-50%, 0) scale(1);
+}
+
+.queue-action-toast--warning{
+    background:#6B5000;
+    border:1px solid #F2C94C;
+}
+
+
+/* =========================================================
+   QUEUE LABORATORY FIXES — CACHE v24
+========================================================= */
+
+/* Make the laboratory flask icon visibly yellow. */
+.queue-details__section:has(#queueDetailsLabResults) h3 .icon,
+.queue-modern-edit-lab h3 .icon,
+.queue-details-lab__icon .icon,
+.lab-pdf-header__icon .icon{
+    background-color:#E5AA00 !important;
+}
+
+/* Keep the yellow icon readable against its background. */
+.queue-details-lab__icon,
+.lab-pdf-header__icon{
+    background:#FFF0A6 !important;
+    border:1px solid #E8C64B;
+}
+
+/* =========================================================
+   MOBILE QUEUE POPUP CENTERING — CACHE v25
+   Keeps the queue-details and edit-queue panels centered in
+   the visible mobile viewport on queue.html and dashboard.html.
+========================================================= */
+@media (max-width:650px){
+    .modal-overlay.queue-modern-overlay{
+        position:fixed !important;
+        inset:0 !important;
+        width:100vw !important;
+        height:100vh !important;
+        height:100dvh !important;
+        min-height:100dvh !important;
+        margin:0 !important;
+        padding:10px !important;
+        display:grid !important;
+        place-items:center !important;
+        overflow:hidden !important;
+        box-sizing:border-box !important;
+    }
+
+    .queue-modern-overlay .queue-modern-panel,
+    .queue-modern-overlay .queue-modern-edit-panel{
+        position:relative !important;
+        top:auto !important;
+        right:auto !important;
+        bottom:auto !important;
+        left:auto !important;
+        align-self:center !important;
+        justify-self:center !important;
+        width:min(100%,590px) !important;
+        max-width:590px !important;
+        max-height:calc(100dvh - 20px) !important;
+        margin:0 !important;
+        overflow-x:hidden !important;
+        overflow-y:auto !important;
+        box-sizing:border-box !important;
+    }
+}
+
+
+/* ================================================================
+   PATIENT PHOTO PREVIEW + MOBILE LAB CARD — CACHE UPDATE
+   ================================================================ */
+.patient-photo-zoom-target{
+    cursor:zoom-in;
+}
+
+.patient-photo-lightbox{
+    position:fixed;
+    inset:0;
+    z-index:12000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    visibility:hidden;
+    opacity:0;
+    background:rgba(13,35,20,.72);
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
+    transition:opacity .2s ease,visibility .2s ease;
+}
+
+.patient-photo-lightbox.is-open{
+    visibility:visible;
+    opacity:1;
+}
+
+.patient-photo-lightbox__dialog{
+    position:relative;
+    width:min(560px,92vw);
+    max-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+    border:1px solid rgba(183,220,194,.9);
+    border-radius:22px;
+    background:#F4FBF6;
+    box-shadow:0 28px 80px rgba(0,0,0,.35);
+    transform:scale(.94);
+    transition:transform .2s ease;
+}
+
+.patient-photo-lightbox.is-open .patient-photo-lightbox__dialog{
+    transform:scale(1);
+}
+
+.patient-photo-lightbox__image{
+    display:block;
+    width:auto;
+    max-width:100%;
+    height:auto;
+    max-height:calc(90vh - 28px);
+    object-fit:contain;
+    border-radius:15px;
+    background:#EAF7EE;
+}
+
+.patient-photo-lightbox__close{
+    position:absolute;
+    top:10px;
+    right:10px;
+    z-index:2;
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border:1px solid #A7D4B3;
+    border-radius:50%;
+    background:#F7FCF8;
+    color:#285F36;
+    font-size:24px;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 5px 14px rgba(36,93,51,.18);
+}
+
+@media(max-width:560px){
+    .patient-photo-lightbox{padding:12px;}
+    .patient-photo-lightbox__dialog{
+        width:calc(100vw - 24px);
+        max-height:88vh;
+        padding:10px;
+        border-radius:18px;
+    }
+    .patient-photo-lightbox__image{
+        max-height:calc(88vh - 20px);
+        border-radius:12px;
+    }
+    .patient-photo-lightbox__close{
+        top:7px;
+        right:7px;
+        width:34px;
+        height:34px;
+    }
+}
+
+/* ================================================================
+   SQUARE PATIENT PHOTO LIGHTBOX OVERRIDE — CACHE v30
+   ================================================================ */
+.patient-photo-lightbox{
+    z-index:50000 !important;
+    width:100vw !important;
+    height:100dvh !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+    background:rgba(14,35,21,.68) !important;
+    backdrop-filter:blur(10px) !important;
+    -webkit-backdrop-filter:blur(10px) !important;
+}
+.patient-photo-lightbox__dialog{
+    width:min(560px,calc(100vw - 32px)) !important;
+    aspect-ratio:1 / 1 !important;
+    max-height:calc(100dvh - 32px) !important;
+    padding:12px !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+    border:none !important;
+    border-radius:24px !important;
+    box-shadow:0 10px 28px rgba(0,0,0,.24) !important;
+}
+.patient-photo-lightbox__image{
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    border-radius:16px !important;
+}
+@media(max-width:560px){
+    .patient-photo-lightbox__dialog{
+        width:min(calc(100vw - 24px),calc(100dvh - 24px)) !important;
+        max-width:calc(100vw - 24px) !important;
+        max-height:calc(100dvh - 24px) !important;
+        padding:9px !important;
+        border-radius:19px !important;
+    }
+    .patient-photo-lightbox__image{border-radius:13px !important;}
+}
+
+/* PATIENT PHOTO VIEWER — REMOVE OUTER WHITE FRAME (CACHE v31) */
+.patient-photo-lightbox__dialog {
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+.patient-photo-lightbox__image {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 22px !important;
+    background: #e8f4eb !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 560px) {
+    .patient-photo-lightbox__dialog {
+        padding: 0 !important;
+        border-radius: 18px !important;
+    }
+
+    .patient-photo-lightbox__image {
+        border-radius: 18px !important;
+    }
+}
+
+
+/* Consultation action replaces the old direct-complete check button. */
+.queue-action-btn--consult {
+    width: auto;
+    min-width: 108px;
+    padding: 0 14px;
+    gap: 7px;
+    border-radius: 999px;
+    background: #dff3ea;
+    color: #28745d;
+    border: 1px solid #b9dfd0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.queue-action-btn--consult:hover {
+    background: #cfeadd;
+    border-color: #91cbb5;
+    transform: translateY(-1px);
+}
+
+.queue-action-btn__consult-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.queue-action-btn__label {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .queue-action-btn--consult {
+        min-width: 98px;
+        height: 40px;
+        padding-inline: 12px;
+    }
+
+    .queue-action-btn__consult-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+
+/* Consultation queue state */
+.queue-status--consulting {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border-color: #93c5fd !important;
+}
+
+.queue-card:has(.queue-status--consulting) {
+    border-color: #93c5fd;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.10);
+}
+
+.queue-action-btn--consult:disabled,
+.queue-reorder-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(0.35);
+}
+
+
+/* Consultation queue refinements */
+body:has(.queue-board) .queue-card::before {
+    top: 9px;
+    bottom: 9px;
+    left: 4px;
+    width: 7px;
+    height: auto;
+    border-radius: 999px;
+    background: #e5a900;
+}
+
+body:has(.queue-board) .queue-card:has(.queue-status--consulting)::before {
+    background: #2f80ed;
+}
+
+.queue-status--consulting::before,
+.queue-details__status--consulting::before,
+.queue-details__status--waiting::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+}
+
+.queue-status--consulting::before,
+.queue-details__status--consulting::before {
+    background: #2f80ed;
+}
+
+.queue-details__status--waiting::before {
+    background: #e0a800;
+}
+
+.queue-details__status--consulting {
+    background: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border: 1px solid #93c5fd;
+}
+
+.queue-details__status--waiting {
+    background: #fff0b8 !important;
+    color: #765600 !important;
+    border: 1px solid #e5c65a;
+}
+
+.queue-details__edit-btn:disabled,
+.queue-modern-edit-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(0.25);
+    box-shadow: none;
+}
+
+
+/* Queue status strip follows the card's rounded left edge */
+body:has(.queue-board) .queue-card {
+    position: relative;
+    overflow: hidden;
+}
+
+body:has(.queue-board) .queue-card::before {
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 9px !important;
+    height: 100% !important;
+    border-radius: 18px 0 0 18px !important;
+    background: #e5a900 !important;
+}
+
+body:has(.queue-board) .queue-card:has(.queue-status--consulting)::before {
+    background: #2f80ed !important;
+}
+
+
+/* Queue column status colors attached to the rounded boxes */
+body:has(.queue-board) .queue-column {
+    position: relative;
+    overflow: hidden;
+}
+
+body:has(.queue-board) .queue-column::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 8px;
+    border-radius: inherit 0 0 inherit;
+    pointer-events: none;
+    z-index: 1;
+}
+
+body:has(.queue-board) .queue-column--main::before {
+    background: #e5a900;
+}
+
+body:has(.queue-board) .queue-sidebar .queue-column--side:first-child::before {
+    background: #4b9550;
+}
+
+body:has(.queue-board) .queue-sidebar .queue-column--side:last-child::before {
+    background: #b84c43;
+}
+
+body:has(.queue-board) .queue-column__title,
+body:has(.queue-board) .queue-list,
+body:has(.queue-board) .queue-side-list {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Remove the large outer queue-section color bar.
+   Keep only the small colored marker beside each section title/icon. */
+body:has(.queue-board) .queue-column::before,
+body:has(.queue-board) .queue-column--main::before,
+body:has(.queue-board) .queue-sidebar .queue-column--side:first-child::before,
+body:has(.queue-board) .queue-sidebar .queue-column--side:last-child::before {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* ==========================================
+   IN-PAGE CONSULTATION PANEL
+========================================== */
+body.queue-consultation-open { overflow: hidden; }
+.queue-consultation-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3vh 3vw;
+    background: rgba(19, 36, 33, .38);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s ease, visibility .22s ease;
+}
+.queue-consultation-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.queue-consultation-panel {
+    position: relative;
+    width: min(94vw, 1180px);
+    height: min(90vh, 820px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #f8fffb;
+    box-shadow: 0 16px 45px rgba(15, 55, 45, .24);
+    transform: translateY(18px) scale(.985);
+    transition: transform .24s ease;
+}
+.queue-consultation-overlay.is-open .queue-consultation-panel { transform: translateY(0) scale(1); }
+.queue-consultation-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.86);
+    box-shadow: 0 4px 14px rgba(24, 66, 55, .14);
+    cursor: pointer;
+}
+.queue-consultation-close img { width: 17px; height: 17px; object-fit: contain; }
+.queue-consultation-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 78px 22px 28px;
+    background: #dff6e9;
+    border-bottom: 1px solid #bfe7d1;
+}
+.queue-consultation-avatar-wrap { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px rgba(34,92,70,.12); }
+.queue-consultation-avatar { width: 100%; height: 100%; object-fit: cover; }
+.queue-consultation-eyebrow { margin: 0 0 4px; color: #27835f; font-size: .76rem; font-weight: 800; letter-spacing: .09em; }
+.queue-consultation-header h2 { margin: 0; color: #183c31; font-size: clamp(1.25rem,2vw,1.75rem); }
+.queue-consultation-header p:last-child { margin: 5px 0 0; color: #638276; font-size: .88rem; }
+.queue-consultation-content { min-height: 0; flex: 1; display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.4fr); gap: 20px; padding: 22px; overflow: auto; }
+.queue-consultation-profile, .queue-consultation-workspace { border: 1px solid #ccebd9; border-radius: 22px; background: #fff; padding: 22px; }
+.queue-consultation-profile h3 { margin: 0 0 18px; color: #183c31; font-size: 1.3rem; }
+.queue-consultation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.queue-consultation-field { min-width: 0; padding: 13px 14px; border-radius: 14px; background: #effaf4; }
+.queue-consultation-field span { display: block; margin-bottom: 4px; color: #6b8b7e; font-size: .75rem; font-weight: 700; }
+.queue-consultation-field strong { display: block; overflow-wrap: anywhere; color: #23483b; font-size: .9rem; }
+.queue-consultation-workspace { display: grid; place-items: center; min-height: 290px; }
+.queue-consultation-placeholder { max-width: 420px; text-align: center; color: #6a897d; }
+.queue-consultation-placeholder img { width: 58px; height: 58px; object-fit: contain; margin-bottom: 12px; }
+.queue-consultation-placeholder h3 { margin: 0 0 8px; color: #285746; }
+.queue-consultation-placeholder p { margin: 0; line-height: 1.55; }
+.queue-consultation-actions { padding: 16px 22px 20px; border-top: 1px solid #d8eee2; background: #f4fcf7; }
+.queue-consultation-finish { width: 100%; min-height: 50px; border: 0; border-radius: 15px; background: #2e9f72; color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 7px 18px rgba(46,159,114,.22); }
+.queue-consultation-finish:hover { background: #268761; }
+.queue-consultation-finish:disabled { opacity: .65; cursor: wait; }
+.queue-action-btn--noshow:disabled { opacity: .38 !important; cursor: not-allowed !important; pointer-events: none; filter: grayscale(.25); }
+@media (max-width: 760px) {
+    .queue-consultation-overlay { padding: 12px; align-items: center; }
+    .queue-consultation-panel { width: 100%; height: min(92dvh, 840px); border-radius: 22px; }
+    .queue-consultation-header { padding: 18px 62px 17px 17px; gap: 12px; }
+    .queue-consultation-avatar-wrap { width: 54px; height: 54px; flex-basis: 54px; border-radius: 16px; }
+    .queue-consultation-close { top: 13px; right: 13px; width: 38px; height: 38px; }
+    .queue-consultation-content { display: flex; flex-direction: column; gap: 14px; padding: 14px; }
+    .queue-consultation-profile, .queue-consultation-workspace { padding: 16px; border-radius: 18px; }
+    .queue-consultation-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .queue-consultation-field { padding: 11px; }
+    .queue-consultation-workspace { min-height: 220px; }
+    .queue-consultation-actions { padding: 12px 14px 14px; }
+}
+@media (max-width: 430px) {
+    .queue-consultation-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================
+   CONSULTATION PANEL — PATIENT + LAB LAYOUT
+   Cache v39
+========================================== */
+.queue-consultation-panel {
+    background: #f6fcf8;
+}
+.queue-consultation-header {
+    align-items: center;
+}
+.queue-consultation-header__text {
+    min-width: 0;
+}
+.queue-consultation-eyebrow {
+    margin-bottom: 3px;
+    font-size: .68rem;
+    letter-spacing: .08em;
+}
+.queue-consultation-header h2 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+}
+.queue-consultation-avatar-wrap {
+    display: grid;
+    place-items: center;
+    border: 2px solid #bfe4d0;
+    background: #eaf8f0;
+}
+.queue-consultation-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.queue-consultation-avatar.is-placeholder {
+    width: 56%;
+    height: 56%;
+    object-fit: contain;
+}
+.queue-consultation-content {
+    display: block;
+    padding: 20px 22px;
+}
+.queue-consultation-profile {
+    width: 100%;
+    min-height: 100%;
+    padding: 22px;
+    border-color: #bfe4d0;
+    background: #fff;
+}
+.queue-consultation-profile > h3 {
+    margin: 0 0 16px;
+    color: #2c6a52;
+    font-size: .92rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+}
+.queue-consultation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.queue-consultation-field--complaint {
+    grid-column: 1 / -1;
+    min-height: 118px;
+}
+.queue-consultation-field--complaint strong {
+    white-space: pre-wrap;
+    line-height: 1.55;
+}
+.queue-consultation-labs {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #b7dfc8;
+    border-radius: 18px;
+    background: #f1faf5;
+}
+.queue-consultation-lab-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #2b6c50;
+    font-size: .86rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+.queue-consultation-lab-heading img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+.queue-consultation-lab-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 66px;
+    padding: 10px 13px;
+    border: 1px solid #a8d8bd;
+    border-radius: 15px;
+    background: #e8f7ee;
+    color: #245c46;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.queue-consultation-lab-card + .queue-consultation-lab-card {
+    margin-top: 10px;
+}
+.queue-consultation-lab-card:hover {
+    transform: translateY(-1px);
+    background: #def2e7;
+    box-shadow: 0 7px 16px rgba(38, 112, 79, .12);
+}
+.queue-consultation-lab-card__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #ccebd9;
+}
+.queue-consultation-lab-card__icon img {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+}
+.queue-consultation-lab-card__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.queue-consultation-lab-card__arrow {
+    color: #2c805e;
+    font-size: 1.55rem;
+    line-height: 1;
+    text-align: center;
+}
+.queue-consultation-lab-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 72px;
+    border: 1px dashed #acd7bd;
+    border-radius: 14px;
+    color: #648879;
+    font-size: .86rem;
+    font-weight: 700;
+}
+.queue-consultation-lab-empty img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    opacity: .72;
+}
+#labPdfOverlay.consultation-lab-theme .modal-box--lab-pdf {
+    border-color: #9dd2b4;
+    background: #f4fbf7;
+    box-shadow: 0 24px 58px rgba(25, 79, 57, .28);
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header {
+    border-bottom-color: #bfe3cf;
+    background: #e8f7ee;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon {
+    background: #ccebd9;
+    color: #277251;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-title {
+    color: #245b46;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-subtitle {
+    color: #66887a;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-viewer {
+    border-color: #a8d8bd;
+    background: #eaf6ef;
+}
+@media (max-width: 700px) {
+    .queue-consultation-content {
+        padding: 12px;
+    }
+    .queue-consultation-profile {
+        padding: 15px;
+    }
+    .queue-consultation-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+    .queue-consultation-field--complaint {
+        min-height: 132px;
+    }
+    .queue-consultation-labs {
+        padding: 12px;
+        border-radius: 16px;
+    }
+    .queue-consultation-lab-card {
+        grid-template-columns: 38px minmax(0, 1fr) 20px;
+        min-height: 60px;
+        padding: 9px 10px;
+        gap: 9px;
+    }
+    .queue-consultation-lab-card__icon {
+        width: 38px;
+        height: 38px;
+    }
+}
+@media (max-width: 430px) {
+    .queue-consultation-grid {
+        grid-template-columns: 1fr;
+    }
+    .queue-consultation-field--complaint {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================================
+   CONSULTATION PANEL — BLUE SPLIT WORKSPACE
+   Cache v40
+========================================================= */
+:root {
+    --consult-blue: #2563eb;
+    --consult-blue-dark: #1d4ed8;
+    --consult-blue-deep: #1e3a8a;
+    --consult-blue-soft: #dbeafe;
+    --consult-blue-pale: #eff6ff;
+    --consult-blue-line: #93c5fd;
+}
+
+/* Blue Consult action and white consultation icon. */
+.queue-action-btn--consult {
+    background: var(--consult-blue) !important;
+    border-color: var(--consult-blue) !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 13px rgba(37, 99, 235, .22);
+}
+.queue-action-btn--consult:hover:not(:disabled) {
+    background: var(--consult-blue-dark) !important;
+    border-color: var(--consult-blue-dark) !important;
+}
+.queue-action-btn--consult .queue-action-btn__consult-icon {
+    filter: brightness(0) invert(1);
+}
+
+.queue-consultation-overlay {
+    background: rgba(15, 23, 42, .40);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.queue-consultation-panel {
+    width: min(95vw, 1240px);
+    height: min(92vh, 860px);
+    border: 1px solid rgba(147, 197, 253, .95);
+    background: var(--consult-blue-pale);
+    box-shadow: 0 22px 58px rgba(30, 64, 175, .27);
+}
+.queue-consultation-header {
+    min-height: 112px;
+    padding: 20px 78px 20px 26px;
+    background: linear-gradient(135deg, #bfdbfe 0%, #dbeafe 58%, #eff6ff 100%);
+    border-bottom-color: var(--consult-blue-line);
+}
+.queue-consultation-avatar-wrap {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    border: 2px solid #60a5fa;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 5px 16px rgba(37, 99, 235, .20);
+}
+.queue-consultation-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+.queue-consultation-avatar.is-placeholder {
+    width: 56%;
+    height: 56%;
+    border-radius: 0;
+    object-fit: contain;
+}
+.queue-consultation-eyebrow {
+    color: var(--consult-blue-dark);
+}
+.queue-consultation-header h2 {
+    color: #172554;
+}
+.queue-consultation-header p:last-child {
+    color: #475569;
+}
+.queue-consultation-close {
+    background: rgba(255,255,255,.90);
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, .16);
+}
+
+/* Fixed 40/60 split: patient details left, future doctor workspace right. */
+.queue-consultation-content {
+    display: grid !important;
+    grid-template-columns: minmax(330px, 40%) minmax(0, 60%);
+    gap: 18px;
+    padding: 18px;
+    overflow: hidden;
+    background: var(--consult-blue-pale);
+}
+.queue-consultation-profile,
+.queue-consultation-workspace {
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid #bfdbfe;
+    border-radius: 22px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 5px 16px rgba(30, 64, 175, .07);
+}
+.queue-consultation-profile {
+    width: auto;
+    height: 100%;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #60a5fa transparent;
+}
+.queue-consultation-profile > h3 {
+    margin-bottom: 14px;
+    color: var(--consult-blue-deep);
+    font-size: .82rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+.queue-consultation-workspace {
+    display: block;
+    height: 100%;
+    padding: 0;
+    background: rgba(255,255,255,.70);
+}
+.queue-consultation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.queue-consultation-field {
+    padding: 12px 13px;
+    border: 1px solid #bfdbfe;
+    background: #f8fbff;
+}
+.queue-consultation-field span {
+    color: #475569;
+}
+.queue-consultation-field strong {
+    color: #172554;
+}
+.queue-consultation-field--complaint {
+    min-height: 118px;
+    border-left: 4px solid var(--consult-blue);
+}
+.queue-consultation-labs {
+    border-color: var(--consult-blue-line);
+    background: #f8fbff;
+}
+.queue-consultation-lab-heading {
+    color: var(--consult-blue-deep);
+}
+.queue-consultation-lab-card {
+    border-color: var(--consult-blue-line);
+    background: var(--consult-blue-soft);
+    color: #172554;
+}
+.queue-consultation-lab-card:hover {
+    background: #cfe3ff;
+    box-shadow: 0 7px 16px rgba(37, 99, 235, .13);
+}
+.queue-consultation-lab-card__icon {
+    background: #bfdbfe;
+}
+.queue-consultation-lab-card__icon img,
+.queue-consultation-lab-heading img,
+.queue-consultation-lab-empty img {
+    filter: hue-rotate(170deg) saturate(1.35);
+}
+.queue-consultation-lab-card__arrow {
+    color: var(--consult-blue-dark);
+}
+.queue-consultation-lab-empty {
+    border-color: var(--consult-blue-line);
+    color: #64748b;
+}
+.queue-consultation-actions {
+    border-top-color: #bfdbfe;
+    background: #eaf2ff;
+}
+.queue-consultation-finish {
+    background: var(--consult-blue);
+    box-shadow: 0 7px 18px rgba(37, 99, 235, .24);
+}
+.queue-consultation-finish:hover {
+    background: var(--consult-blue-dark);
+}
+
+/* The laboratory PDF must appear above the consultation panel. */
+#labPdfOverlay.consultation-lab-theme {
+    z-index: 10250 !important;
+    background: rgba(15, 23, 42, .46);
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+}
+#labPdfOverlay.consultation-lab-theme .modal-box--lab-pdf {
+    border-color: var(--consult-blue-line);
+    background: var(--consult-blue-pale);
+    box-shadow: 0 24px 60px rgba(30, 64, 175, .34);
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header {
+    border-bottom-color: var(--consult-blue-line);
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon {
+    background: #bfdbfe;
+    color: var(--consult-blue-dark);
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon .icon {
+    background-color: var(--consult-blue-dark);
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-title {
+    color: #172554;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-subtitle {
+    color: #64748b;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-viewer {
+    border-color: var(--consult-blue-line);
+    background: #dbeafe;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-close {
+    border-color: #bfdbfe;
+    background: #ffffff;
+}
+
+@media (max-width: 820px) {
+    .queue-consultation-panel {
+        width: calc(100vw - 20px);
+        height: calc(100dvh - 20px);
+        border-radius: 22px;
+    }
+    .queue-consultation-header {
+        min-height: 92px;
+        padding: 16px 60px 16px 16px;
+    }
+    .queue-consultation-avatar-wrap {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+    }
+    .queue-consultation-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, auto) minmax(240px, 1fr);
+        overflow-y: auto;
+        padding: 12px;
+    }
+    .queue-consultation-profile {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 14px;
+    }
+    .queue-consultation-workspace {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 430px) {
+    .queue-consultation-grid {
+        grid-template-columns: 1fr;
+    }
+    .queue-consultation-field--complaint {
+        min-height: 132px;
+    }
+}
+
+
+/* =========================================================
+   CONSULTATION COMPACT ACTIONS + INITIAL AVATAR + RED MODALS
+   Cache v41
+========================================================= */
+.queue-consultation-avatar-wrap {
+    border-radius: 50%;
+    border: 2px solid #9ec5ff;
+    background: #eaf3ff;
+    color: #1769d2;
+}
+.queue-consultation-avatar-initial {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    font-weight: 900;
+    line-height: 1;
+}
+.queue-consultation-eyebrow,
+.queue-consultation-profile > h3 {
+    display: none !important;
+}
+.queue-consultation-header h2,
+.queue-consultation-field strong,
+.queue-consultation-lab-card__text {
+    font-size: .82rem;
+}
+.queue-consultation-field span,
+.queue-consultation-header p:last-child,
+.queue-consultation-lab-heading,
+.queue-consultation-lab-empty {
+    font-size: .68rem;
+}
+.queue-consultation-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px 12px;
+}
+.queue-consultation-finish,
+.queue-consultation-cancel {
+    width: auto;
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: .76rem;
+    font-weight: 800;
+}
+.queue-consultation-cancel {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #ef9b9b;
+    background: #fff3f3;
+    color: #c23535;
+    cursor: pointer;
+}
+.queue-consultation-cancel img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+    filter: invert(24%) sepia(70%) saturate(3100%) hue-rotate(346deg) brightness(83%) contrast(88%);
+}
+.queue-consultation-finish {
+    background: #2f80ed;
+    box-shadow: 0 5px 12px rgba(47,128,237,.2);
+}
+.queue-consultation-finish:hover { background: #216dcc; }
+
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon,
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon .icon {
+    color: #1769d2 !important;
+    background: #dceaff !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon img {
+    filter: invert(36%) sepia(86%) saturate(1639%) hue-rotate(199deg) brightness(88%) contrast(95%);
+}
+
+.consultation-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 13050;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(11, 25, 48, .42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+.consultation-confirm-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.consultation-confirm-panel {
+    position: relative;
+    width: min(92vw, 420px);
+    padding: 28px 24px 22px;
+    border: 1px solid #f1b2b2;
+    border-radius: 22px;
+    background: #fff8f8;
+    box-shadow: 0 20px 50px rgba(118, 28, 28, .24);
+    text-align: center;
+}
+.consultation-confirm-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffe5e5;
+    color: #b92d2d;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.consultation-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: #ffdede;
+    color: #c92f2f;
+    font-size: 1.65rem;
+    font-weight: 900;
+}
+.consultation-confirm-panel h3 {
+    margin: 0 0 8px;
+    color: #8f2424;
+    font-size: 1.1rem;
+}
+.consultation-confirm-panel p {
+    margin: 0;
+    color: #805050;
+    font-size: .86rem;
+    line-height: 1.5;
+}
+.consultation-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+.consultation-confirm-actions button {
+    min-height: 42px;
+    border-radius: 11px;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.consultation-confirm-back {
+    border: 1px solid #e1bcbc;
+    background: #fff;
+    color: #7a4a4a;
+}
+.consultation-confirm-cancel {
+    border: 1px solid #d73d3d;
+    background: #d73d3d;
+    color: #fff;
+}
+
+#noShowConfirmModal {
+    border-color: #f0aaaa !important;
+    background: #fff8f8 !important;
+    box-shadow: 0 20px 50px rgba(118, 28, 28, .22) !important;
+}
+#noShowConfirmModal .confirmation-icon {
+    background: #ffdede !important;
+    color: #c92f2f !important;
+}
+#noShowConfirmModal .confirmation-title { color: #942727 !important; }
+#noShowConfirmModal .confirmation-message { color: #805050 !important; }
+#noShowConfirmModal .confirmation-btn--confirm {
+    border-color: #d73d3d !important;
+    background: #d73d3d !important;
+    color: #fff !important;
+}
+#noShowConfirmModal .confirmation-btn--confirm:hover { background: #bd2f2f !important; }
+#noShowConfirmModal .confirmation-btn--cancel {
+    border-color: #e1bcbc !important;
+    background: #fff !important;
+    color: #7a4a4a !important;
+}
+
+@media (max-width: 560px) {
+    .queue-consultation-actions {
+        padding: 8px 10px 10px;
+        gap: 7px;
+    }
+    .queue-consultation-finish,
+    .queue-consultation-cancel {
+        min-height: 34px;
+        padding: 7px 10px;
+        font-size: .69rem;
+    }
+    .consultation-confirm-actions { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   PASTEL-PINK CONSULTATION EXPERIENCE
+   Cache v42
+========================================================= */
+:root {
+    --consult-pink: #ef8fb4;
+    --consult-pink-dark: #a83e69;
+    --consult-pink-deep: #7f294f;
+    --consult-pink-soft: #f9d9e6;
+    --consult-pink-pale: #fff3f8;
+    --consult-pink-line: #efb7cc;
+    --consult-pink-card: #fde7ef;
+}
+
+/* Consult buttons: pastel pink with dark-pink text and icon. */
+.queue-action-btn--consult {
+    background: var(--consult-pink-soft) !important;
+    border-color: var(--consult-pink-line) !important;
+    color: var(--consult-pink-deep) !important;
+    box-shadow: 0 5px 13px rgba(168, 62, 105, .14) !important;
+    transition: background-color .24s ease, border-color .24s ease, color .24s ease,
+                box-shadow .24s ease, transform .24s ease !important;
+}
+.queue-action-btn--consult:hover:not(:disabled) {
+    background: #f4c4d6 !important;
+    border-color: #df91ae !important;
+    color: #732044 !important;
+}
+.queue-action-btn--consult .queue-action-btn__consult-icon {
+    filter: invert(24%) sepia(42%) saturate(1672%) hue-rotate(293deg) brightness(84%) contrast(90%) !important;
+}
+
+/* All in-consultation indicators use the same pink family. */
+.queue-status--consulting,
+.queue-details__status--consulting {
+    background: var(--consult-pink-soft) !important;
+    color: var(--consult-pink-deep) !important;
+    border-color: var(--consult-pink-line) !important;
+}
+.queue-status--consulting::before,
+.queue-details__status--consulting::before {
+    background: var(--consult-pink-dark) !important;
+}
+
+/* Smooth, real-time yellow-to-pink card transition when status changes. */
+body:has(.queue-board) .queue-card {
+    transition: background-color .45s ease, border-color .45s ease,
+                box-shadow .45s ease, transform .25s ease !important;
+}
+body:has(.queue-board) .queue-card::before {
+    transition: background-color .45s ease !important;
+}
+body:has(.queue-board) .queue-card:has(.queue-status--consulting) {
+    background: var(--consult-pink-card) !important;
+    border-color: var(--consult-pink-line) !important;
+    box-shadow: 0 7px 18px rgba(168, 62, 105, .13) !important;
+}
+body:has(.queue-board) .queue-card:has(.queue-status--consulting)::before {
+    background: var(--consult-pink-dark) !important;
+}
+
+/* Compact consultation shell gives more room to both columns. */
+.queue-consultation-overlay {
+    background: rgba(72, 29, 50, .34) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+.queue-consultation-panel {
+    width: min(96vw, 1280px) !important;
+    height: min(94vh, 900px) !important;
+    border-color: var(--consult-pink-line) !important;
+    background: var(--consult-pink-pale) !important;
+    box-shadow: 0 22px 58px rgba(127, 41, 79, .24) !important;
+}
+.queue-consultation-header {
+    min-height: 78px !important;
+    padding: 11px 68px 11px 18px !important;
+    gap: 12px !important;
+    background: linear-gradient(135deg, #f7cddd 0%, #fbe2eb 58%, #fff3f8 100%) !important;
+    border-bottom-color: var(--consult-pink-line) !important;
+}
+.queue-consultation-avatar-wrap {
+    width: 52px !important;
+    height: 52px !important;
+    flex: 0 0 52px !important;
+    border-color: #df91ae !important;
+    background: #fce4ed !important;
+    color: var(--consult-pink-deep) !important;
+    box-shadow: 0 4px 12px rgba(168, 62, 105, .15) !important;
+}
+.queue-consultation-avatar-initial {
+    font-size: 1.22rem !important;
+}
+.queue-consultation-header h2 {
+    margin: 0 0 2px !important;
+    color: var(--consult-pink-deep) !important;
+    font-size: .96rem !important;
+}
+.queue-consultation-header p:last-child {
+    color: #8c5870 !important;
+    font-size: .62rem !important;
+}
+.queue-consultation-close {
+    width: 34px !important;
+    height: 34px !important;
+    top: 21px !important;
+    right: 18px !important;
+    border-color: var(--consult-pink-line) !important;
+    background: rgba(255,255,255,.88) !important;
+    box-shadow: 0 3px 10px rgba(127, 41, 79, .13) !important;
+}
+.queue-consultation-content {
+    grid-template-columns: minmax(315px, 40%) minmax(0, 60%) !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    background: var(--consult-pink-pale) !important;
+}
+.queue-consultation-profile,
+.queue-consultation-workspace {
+    border-color: var(--consult-pink-line) !important;
+    border-radius: 18px !important;
+    background: rgba(255,255,255,.88) !important;
+    box-shadow: 0 4px 14px rgba(127, 41, 79, .06) !important;
+}
+.queue-consultation-profile {
+    padding: 12px !important;
+    overflow: hidden !important;
+}
+.queue-consultation-workspace {
+    background: rgba(255, 248, 251, .78) !important;
+}
+.queue-consultation-grid {
+    gap: 7px !important;
+}
+.queue-consultation-field {
+    padding: 8px 10px !important;
+    border-color: #efc5d5 !important;
+    background: #fff9fb !important;
+    border-radius: 11px !important;
+}
+.queue-consultation-field span {
+    color: #8c5870 !important;
+    font-size: .58rem !important;
+}
+.queue-consultation-field strong {
+    color: #61203e !important;
+    font-size: .72rem !important;
+}
+.queue-consultation-field--complaint {
+    min-height: 78px !important;
+    border-left-color: var(--consult-pink-dark) !important;
+}
+.queue-consultation-field--complaint strong {
+    line-height: 1.4 !important;
+}
+.queue-consultation-labs {
+    margin-top: 8px !important;
+    padding: 9px !important;
+    border-color: var(--consult-pink-line) !important;
+    background: #fff9fb !important;
+    border-radius: 13px !important;
+}
+.queue-consultation-lab-heading {
+    margin-bottom: 7px !important;
+    color: var(--consult-pink-deep) !important;
+    font-size: .64rem !important;
+}
+/* Keep the heading flask blue, as requested. */
+.queue-consultation-lab-heading img {
+    filter: invert(38%) sepia(82%) saturate(1278%) hue-rotate(185deg) brightness(91%) contrast(90%) !important;
+}
+.queue-consultation-lab-card {
+    min-height: 44px !important;
+    padding: 7px 9px !important;
+    border-color: var(--consult-pink-line) !important;
+    background: var(--consult-pink-soft) !important;
+    color: var(--consult-pink-deep) !important;
+    border-radius: 11px !important;
+}
+.queue-consultation-lab-card:hover {
+    background: #f5c9da !important;
+    box-shadow: 0 6px 14px rgba(168, 62, 105, .12) !important;
+}
+.queue-consultation-lab-card__icon {
+    width: 30px !important;
+    height: 30px !important;
+    background: #f5c4d7 !important;
+}
+.queue-consultation-lab-card__text {
+    color: var(--consult-pink-deep) !important;
+    font-size: .69rem !important;
+}
+.queue-consultation-lab-card__arrow {
+    color: var(--consult-pink-dark) !important;
+}
+.queue-consultation-actions {
+    min-height: 48px !important;
+    padding: 6px 14px 8px !important;
+    border-top-color: var(--consult-pink-line) !important;
+    background: #fbe4ed !important;
+}
+.queue-consultation-finish,
+.queue-consultation-cancel {
+    min-height: 31px !important;
+    padding: 6px 11px !important;
+    border-radius: 9px !important;
+    font-size: .68rem !important;
+}
+.queue-consultation-finish {
+    background: var(--consult-pink-dark) !important;
+    box-shadow: 0 4px 10px rgba(168, 62, 105, .19) !important;
+}
+.queue-consultation-finish:hover {
+    background: #8e3158 !important;
+}
+
+/* Pastel-pink consultation laboratory PDF viewer, always above consultation. */
+#labPdfOverlay.consultation-lab-theme {
+    z-index: 15000 !important;
+    background: rgba(72, 29, 50, .43) !important;
+}
+#labPdfOverlay.consultation-lab-theme .modal-box--lab-pdf {
+    border-color: var(--consult-pink-line) !important;
+    background: var(--consult-pink-pale) !important;
+    box-shadow: 0 24px 60px rgba(127, 41, 79, .30) !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header {
+    border-bottom-color: var(--consult-pink-line) !important;
+    background: linear-gradient(135deg, #f8d4e1, #fff1f6) !important;
+}
+/* PDF header flask remains blue while its tile follows the pink palette. */
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon {
+    border-color: #efb7cc !important;
+    background: #f8d7e4 !important;
+    color: #2678b8 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon .icon {
+    background-color: #2678b8 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon img {
+    filter: invert(41%) sepia(70%) saturate(1022%) hue-rotate(166deg) brightness(88%) contrast(88%) !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-title {
+    color: var(--consult-pink-deep) !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-subtitle {
+    color: #8c5870 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-viewer {
+    border-color: var(--consult-pink-line) !important;
+    background: #f8dce7 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-close {
+    border-color: var(--consult-pink-line) !important;
+    background: #fff8fb !important;
+}
+
+/* Cancel-confirmation opens and closes with a true pop animation. */
+.consultation-confirm-overlay {
+    transition: opacity .22s ease, visibility 0s linear .22s !important;
+}
+.consultation-confirm-overlay.is-open {
+    transition: opacity .22s ease, visibility 0s linear 0s !important;
+}
+.consultation-confirm-panel {
+    opacity: 0 !important;
+    transform: scale(.86) translateY(10px) !important;
+    transform-origin: center !important;
+    transition: transform .22s cubic-bezier(.2,.9,.25,1.2), opacity .18s ease !important;
+}
+.consultation-confirm-overlay.is-open .consultation-confirm-panel {
+    opacity: 1 !important;
+    transform: scale(1) translateY(0) !important;
+}
+
+/* Mobile: full usable viewport, compact profile, and accessible workspace. */
+@media (max-width: 820px) {
+    .queue-consultation-panel {
+        width: calc(100vw - 12px) !important;
+        height: calc(100dvh - 12px) !important;
+        max-height: calc(100dvh - 12px) !important;
+        border-radius: 18px !important;
+    }
+    .queue-consultation-header {
+        min-height: 66px !important;
+        padding: 8px 50px 8px 11px !important;
+    }
+    .queue-consultation-avatar-wrap {
+        width: 44px !important;
+        height: 44px !important;
+        flex-basis: 44px !important;
+    }
+    .queue-consultation-close {
+        top: 16px !important;
+        right: 11px !important;
+        width: 31px !important;
+        height: 31px !important;
+    }
+    .queue-consultation-content {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto minmax(150px, 1fr) !important;
+        gap: 8px !important;
+        padding: 8px !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .queue-consultation-profile {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 9px !important;
+    }
+    .queue-consultation-workspace {
+        min-height: 170px !important;
+    }
+    .queue-consultation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+    .queue-consultation-field--complaint {
+        grid-column: 1 / -1 !important;
+        min-height: 68px !important;
+    }
+    .queue-consultation-actions {
+        flex-wrap: nowrap !important;
+        padding: 6px 8px !important;
+    }
+}
+
+@media (max-width: 430px) {
+    .queue-consultation-header h2 { font-size: .84rem !important; }
+    .queue-consultation-header p:last-child { font-size: .56rem !important; }
+    .queue-consultation-field { padding: 7px 8px !important; }
+    .queue-consultation-field span { font-size: .53rem !important; }
+    .queue-consultation-field strong { font-size: .65rem !important; }
+    .queue-consultation-lab-card__text { font-size: .62rem !important; }
+    .queue-consultation-finish,
+    .queue-consultation-cancel {
+        padding: 6px 8px !important;
+        font-size: .61rem !important;
+    }
+}
+
+/* =========================================================
+   CONSULTATION INFORMATION FIT + CONDITIONAL SCROLL
+   Cache v43
+========================================================= */
+
+/* Keep the information panel fully visible for normal content.
+   A scrollbar appears only when long complaints or multiple labs
+   actually exceed the available panel height. */
+.queue-consultation-profile {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #d67d9f transparent;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.queue-consultation-profile::-webkit-scrollbar {
+    width: 6px;
+}
+
+.queue-consultation-profile::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.queue-consultation-profile::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #d67d9f;
+}
+
+/* Labels keep the dark-pink consultation theme. */
+.queue-consultation-field span,
+.queue-consultation-lab-heading {
+    color: var(--consult-pink-deep) !important;
+}
+
+/* All information values and non-label text are black. */
+.queue-consultation-field strong,
+.queue-consultation-header p:last-child,
+.queue-consultation-lab-card__text,
+.queue-consultation-lab-empty {
+    color: #111111 !important;
+}
+
+/* Darker pink laboratory icon beside LABORATORY RESULTS. */
+.queue-consultation-lab-heading img {
+    filter: invert(23%) sepia(39%) saturate(1927%) hue-rotate(292deg) brightness(82%) contrast(91%) !important;
+}
+
+/* Pink patient avatar while the patient is in consultation. */
+.queue-consultation-avatar-wrap {
+    border-color: #d66f98 !important;
+    background: #f8cddd !important;
+    color: #7f294f !important;
+}
+
+.queue-consultation-avatar-initial {
+    color: #7f294f !important;
+}
+
+/* Pin the Chief Complaint visually to the consultation pink palette. */
+.queue-consultation-field--complaint {
+    border-color: #e7a6bf !important;
+    border-left-color: var(--consult-pink-dark) !important;
+    background: #fde8f0 !important;
+}
+
+.queue-consultation-field--complaint span {
+    color: var(--consult-pink-deep) !important;
+}
+
+.queue-consultation-field--complaint strong {
+    color: #111111 !important;
+}
+
+/* Let normal content occupy its natural height without forced empty space. */
+.queue-consultation-grid,
+.queue-consultation-labs {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 820px) {
+    /* On mobile, the full consultation page scrolls only when necessary,
+       while the patient information itself remains naturally sized. */
+    .queue-consultation-profile {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+
+
+/* =========================================================
+   CONSULTATION FIT + PINK QUEUE STATE — v44
+   ========================================================= */
+
+/* The information column fits normally and scrolls only when JS detects
+   2+ laboratory files, a long complaint, or real vertical overflow. */
+.queue-consultation-profile {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    scrollbar-gutter: stable;
+}
+.queue-consultation-profile.is-scrollable {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 8px !important;
+}
+.queue-consultation-grid {
+    flex: 0 0 auto !important;
+}
+.queue-consultation-labs {
+    flex: 0 0 auto !important;
+}
+
+/* Labels are dark pink. Every displayed value/non-label is black. */
+.queue-consultation-field span,
+.queue-consultation-lab-heading,
+.queue-consultation-lab-heading span {
+    color: #8f2f59 !important;
+}
+.queue-consultation-field strong,
+.queue-consultation-header h2,
+.queue-consultation-header p,
+.queue-consultation-lab-card__text,
+.queue-consultation-lab-empty,
+.queue-consultation-lab-empty span {
+    color: #111111 !important;
+}
+
+/* Darker pink laboratory icon beside Laboratory Results. */
+.queue-consultation-lab-heading img,
+.queue-consultation-lab-card__icon img,
+.queue-consultation-lab-empty img {
+    filter: invert(24%) sepia(37%) saturate(2130%) hue-rotate(296deg) brightness(84%) contrast(94%) !important;
+}
+.queue-consultation-lab-card__icon {
+    background: #f8cddd !important;
+    color: #8f2f59 !important;
+}
+
+/* Pink avatar and Chief Complaint inside the active consultation panel. */
+.queue-consultation-avatar-wrap {
+    background: #f8cddd !important;
+    border-color: #df8faf !important;
+    color: #8f2f59 !important;
+}
+.queue-consultation-field--complaint {
+    background: #fde6ef !important;
+    border-color: #eeb0c7 !important;
+    border-left: 4px solid #b74372 !important;
+}
+.queue-consultation-field--complaint span {
+    color: #8f2f59 !important;
+}
+.queue-consultation-field--complaint strong {
+    color: #111111 !important;
+}
+
+/* Explicit class is used instead of relying only on :has(), so the Dashboard
+   and Queue pages receive the same real-time pastel-pink consultation card. */
+.queue-card.queue-card--consulting {
+    background: #fde3ed !important;
+    border-color: #e8a8c0 !important;
+    box-shadow: 0 7px 18px rgba(168, 62, 105, .13) !important;
+    transition: background-color .45s ease, border-color .45s ease,
+                box-shadow .45s ease, transform .25s ease !important;
+}
+.queue-card.queue-card--consulting::before {
+    background: #b74372 !important;
+    transition: background-color .45s ease !important;
+}
+.queue-card.queue-card--consulting .queue-card__avatar,
+.queue-card.queue-card--consulting .queue-card__avatar--placeholder {
+    background: #f8cddd !important;
+    border-color: #df8faf !important;
+    color: #8f2f59 !important;
+}
+.queue-card.queue-card--consulting .queue-card__complaint {
+    background: #fbd6e4 !important;
+    border-color: #e8a8c0 !important;
+    color: #111111 !important;
+}
+.queue-card.queue-card--consulting .queue-card__complaint strong,
+.queue-card.queue-card--consulting .queue-card__complaint span,
+.queue-card.queue-card--consulting .queue-card__complaint p {
+    color: #111111 !important;
+}
+.queue-card.queue-card--consulting .queue-status--consulting {
+    background: #f7c7d9 !important;
+    border-color: #dc88a8 !important;
+    color: #8f2f59 !important;
+}
+
+@media (max-width: 820px) {
+    .queue-consultation-profile {
+        max-height: none !important;
+    }
+    .queue-consultation-profile.is-scrollable {
+        max-height: 52dvh !important;
+    }
+}
+
+/* =========================================================
+   CONSULTATION PANEL FIT + PINK STATUS REFINEMENT — v45
+   ========================================================= */
+
+/* Keep ordinary patient details fully visible. JavaScript adds
+   .is-scrollable only for 2+ laboratories, a long complaint,
+   or actual content overflow. */
+.queue-consultation-profile {
+    padding: 16px !important;
+    overflow: hidden !important;
+}
+.queue-consultation-profile.is-scrollable {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 10px !important;
+}
+
+/* Slightly larger, easier-to-read details without wasting space. */
+.queue-consultation-grid {
+    gap: 9px !important;
+}
+.queue-consultation-field {
+    min-height: 54px !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+}
+.queue-consultation-field span {
+    margin-bottom: 5px !important;
+    color: #8f2f59 !important;
+    font-size: .64rem !important;
+    line-height: 1.15 !important;
+}
+.queue-consultation-field strong {
+    color: #111111 !important;
+    font-size: .80rem !important;
+    line-height: 1.35 !important;
+}
+.queue-consultation-field--complaint {
+    min-height: 88px !important;
+    background: #fde6ef !important;
+}
+.queue-consultation-field--complaint strong {
+    max-height: none !important;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.queue-consultation-labs {
+    margin-top: 10px !important;
+    padding: 12px !important;
+}
+.queue-consultation-lab-heading {
+    margin-bottom: 9px !important;
+    font-size: .68rem !important;
+}
+.queue-consultation-lab-card {
+    min-height: 52px !important;
+    padding: 8px 10px !important;
+}
+.queue-consultation-lab-card__text {
+    color: #111111 !important;
+    font-size: .75rem !important;
+}
+
+/* Dark-pink laboratory flask beside LABORATORY RESULTS. */
+.queue-consultation-lab-heading img,
+.queue-consultation-lab-card__icon img,
+.queue-consultation-lab-empty img {
+    filter: invert(22%) sepia(42%) saturate(2177%) hue-rotate(296deg) brightness(83%) contrast(94%) !important;
+}
+
+/* Remove the extra pink highlight only from the Chief Complaint shown
+   inside an in-consultation queue patient card. The card and avatar remain pink. */
+.queue-card.queue-card--consulting .queue-card__complaint,
+.queue-card:has(.queue-status--consulting) .queue-card__complaint {
+    background: rgba(255, 255, 255, .78) !important;
+    border-color: rgba(183, 67, 114, .22) !important;
+    box-shadow: none !important;
+}
+
+/* Force Dashboard and Queue status badges/dots to use pink, overriding
+   any older blue status rules loaded by the Dashboard. */
+.queue-status--consulting,
+.queue-details__status--consulting,
+#dashboardQueuePanel .queue-status--consulting,
+#dashboardQueuePanel .queue-details__status--consulting {
+    border-color: #dc88a8 !important;
+    background: #f7c7d9 !important;
+    color: #8f2f59 !important;
+}
+.queue-status--consulting::before,
+.queue-details__status--consulting::before,
+#dashboardQueuePanel .queue-status--consulting::before,
+#dashboardQueuePanel .queue-details__status--consulting::before {
+    background: #b74372 !important;
+}
+#dashboardQueuePanel .queue-card.queue-card--consulting,
+#dashboardQueuePanel .queue-card:has(.queue-status--consulting) {
+    border-color: #e8a8c0 !important;
+    background: #fde3ed !important;
+    box-shadow: 0 7px 18px rgba(168, 62, 105, .13) !important;
+}
+#dashboardQueuePanel .queue-card.queue-card--consulting::before,
+#dashboardQueuePanel .queue-card:has(.queue-status--consulting)::before {
+    background: #b74372 !important;
+}
+
+/* Consultation PDF viewer: pink tile and dark-pink laboratory flask. */
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon {
+    border-color: #e7a6bf !important;
+    background: #f8cddd !important;
+    color: #8f2f59 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon .icon {
+    background-color: #8f2f59 !important;
+}
+#labPdfOverlay.consultation-lab-theme .lab-pdf-header__icon img {
+    filter: invert(22%) sepia(42%) saturate(2177%) hue-rotate(296deg) brightness(83%) contrast(94%) !important;
+}
+
+@media (max-width: 820px) {
+    .queue-consultation-profile {
+        padding: 12px !important;
+    }
+    .queue-consultation-profile.is-scrollable {
+        max-height: 54dvh !important;
+        overflow-y: auto !important;
+    }
+    .queue-consultation-field {
+        min-height: 50px !important;
+        padding: 9px 10px !important;
+    }
+    .queue-consultation-field span {
+        font-size: .60rem !important;
+    }
+    .queue-consultation-field strong {
+        font-size: .74rem !important;
+    }
+}
+
+/* =========================================================
+   CONSULTATION COMPLAINT + ACTION BUTTON REFINEMENT — v46
+   ========================================================= */
+
+/* Make Chief Complaint blend seamlessly into the pastel-pink
+   information panel instead of appearing as a separate white card. */
+.queue-consultation-field--complaint {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #e7a6bf !important;
+    border-left-color: #b74372 !important;
+}
+
+/* Slightly taller action buttons and more readable labels. */
+.queue-consultation-finish,
+.queue-consultation-cancel {
+    min-height: 40px !important;
+    padding: 9px 14px !important;
+    font-size: .76rem !important;
+    line-height: 1 !important;
+    gap: 7px !important;
+}
+
+.queue-consultation-finish {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.queue-consultation-finish__icon {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+    object-fit: contain !important;
+    filter: brightness(0) invert(1) !important;
+}
+
+.queue-consultation-finish span {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+}
+
+@media (max-width: 430px) {
+    .queue-consultation-finish,
+    .queue-consultation-cancel {
+        min-height: 38px !important;
+        padding: 8px 10px !important;
+        font-size: .69rem !important;
+    }
+
+    .queue-consultation-finish__icon {
+        width: 15px !important;
+        height: 15px !important;
+        flex-basis: 15px !important;
+    }
+}
+
+/* ================================================================
+   IN-CONSULTATION QUEUE CARD: SEAMLESS CHIEF COMPLAINT — v47
+   Keep the complaint area on the exact same pastel-pink background
+   as the full patient card so it no longer appears as a separate box.
+   ================================================================ */
+.queue-card.queue-card--consulting .queue-card__complaint,
+.queue-card:has(.queue-status--consulting) .queue-card__complaint,
+#dashboardQueuePanel .queue-card.queue-card--consulting .queue-card__complaint,
+#dashboardQueuePanel .queue-card:has(.queue-status--consulting) .queue-card__complaint {
+    background: #fde3ed !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   CONSULTATION EMPTY-LAB + ACTION TOAST REFINEMENT — v48
+   ========================================================= */
+
+/* Match the empty laboratory placeholder border to the pastel-pink
+   consultation palette instead of the older blue dashed border. */
+.queue-consultation-lab-empty,
+#dashboardQueuePanel .queue-consultation-lab-empty {
+    border-color: #e58fb0 !important;
+    background: #fff8fb !important;
+}
+
+.queue-consultation-lab-empty img,
+#dashboardQueuePanel .queue-consultation-lab-empty img {
+    filter: invert(24%) sepia(37%) saturate(2130%) hue-rotate(296deg) brightness(84%) contrast(94%) !important;
+}
+
+/* Toasts used by close, cancel, and finish consultation actions. */
+.queue-action-toast--info {
+    border-color: #e19ab5 !important;
+    background: #fde8f0 !important;
+    color: #7f294f !important;
+}
+
+.queue-action-toast--success {
+    border-color: #d17b9e !important;
+    background: #f9dce7 !important;
+    color: #762245 !important;
+}
+
+
+/* =========================================================
+   NO-SHOW CONFIRMATION ICON — v49
+========================================================= */
+#noShowConfirmModal .confirmation-icon{
+    background:#FFE1E1 !important;
+    border:2px solid #D73D3D !important;
+    color:#C92F2F !important;
+    box-shadow:0 0 0 5px rgba(215,61,61,.12),
+               0 8px 18px rgba(164,35,35,.28) !important;
+}
+#noShowConfirmModal .confirmation-icon__mark{
+    color:#C92F2F !important;
+}
+
+/* =========================================================
+   MOBILE CONSULTATION BUTTONS + SLIM STATUS STRIP — CACHE v50
+========================================================= */
+
+/* A slimmer patient-status accent on Queue and Dashboard cards. */
+body:has(.queue-board) .queue-card::before,
+#dashboardQueuePanel .queue-card::before,
+.queue-card.queue-card--consulting::before,
+#dashboardQueuePanel .queue-card.queue-card--consulting::before {
+    width: 5px !important;
+}
+
+/* Keep both consultation actions centered on phones. */
+@media (max-width: 560px) {
+    .queue-consultation-actions {
+        justify-content: center !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .queue-consultation-cancel,
+    .queue-consultation-finish {
+        flex: 0 1 auto !important;
+        margin: 0 !important;
+    }
+}
+\n\n/* =========================================================
+   CONSULTATION DETAILS REBALANCE — CACHE v51
+========================================================= */
+
+/* With the contact number removed, enlarge the remaining patient
+   information and give laboratory records more usable room. */
+.queue-consultation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+}
+
+.queue-consultation-field {
+    min-height: 62px !important;
+    padding: 11px 13px !important;
+}
+
+.queue-consultation-field span {
+    font-size: .66rem !important;
+}
+
+.queue-consultation-field strong {
+    font-size: .84rem !important;
+    line-height: 1.35 !important;
+}
+
+.queue-consultation-field--complaint {
+    grid-column: 1 / -1 !important;
+    min-height: 94px !important;
+}
+
+.queue-consultation-labs {
+    min-height: 150px !important;
+    padding: 13px !important;
+    margin-top: 12px !important;
+}
+
+.queue-consultation-lab-heading {
+    font-size: .75rem !important;
+    margin-bottom: 10px !important;
+}
+
+.queue-consultation-lab-heading img {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.queue-consultation-lab-card {
+    min-height: 52px !important;
+    padding: 9px 11px !important;
+}
+
+.queue-consultation-lab-card__icon {
+    width: 35px !important;
+    height: 35px !important;
+}
+
+.queue-consultation-lab-card__text {
+    font-size: .78rem !important;
+}
+
+.queue-consultation-lab-empty {
+    min-height: 112px !important;
+    font-size: .76rem !important;
+}
+
+.queue-consultation-lab-empty img {
+    width: 31px !important;
+    height: 31px !important;
+}
+
+@media (max-width: 820px) {
+    .queue-consultation-field {
+        min-height: 56px !important;
+        padding: 10px 11px !important;
+    }
+
+    .queue-consultation-field span {
+        font-size: .63rem !important;
+    }
+
+    .queue-consultation-field strong {
+        font-size: .79rem !important;
+    }
+
+    .queue-consultation-field--complaint {
+        min-height: 82px !important;
+    }
+
+    .queue-consultation-labs {
+        min-height: 138px !important;
+        padding: 11px !important;
+    }
+}
+
+@media (max-width: 430px) {
+    .queue-consultation-grid {
+        gap: 7px !important;
+    }
+
+    .queue-consultation-field {
+        min-height: 52px !important;
+        padding: 9px !important;
+    }
+
+    .queue-consultation-field span {
+        font-size: .59rem !important;
+    }
+
+    .queue-consultation-field strong {
+        font-size: .73rem !important;
+    }
+
+    .queue-consultation-labs {
+        min-height: 126px !important;
+    }
+}
+
+
+/* In-consultation vital chips use the same pastel-pink status theme. */
+body:has(.queue-board) .queue-card:has(.queue-status--consulting) .vital-chip,
+.queue-card.queue-card--consulting .vital-chip,
+#dashboardQueuePanel .queue-card:has(.queue-status--consulting) .vital-chip,
+#dashboardQueuePanel .queue-card.queue-card--consulting .vital-chip {
+    background: #f7c7d9 !important;
+    border-color: #dc88a8 !important;
+    color: #8f2f59 !important;
+    box-shadow: 0 3px 9px rgba(168, 62, 105, .10) !important;
+}
+
+
+/* =========================================================
+   DOCTOR WORKSPACE — PASTEL PINK CLINICAL ASSESSMENT
+   Cache v53
+========================================================= */
+.queue-consultation-workspace{overflow:hidden;background:#fff7fa;border-color:#f4bfd1}
+.doctor-workspace-scroll{height:100%;overflow-y:auto;padding:16px;scrollbar-width:thin;scrollbar-color:#d96b94 transparent}
+.doctor-work-card{margin:0 0 16px;border:1px solid #f3c6d6;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(180,70,110,.08);overflow:hidden}
+.doctor-work-card h3{margin:0;padding:17px 20px;border-bottom:1px solid #f8dce6;color:#7c294b;font-size:1.18rem;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#fff0f5,#fff8fb)}
+.doctor-work-card__body{padding:18px 20px 20px}
+.doctor-work-card label{display:block;margin:0 0 8px;color:#4a1830;font-weight:700;font-size:.93rem}
+.doctor-work-card em{font-style:normal;color:#ad7a8e;font-weight:500}
+.doctor-work-card textarea,.doctor-work-card input{width:100%;border:1px solid #edc8d6;border-radius:9px;background:#fffafb;color:#3e1a29;font:inherit;padding:11px 12px;outline:none;transition:.18s}
+.doctor-work-card textarea:focus,.doctor-work-card input:focus{border-color:#d96b94;box-shadow:0 0 0 3px rgba(217,107,148,.14)}
+.doctor-work-card textarea{min-height:94px;resize:vertical;margin-bottom:16px}
+.doctor-work-card input[type=text]{margin-bottom:2px}
+.doctor-prescription-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.doctor-prescription-head label{margin:0}
+#addConsultMedicineBtn{border:1px solid #c95783;background:#fff;color:#7c294b;border-radius:8px;padding:8px 13px;font-weight:700;cursor:pointer}
+.doctor-medicine-table{border:1px solid #edc8d6;border-radius:10px;overflow:hidden;margin-bottom:20px}
+.doctor-medicine-row{display:grid;grid-template-columns:1.5fr .8fr .45fr 38px;align-items:center}
+.doctor-medicine-row>*{border-radius:0!important;border:0!important;border-right:1px solid #f0d4de!important;margin:0!important}
+.doctor-medicine-row>*:last-child{border-right:0!important}
+.doctor-medicine-row--head{background:#fff0f5;font-weight:700;color:#5d213a}
+.doctor-medicine-row--head span{padding:10px 12px;border-right:1px solid #f0d4de}
+.doctor-medicine-remove{height:100%;min-height:42px;border:0;background:#fff1f4;color:#c6284f;font-size:1.25rem;cursor:pointer}
+#consultMedicineEmpty{margin:0;padding:17px;text-align:center;color:#af8394;font-style:italic}
+.doctor-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.doctor-plan-grid textarea{min-height:100px;margin:0}
+.doctor-followup-fields input{margin-bottom:12px}
+.doctor-followup-fields small{color:#9b6d80}
+.queue-consultation-actions{background:#fff0f5;border-top-color:#f3c6d6}
+.queue-consultation-finish{background:#d85f8d;box-shadow:0 7px 18px rgba(190,65,110,.25)}
+.queue-consultation-finish:hover{background:#b94470}
+@media(max-width:820px){.doctor-workspace-scroll{padding:10px}.doctor-plan-grid{grid-template-columns:1fr}.doctor-work-card__body{padding:15px}.doctor-medicine-row{grid-template-columns:1.25fr .8fr .45fr 34px}.doctor-medicine-row--head{font-size:.78rem}}
+@media(max-width:520px){.doctor-prescription-head{align-items:flex-start;flex-direction:column}.doctor-medicine-table{overflow-x:auto}.doctor-medicine-row{min-width:560px}.doctor-work-card h3{font-size:1.05rem}}
+
+
+/* =========================================================
+   DOCTOR WORKSPACE REQUIRED FIELDS AND CUSTOM ICONS — v54
+========================================================= */
+.doctor-section-icon{
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+    display:inline-block;
+    background:#9b315c;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+    -webkit-mask-size:contain;
+    mask-size:contain;
+}
+.doctor-section-icon--consult{
+    -webkit-mask-image:url('../images/consultico.png');
+    mask-image:url('../images/consultico.png');
+}
+.doctor-section-icon--medicine{
+    -webkit-mask-image:url('../images/medico.png');
+    mask-image:url('../images/medico.png');
+}
+.doctor-work-card textarea.doctor-required-missing,
+.doctor-work-card input.doctor-required-missing{
+    border-color:#c82857!important;
+    background:#fff3f6!important;
+    box-shadow:0 0 0 4px rgba(200,40,87,.15)!important;
+    animation:doctorRequiredShake .28s ease;
+}
+@keyframes doctorRequiredShake{
+    0%,100%{transform:translateX(0)}
+    30%{transform:translateX(-5px)}
+    65%{transform:translateX(5px)}
+}
+
+
+/* =========================================================
+   DOCTOR WORKSPACE TEXT, REQUIRED TOAST, AND MOBILE FIT — v55
+========================================================= */
+.doctor-work-card input,
+.doctor-work-card textarea,
+.doctor-work-card select,
+.doctor-medicine-row input,
+.doctor-medicine-row input::placeholder,
+.doctor-work-card input::placeholder,
+.doctor-work-card textarea::placeholder,
+#consultMedicineEmpty,
+.doctor-followup-fields small {
+    color: #000 !important;
+}
+
+.queue-action-toast {
+    z-index: 12050 !important;
+}
+
+@media (max-width: 820px) {
+    .queue-consultation-content {
+        display: block !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+
+    .queue-consultation-profile {
+        margin-bottom: 10px !important;
+    }
+
+    .queue-consultation-workspace {
+        width: 100% !important;
+        min-height: 520px !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .doctor-workspace-scroll {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 10px !important;
+    }
+
+    .doctor-work-card {
+        width: 100% !important;
+    }
+
+    .doctor-plan-grid {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .doctor-work-card__body {
+        padding: 14px 12px 16px !important;
+    }
+
+    .doctor-work-card h3 {
+        padding: 14px 15px !important;
+    }
+
+    .doctor-prescription-head {
+        align-items: stretch !important;
+    }
+
+    #addConsultMedicineBtn {
+        width: 100% !important;
+        min-height: 42px !important;
+    }
+
+    .doctor-medicine-table {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .doctor-medicine-row {
+        min-width: 500px !important;
+    }
+
+    .queue-consultation-actions {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 20 !important;
+    }
+}
+
+
+/* =========================================================
+   V56 — RESTORED PLACEHOLDERS, PINK WARNING TOAST, MOBILE FIT
+========================================================= */
+.doctor-work-card input::placeholder,
+.doctor-work-card textarea::placeholder,
+.doctor-medicine-row input::placeholder{
+    color:#a88794!important;
+    font-style:italic;
+    opacity:1;
+}
+.doctor-followup-fields small{
+    display:block;
+    margin-top:2px;
+    color:#9b6d80!important;
+    font-size:.78rem;
+    font-style:italic;
+}
+.queue-action-toast--warning{
+    color:#6f2945!important;
+    background:linear-gradient(135deg,#fff0f5,#f9d8e4)!important;
+    border:1px solid #dc9cb4!important;
+    box-shadow:0 14px 34px rgba(154,57,94,.22)!important;
+}
+@media(max-width:820px){
+    .queue-consultation-panel{width:calc(100vw - 16px)!important;max-width:none!important;height:calc(100dvh - 16px)!important;max-height:none!important;margin:8px!important;border-radius:18px!important;overflow:hidden!important}
+    .queue-consultation-content{display:flex!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important}
+    .queue-consultation-profile,.queue-consultation-workspace{flex:0 0 auto!important;width:100%!important;min-width:0!important}
+    .queue-consultation-workspace{min-height:0!important;height:auto!important;overflow:visible!important}
+    .doctor-workspace-scroll{width:100%!important;height:auto!important;overflow:visible!important;padding:10px!important;box-sizing:border-box!important}
+    .doctor-work-card,.doctor-work-card__body,.doctor-plan-grid{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+    .doctor-work-card input,.doctor-work-card textarea{max-width:100%!important;box-sizing:border-box!important}
+    .queue-consultation-actions{flex:0 0 auto!important;position:sticky!important;bottom:0!important;width:100%!important;box-sizing:border-box!important}
+}
+@media(max-width:520px){
+    .queue-consultation-panel{width:100vw!important;height:100dvh!important;margin:0!important;border-radius:0!important}
+    .queue-consultation-header{padding:13px 12px!important}
+    .doctor-workspace-scroll{padding:8px!important}
+    .doctor-work-card{border-radius:14px!important;margin-bottom:10px!important}
+    .doctor-work-card h3{padding:13px 12px!important;font-size:1rem!important}
+    .doctor-work-card__body{padding:12px 10px 14px!important}
+    .doctor-medicine-row{min-width:470px!important}
+}
+
+
+/* =========================================================
+   V57 — DESKTOP-FILL DOCTOR WORKSPACE + SEPARATE MOBILE FLOW
+========================================================= */
+@media(min-width:821px){
+    .queue-consultation-content{grid-template-columns:minmax(280px,.72fr) minmax(0,1.65fr)!important;gap:16px!important;padding:16px!important;overflow:hidden!important}
+    .queue-consultation-profile{height:100%!important;min-height:0!important;overflow-y:auto!important;padding:18px!important}
+    .queue-consultation-workspace{height:100%!important;min-height:0!important;padding:0!important;display:block!important;overflow:hidden!important}
+    .doctor-workspace-scroll{height:100%!important;max-height:none!important;padding:14px!important;overflow-y:auto!important}
+    .doctor-work-card{margin-bottom:12px!important;border-radius:16px!important}
+    .doctor-work-card h3{padding:14px 17px!important;font-size:1.08rem!important}
+    .doctor-work-card__body{padding:15px 17px 17px!important}
+    .doctor-work-card textarea{min-height:76px!important;margin-bottom:12px!important}
+    .doctor-plan-grid{gap:14px!important}
+    .doctor-plan-grid textarea{min-height:82px!important}
+    .doctor-medicine-table{margin-bottom:14px!important}
+}
+@media(max-width:820px){
+    .queue-consultation-content{display:flex!important;flex-direction:column!important;gap:10px!important;padding:10px!important;overflow-y:auto!important;overflow-x:hidden!important}
+    .queue-consultation-profile{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+    .queue-consultation-workspace{flex:0 0 auto!important;height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important}
+    .doctor-workspace-scroll{height:auto!important;overflow:visible!important;padding:8px!important}
+    .doctor-work-card{width:100%!important;margin-bottom:10px!important}
+    .doctor-plan-grid{grid-template-columns:1fr!important}
+    .queue-consultation-actions{position:sticky!important;bottom:0!important;z-index:30!important}
+}
+
+
+/* =========================================================
+   V58 — FULL DESKTOP WORKSPACE + MEDICINE EMPTY PLACEHOLDER
+========================================================= */
+#consultMedicineEmpty{
+    color:#a88794!important;
+    font-style:italic!important;
+    font-weight:500!important;
+    background:#fffafd!important;
+    letter-spacing:.01em;
+}
+@media(min-width:821px){
+    .queue-consultation-content{
+        grid-template-columns:minmax(270px,.68fr) minmax(0,1.82fr)!important;
+        align-items:stretch!important;
+    }
+    .queue-consultation-workspace{
+        width:100%!important;
+        max-width:none!important;
+        display:block!important;
+        place-items:initial!important;
+    }
+    .doctor-workspace-scroll{
+        width:100%!important;
+        max-width:none!important;
+        box-sizing:border-box!important;
+        display:flex!important;
+        flex-direction:column!important;
+        gap:12px!important;
+    }
+    .doctor-work-card{
+        width:100%!important;
+        max-width:none!important;
+        box-sizing:border-box!important;
+        margin:0!important;
+        flex:0 0 auto!important;
+    }
+    .doctor-work-card__body{
+        width:100%!important;
+        box-sizing:border-box!important;
+    }
+    .doctor-work-card:first-child textarea{
+        min-height:84px!important;
+    }
+    .doctor-work-card:last-child{
+        margin-bottom:2px!important;
+    }
+}
+@media(max-width:820px){
+    .doctor-workspace-scroll{
+        display:block!important;
+        width:100%!important;
+    }
+    .doctor-work-card{
+        width:100%!important;
+        max-width:100%!important;
+    }
+    #consultMedicineEmpty{
+        min-width:470px;
+    }
+}

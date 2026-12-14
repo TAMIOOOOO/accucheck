@@ -1,0 +1,3174 @@
+import http.server
+import socketserver
+import json
+import os
+import re
+import functools
+import uuid
+import datetime
+import base64
+import binascii
+import threading
+import urllib.parse
+import shutil
+
+PORT = 8001
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, 'data')
+PATIENTS_FILE = os.path.join(DATA_DIR, 'patients.json')
+LAB_RESULTS_DIR = os.path.join(
+    BASE_DIR,
+    'assets',
+    'laboratory_results'
+)
+LAB_READING_DIR = os.path.join(BASE_DIR, 'assets', 'laboratory_readings')
+LAB_READINGS_FILE = os.path.join(DATA_DIR, 'laboratory_readings.json')
+
+MAX_LAB_PDF_BYTES = 15 * 1024 * 1024
+MAX_QUEUE_REQUEST_BYTES = 22 * 1024 * 1024
+
+DATA_LOCK = threading.RLock()
+STOP_TRANSFER_EVENT = threading.Event()
+
+def atomic_write_json(path, data):
+    """Write JSON safely so interrupted writes cannot corrupt clinic data."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    temporary_path = path + '.tmp-' + uuid.uuid4().hex
+    with open(temporary_path, 'w', encoding='utf-8') as file:
+        json.dump(data, file, indent=2)
+        file.flush()
+        os.fsync(file.fileno())
+    os.replace(temporary_path, path)
+
+
+
+def ensure_data_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(PATIENTS_FILE):
+        with open(PATIENTS_FILE, 'w') as f:
+            json.dump([], f)
+
+
+def read_patients():
+    ensure_data_file()
+    with open(PATIENTS_FILE, 'r') as f:
+        return json.load(f)
+
+
+def write_patients(patients):
+    atomic_write_json(PATIENTS_FILE, patients)
+
+ARCHIVED_PATIENTS_FILE = os.path.join(DATA_DIR, 'archived_patients.json')
+ARCHIVE_AFTER_YEARS = 10
+
+
+def ensure_archived_data_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(ARCHIVED_PATIENTS_FILE):
+        with open(ARCHIVED_PATIENTS_FILE, 'w') as f:
+            json.dump([], f)
+
+
+def read_archived_patients():
+    ensure_archived_data_file()
+    with open(ARCHIVED_PATIENTS_FILE, 'r') as f:
+        return json.load(f)
+
+
+def write_archived_patients(archived_patients):
+    atomic_write_json(ARCHIVED_PATIENTS_FILE, archived_patients)
+
+
+def archive_old_patients():
+    """
+    A patient is archived (moved from patients.json into
+    archived_patients.json — never permanently deleted) only when:
+      - lastCheckupDate IS present, AND
+      - lastCheckupDate is 10+ years in the past.
+
+    Patients with no lastCheckupDate are left untouched. Since a
+    No Show never sets lastCheckupDate (see the PATCH handler below),
+    No-Show-only patients are automatically excluded too.
+    """
+    with DATA_LOCK:
+        patients = read_patients()
+        today = datetime.date.today()
+
+        try:
+            cutoff_date = today.replace(year=today.year - ARCHIVE_AFTER_YEARS)
+        except ValueError:
+            # today is Feb 29 on a leap year — step back a day
+            cutoff_date = today.replace(year=today.year - ARCHIVE_AFTER_YEARS, day=28)
+
+        remaining_patients = []
+        newly_archived = []
+
+        for patient in patients:
+            last_checkup_raw = patient.get('lastCheckupDate')
+
+            if not last_checkup_raw:
+                remaining_patients.append(patient)
+                continue
+
+            try:
+                last_checkup_date = datetime.date.fromisoformat(last_checkup_raw)
+            except (ValueError, TypeError):
+                remaining_patients.append(patient)
+                continue
+
+            if last_checkup_date <= cutoff_date:
+                patient['archivedAt'] = datetime.datetime.now().isoformat()
+                patient['archivedReason'] = (
+                    'No check-up recorded for ' + str(ARCHIVE_AFTER_YEARS) + '+ years'
+                )
+                newly_archived.append(patient)
+            else:
+                remaining_patients.append(patient)
+
+        if newly_archived:
+            archived_patients = read_archived_patients()
+            archived_patients.extend(newly_archived)
+            write_archived_patients(archived_patients)
+            write_patients(remaining_patients)
+            print(f"Archived {len(newly_archived)} patient(s) with no check-up in {ARCHIVE_AFTER_YEARS}+ years.")
+
+
+QUEUE_FILE = os.path.join(DATA_DIR, 'queue.json')
+NOTIFICATIONS_FILE = os.path.join(
+    DATA_DIR,
+    'notifications.json'
+)
+MAX_NOTIFICATION_EVENTS = 200
+
+def ensure_queue_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(QUEUE_FILE):
+        with open(QUEUE_FILE, 'w') as f:
+            json.dump([], f)
+
+def read_queue():
+    ensure_queue_file()
+
+    with open(QUEUE_FILE, 'r') as f:
+        queue = json.load(f)
+
+    today = datetime.date.today()
+    cleaned_queue = []
+    removed_expired_active_entry = False
+
+    for entry in queue:
+        status = entry.get('status')
+        queued_at = entry.get('queuedAt')
+
+        if status in ('waiting', 'in_consultation') and queued_at:
+            try:
+                queued_date = datetime.datetime.fromisoformat(
+                    queued_at.replace('Z', '+00:00')
+                ).date()
+
+                if queued_date < today:
+                    removed_expired_active_entry = True
+                    continue
+
+            except (ValueError, TypeError):
+                # Keep entries with an unreadable date instead of
+                # deleting them accidentally.
+                pass
+
+        cleaned_queue.append(entry)
+
+    if removed_expired_active_entry:
+        with open(QUEUE_FILE, 'w') as f:
+            json.dump(cleaned_queue, f, indent=2)
+
+    return cleaned_queue
+
+def write_queue(queue):
+    atomic_write_json(QUEUE_FILE, queue)
+
+
+SCHEDULES_FILE = os.path.join(DATA_DIR, 'schedules.json')
+
+def ensure_schedules_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(SCHEDULES_FILE):
+        with open(SCHEDULES_FILE, 'w', encoding='utf-8') as file:
+            json.dump([], file)
+
+def read_schedules():
+    ensure_schedules_file()
+    with open(SCHEDULES_FILE, 'r', encoding='utf-8') as file:
+        return json.load(file)
+
+def write_schedules(schedules):
+    atomic_write_json(SCHEDULES_FILE, schedules)
+
+
+def transfer_due_appointments_to_queue():
+    """Atomically transfer today's scheduled appointments exactly once."""
+    transferred = []
+    with DATA_LOCK:
+        today_key = datetime.date.today().isoformat()
+        now_iso = datetime.datetime.now().isoformat()
+        schedules = read_schedules()
+        queue = read_queue()
+        patients = read_patients()
+        patient_lookup = {str(item.get('id', '')): item for item in patients}
+        queue_by_appointment = {str(item.get('appointmentId', '')): item for item in queue if item.get('appointmentId')}
+        changed = False
+
+        for appointment in schedules:
+            if appointment.get('status') != 'scheduled' or appointment.get('appointmentDate') != today_key:
+                continue
+            appointment_id = str(appointment.get('id', ''))
+            appointment_vitals = appointment.get('vitals') or {}
+            normalized_vitals = {
+                'weight': appointment.get('weight') or appointment_vitals.get('weight') or '',
+                'bloodPressure': appointment.get('bloodPressure') or appointment_vitals.get('bloodPressure') or '',
+                'pulseRate': appointment.get('pulseRate') or appointment_vitals.get('pulseRate') or '',
+                'temperature': appointment.get('temperature') or appointment_vitals.get('temperature') or ''
+            }
+
+            existing = queue_by_appointment.get(appointment_id)
+            if existing:
+                # Keep queue information synchronized with the schedule. This also
+                # repairs queue entries created by older versions that lost vitals.
+                existing['chiefComplaint'] = appointment.get('chiefComplaint', existing.get('chiefComplaint', ''))
+                existing['vitals'] = dict(normalized_vitals)
+                for vital_key, vital_value in normalized_vitals.items():
+                    existing[vital_key] = vital_value
+                existing['laboratoryResults'] = [dict(item) for item in (appointment.get('laboratoryResults') or [])]
+                existing['updatedAt'] = now_iso
+                appointment['status'] = 'queued'
+                appointment['queueEntryId'] = existing.get('id')
+                appointment['queuedAt'] = existing.get('queuedAt') or now_iso
+                changed = True
+                continue
+            patient_id = str(appointment.get('patientId', ''))
+            patient = patient_lookup.get(patient_id, {})
+            queue_id = 'ACQ-' + uuid.uuid4().hex[:10].upper()
+            labs = [dict(item) for item in (appointment.get('laboratoryResults') or [])]
+            entry = {
+                'id': queue_id, 'queueId': queue_id, 'appointmentId': appointment_id,
+                'patientId': patient_id, 'patientName': patient.get('name') or appointment.get('patientName') or '',
+                'patientPhoto': patient.get('photo') or patient.get('avatar') or appointment.get('patientPhoto') or '',
+                'chiefComplaint': appointment.get('chiefComplaint', ''),
+                'weight': normalized_vitals['weight'],
+                'bloodPressure': normalized_vitals['bloodPressure'],
+                'pulseRate': normalized_vitals['pulseRate'],
+                'temperature': normalized_vitals['temperature'],
+                'vitals': dict(normalized_vitals), 'laboratoryResults': labs,
+                'status': 'waiting', 'queuedAt': now_iso, 'source': 'schedule'
+            }
+            queue.append(entry)
+            queue_by_appointment[appointment_id] = entry
+            appointment['status'] = 'queued'
+            appointment['queueEntryId'] = queue_id
+            appointment['queuedAt'] = now_iso
+            appointment['updatedAt'] = now_iso
+            transferred.append(entry)
+            changed = True
+
+        if changed:
+            write_queue(queue)
+            write_schedules(schedules)
+    return transferred
+
+def due_appointment_worker():
+    while not STOP_TRANSFER_EVENT.is_set():
+        try:
+            transfer_due_appointments_to_queue()
+        except Exception as error:
+            print('Scheduled queue transfer error:', error)
+        STOP_TRANSFER_EVENT.wait(30)
+
+
+def calculate_patient_age(patient):
+    """Return a stored age, or calculate it from common birth-date fields."""
+    stored_age = patient.get('age')
+    if stored_age not in (None, ''):
+        return stored_age
+
+    birth_value = (
+        patient.get('birthDate')
+        or patient.get('birthday')
+        or patient.get('dateOfBirth')
+    )
+
+    if not birth_value:
+        return ''
+
+    try:
+        birth_date = datetime.date.fromisoformat(str(birth_value)[:10])
+    except (TypeError, ValueError):
+        return ''
+
+    today = datetime.date.today()
+    return (
+        today.year
+        - birth_date.year
+        - ((today.month, today.day) < (birth_date.month, birth_date.day))
+    )
+
+
+def schedule_api_records():
+    """Join schedules with the latest patient profile without changing schedules.json."""
+    with DATA_LOCK:
+        schedules = read_schedules()
+        patients = read_patients()
+
+    patient_lookup = {
+        str(patient.get('id', '')): patient
+        for patient in patients
+    }
+
+    records = []
+
+    for schedule in schedules:
+        record = dict(schedule)
+        patient = patient_lookup.get(str(schedule.get('patientId', '')), {})
+        vitals = schedule.get('vitals') or {}
+
+        record['patientName'] = (
+            patient.get('name')
+            or schedule.get('patientName')
+            or ''
+        )
+        record['patientPhoto'] = (
+            patient.get('photo')
+            or patient.get('avatar')
+            or patient.get('avatarData')
+            or schedule.get('patientPhoto')
+            or ''
+        )
+        record['sex'] = patient.get('sex') or patient.get('gender') or schedule.get('sex') or ''
+        record['age'] = calculate_patient_age(patient) or schedule.get('age') or ''
+        record['contactNumber'] = (
+            patient.get('contactNumber')
+            or patient.get('contact')
+            or patient.get('phone')
+            or schedule.get('contactNumber')
+            or ''
+        )
+        record['weight'] = schedule.get('weight') or vitals.get('weight') or ''
+        record['bloodPressure'] = schedule.get('bloodPressure') or vitals.get('bloodPressure') or ''
+        record['pulseRate'] = schedule.get('pulseRate') or vitals.get('pulseRate') or ''
+        record['temperature'] = schedule.get('temperature') or vitals.get('temperature') or ''
+        record['laboratoryResults'] = schedule.get('laboratoryResults') or []
+
+        records.append(record)
+
+    return records
+
+
+def ensure_notifications_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+
+    if not os.path.exists(NOTIFICATIONS_FILE):
+        with open(
+            NOTIFICATIONS_FILE,
+            'w',
+            encoding='utf-8'
+        ) as file:
+            json.dump([], file)
+
+
+def read_notifications():
+    ensure_notifications_file()
+
+    with open(
+        NOTIFICATIONS_FILE,
+        'r',
+        encoding='utf-8'
+    ) as file:
+        data = json.load(file)
+
+    return data if isinstance(data, list) else []
+
+
+def write_notifications(notifications):
+    with open(
+        NOTIFICATIONS_FILE,
+        'w',
+        encoding='utf-8'
+    ) as file:
+        json.dump(
+            notifications,
+            file,
+            indent=2
+        )
+
+
+def append_notification(
+    notification_type,
+    message='',
+    metadata=None
+):
+    """
+    Add one shared LAN notification event.
+
+    Types used by the clinic:
+    - assistant_call
+    - consultation_finished
+    """
+    with DATA_LOCK:
+        notifications = read_notifications()
+
+        last_sequence = max(
+            (
+                int(item.get('sequence', 0))
+                for item in notifications
+                if isinstance(item, dict)
+            ),
+            default=0
+        )
+
+        notification = {
+            'id': str(uuid.uuid4()),
+            'sequence': last_sequence + 1,
+            'type': notification_type,
+            'message': str(message or ''),
+            'createdAt': (
+                datetime.datetime.now().isoformat()
+            ),
+            'metadata': (
+                metadata
+                if isinstance(metadata, dict)
+                else {}
+            )
+        }
+
+        notifications.append(notification)
+
+        if len(notifications) > MAX_NOTIFICATION_EVENTS:
+            notifications = notifications[
+                -MAX_NOTIFICATION_EVENTS:
+            ]
+
+        write_notifications(notifications)
+
+    return notification
+
+def ensure_lab_results_dir():
+    os.makedirs(LAB_RESULTS_DIR, exist_ok=True)
+
+
+def sanitize_filename_part(value):
+    value = str(value or '')
+
+    value = re.sub(
+        r'[<>:"/\\|?*\x00-\x1F]',
+        '',
+        value
+    )
+
+    value = re.sub(r'\s+', ' ', value)
+    value = value.strip().rstrip('.')
+
+    if not value:
+        return 'Patient'
+
+    return value[:120]
+
+
+def create_unique_pdf_path(directory, title):
+    filename = title + '.pdf'
+    file_path = os.path.join(directory, filename)
+
+    duplicate_number = 2
+
+    while os.path.exists(file_path):
+        filename = (
+            title +
+            ' (' +
+            str(duplicate_number) +
+            ').pdf'
+        )
+
+        file_path = os.path.join(
+            directory,
+            filename
+        )
+
+        duplicate_number += 1
+
+    return filename, file_path
+
+
+def delete_laboratory_file(patient_id, filename):
+    """
+    Safely deletes a laboratory PDF from disk for the given
+    patient, guarding against path traversal. Silently does
+    nothing if the filename is empty or the file can't be
+    found. Returns True only if a file was actually removed.
+    """
+    filename = os.path.basename(filename or '')
+
+    if not filename:
+        return False
+
+    patient_lab_directory = os.path.realpath(
+        os.path.join(
+            LAB_RESULTS_DIR,
+            sanitize_filename_part(patient_id)
+        )
+    )
+
+    laboratory_file_path = os.path.realpath(
+        os.path.join(
+            patient_lab_directory,
+            filename
+        )
+    )
+
+    try:
+        is_inside_patient_folder = (
+            os.path.commonpath(
+                [
+                    laboratory_file_path,
+                    patient_lab_directory
+                ]
+            ) == patient_lab_directory
+        )
+    except ValueError:
+        is_inside_patient_folder = False
+
+    if not is_inside_patient_folder:
+        return False
+
+    try:
+        if os.path.isfile(laboratory_file_path):
+            os.remove(laboratory_file_path)
+            return True
+    except OSError as error:
+        print(
+            'Failed to delete laboratory PDF:',
+            error
+        )
+
+    return False
+
+
+def delete_laboratory_reading_file(patient_id, filename):
+    """
+    Safely deletes a Laboratory Reading PDF from disk for the
+    given patient, guarding against path traversal. Mirrors
+    delete_laboratory_file() but is rooted at LAB_READING_DIR
+    instead of LAB_RESULTS_DIR. Removing the actual file (and
+    not just the JSON record) is what keeps future uploads for
+    the same patient/date from being suffixed with "(2)", "(3)",
+    etc. — create_unique_pdf_path() only sees files that still
+    exist on disk.
+    """
+    filename = os.path.basename(filename or '')
+
+    if not filename:
+        return False
+
+    patient_lab_directory = os.path.realpath(
+        os.path.join(
+            LAB_READING_DIR,
+            sanitize_filename_part(patient_id)
+        )
+    )
+
+    laboratory_file_path = os.path.realpath(
+        os.path.join(
+            patient_lab_directory,
+            filename
+        )
+    )
+
+    try:
+        is_inside_patient_folder = (
+            os.path.commonpath(
+                [
+                    laboratory_file_path,
+                    patient_lab_directory
+                ]
+            ) == patient_lab_directory
+        )
+    except ValueError:
+        is_inside_patient_folder = False
+
+    if not is_inside_patient_folder:
+        return False
+
+    try:
+        if os.path.isfile(laboratory_file_path):
+            os.remove(laboratory_file_path)
+            return True
+    except OSError as error:
+        print(
+            'Failed to delete laboratory reading PDF:',
+            error
+        )
+
+    return False
+
+
+def save_laboratory_pdf(
+    patient_id,
+    patient_name,
+    pdf_data_url,
+    visit_id=None
+):
+    if not isinstance(pdf_data_url, str):
+        raise ValueError(
+            'Invalid laboratory PDF data.'
+        )
+
+    if ',' not in pdf_data_url:
+        raise ValueError(
+            'The laboratory PDF data is incomplete.'
+        )
+
+    header, encoded_data = pdf_data_url.split(',', 1)
+    normalized_header = header.lower()
+
+    if (
+        not normalized_header.startswith(
+            'data:application/pdf'
+        )
+        or ';base64' not in normalized_header
+    ):
+        raise ValueError(
+            'The laboratory file must be a PDF.'
+        )
+
+    encoded_data = re.sub(
+        r'\s+',
+        '',
+        encoded_data
+    )
+
+    try:
+        pdf_bytes = base64.b64decode(
+            encoded_data,
+            validate=True
+        )
+    except (binascii.Error, ValueError):
+        raise ValueError(
+            'The laboratory PDF could not be decoded.'
+        )
+
+    if not pdf_bytes.startswith(b'%PDF-'):
+        raise ValueError(
+            'The uploaded file is not a valid PDF.'
+        )
+
+    if len(pdf_bytes) > MAX_LAB_PDF_BYTES:
+        raise ValueError(
+            'The laboratory PDF must not exceed 15 MB.'
+        )
+
+    ensure_lab_results_dir()
+
+    safe_patient_id = sanitize_filename_part(
+        patient_id
+    )
+
+    safe_patient_name = sanitize_filename_part(
+        patient_name
+    )
+
+    patient_directory = os.path.join(
+        LAB_RESULTS_DIR,
+        safe_patient_id
+    )
+
+    os.makedirs(
+        patient_directory,
+        exist_ok=True
+    )
+
+    uploaded_at = datetime.datetime.now()
+
+    date_label = (
+        uploaded_at.strftime('%B') +
+        ' ' +
+        str(uploaded_at.day) +
+        ', ' +
+        str(uploaded_at.year)
+    )
+
+    laboratory_title = (
+        safe_patient_name +
+        ' Laboratory ' +
+        date_label
+    )
+
+    filename, file_path = create_unique_pdf_path(
+        patient_directory,
+        laboratory_title
+    )
+
+    with open(file_path, 'wb') as pdf_file:
+        pdf_file.write(pdf_bytes)
+
+    relative_path = os.path.relpath(
+        file_path,
+        BASE_DIR
+    ).replace(os.sep, '/')
+
+    file_url = '/' + urllib.parse.quote(
+        relative_path,
+        safe='/'
+    )
+
+    result = {
+        'id': str(uuid.uuid4()),
+        'title': laboratory_title,
+        'fileName': filename,
+        'url': file_url,
+        'uploadedAt': uploaded_at.isoformat(),
+        'sizeBytes': len(pdf_bytes),
+        'visitId': visit_id
+    }
+
+    return result
+
+
+def ensure_lab_readings_file():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(LAB_READINGS_FILE):
+        atomic_write_json(LAB_READINGS_FILE, [])
+
+
+def read_lab_readings():
+    ensure_lab_readings_file()
+    with open(LAB_READINGS_FILE, 'r', encoding='utf-8') as file:
+        return json.load(file)
+
+
+def write_lab_readings(records):
+    atomic_write_json(LAB_READINGS_FILE, records)
+
+
+def laboratory_reading_date(record):
+    """Return the local calendar date when a Lab Reading was uploaded."""
+    uploaded_at = str(record.get('uploadedAt', '')).strip()
+    if not uploaded_at:
+        return None
+
+    try:
+        return datetime.datetime.fromisoformat(
+            uploaded_at.replace('Z', '+00:00')
+        ).date()
+    except (TypeError, ValueError):
+        try:
+            return datetime.date.fromisoformat(uploaded_at[:10])
+        except (TypeError, ValueError):
+            return None
+
+
+def delete_expired_unread_laboratory_readings():
+    """
+    Permanently remove unread Lab Reading uploads from a previous day.
+
+    A reading is considered unread while its status is still ``pending``
+    and it has no doctor findings. Reviewed readings are retained in the
+    patient's Lab Reading panel. The PDF file is deleted together with its
+    JSON record so an expired upload cannot reappear later.
+    """
+    with DATA_LOCK:
+        records = read_lab_readings()
+        today = datetime.date.today()
+        remaining_records = []
+        removed_count = 0
+
+        for record in records:
+            reading_date = laboratory_reading_date(record)
+            findings = str(record.get('doctorFindings', '')).strip()
+            is_unread = record.get('status') == 'pending' and not findings
+            is_expired = reading_date is not None and reading_date < today
+
+            if is_unread and is_expired:
+                delete_laboratory_reading_file(
+                    record.get('patientId', ''),
+                    record.get('displayName', '')
+                )
+                removed_count += 1
+                continue
+
+            remaining_records.append(record)
+
+        if removed_count:
+            write_lab_readings(remaining_records)
+            print(
+                'Removed',
+                removed_count,
+                'unread laboratory reading(s) left past midnight.'
+            )
+
+        return removed_count
+
+
+def unread_laboratory_cleanup_worker():
+    """Check regularly so expired unread readings disappear after midnight."""
+    while True:
+        try:
+            delete_expired_unread_laboratory_readings()
+        except Exception as error:
+            print('Unread laboratory cleanup failed:', error)
+
+        STOP_TRANSFER_EVENT.wait(30)
+
+
+def is_host_request(handler):
+    return handler.client_address[0] in ('127.0.0.1', '::1')
+
+
+def decode_pdf_data_url(pdf_data_url):
+    if not isinstance(pdf_data_url, str) or ',' not in pdf_data_url:
+        raise ValueError('The laboratory PDF data is incomplete.')
+    header, encoded_data = pdf_data_url.split(',', 1)
+    normalized_header = header.lower()
+    if not normalized_header.startswith('data:application/pdf') or ';base64' not in normalized_header:
+        raise ValueError('The laboratory file must be a PDF.')
+    try:
+        pdf_bytes = base64.b64decode(re.sub(r'\s+', '', encoded_data), validate=True)
+    except (binascii.Error, ValueError):
+        raise ValueError('The laboratory PDF could not be decoded.')
+    if not pdf_bytes.startswith(b'%PDF-'):
+        raise ValueError('The uploaded file is not a valid PDF.')
+    if len(pdf_bytes) > MAX_LAB_PDF_BYTES:
+        raise ValueError('The laboratory PDF must not exceed 15 MB.')
+    return pdf_bytes
+
+
+def save_named_laboratory_pdf(patient_id, patient_name, pdf_data_url, label, date_value, original_filename='', visit_id=None):
+    pdf_bytes = decode_pdf_data_url(pdf_data_url)
+    safe_patient_id = sanitize_filename_part(patient_id)
+    safe_patient_name = sanitize_filename_part(patient_name)
+    target_root = LAB_READING_DIR if label == 'Laboratory Reading' else LAB_RESULTS_DIR
+    patient_directory = os.path.join(target_root, safe_patient_id)
+    os.makedirs(patient_directory, exist_ok=True)
+    try:
+        date_object = datetime.date.fromisoformat(str(date_value)[:10])
+    except ValueError:
+        date_object = datetime.date.today()
+    date_label = date_object.strftime('%B') + ' ' + str(date_object.day) + ', ' + str(date_object.year)
+    laboratory_title = safe_patient_name + ' ' + label + ' ' + date_label
+    filename, file_path = create_unique_pdf_path(patient_directory, laboratory_title)
+    with open(file_path, 'wb') as file:
+        file.write(pdf_bytes)
+    relative_path = os.path.relpath(file_path, BASE_DIR).replace(os.sep, '/')
+    return {
+        'id': str(uuid.uuid4()), 'title': laboratory_title, 'displayName': filename,
+        'fileName': filename, 'url': '/' + urllib.parse.quote(relative_path, safe='/'),
+        'originalFilename': original_filename or '', 'uploadedAt': datetime.datetime.now().isoformat(),
+        'sizeBytes': len(pdf_bytes), 'visitId': visit_id
+    }
+
+def normalize_patient_name(name):
+    """
+    Normalize names for duplicate checking.
+
+    Examples treated as equal:
+    - Juan Dela Cruz
+    - juan dela cruz
+    - Juan   Dela   Cruz
+    """
+    return ' '.join(
+        str(name or '')
+        .strip()
+        .casefold()
+        .split()
+    )
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+
+    # HTML pages that must never be cached (login/logout/back-button security)
+    NO_CACHE_PAGES = ('index.html', 'dashboard.html', 'patients.html',
+                       'queue.html', 'schedule.html', '/')
+
+    def address_string(self):
+        # Skip slow reverse-DNS lookups — this is what causes multi-second
+        # delays when other devices (phones, etc.) hit the server over LAN.
+        return self.client_address[0]
+
+    # Only these folders (plus top-level .html pages) may be served as
+    # static files. Everything else — data/*.json, backups, server.py,
+    # __pycache__, dotfiles — is answered with 404 so patient records
+    # can never be downloaded directly over the LAN.
+    PUBLIC_STATIC_DIRS = ('css', 'js', 'images', 'sound', 'assets')
+    PUBLIC_ROOT_EXTENSIONS = ('.html', '.ico')
+
+    def _is_public_static_path(self):
+        try:
+            resolved = os.path.realpath(self.translate_path(self.path))
+            relative = os.path.relpath(resolved, os.path.realpath(BASE_DIR))
+        except ValueError:
+            # Different drive on Windows — definitely outside BASE_DIR.
+            return False
+
+        if relative == '.':
+            # Site root: SimpleHTTPRequestHandler serves index.html.
+            return True
+
+        parts = relative.split(os.sep)
+
+        if parts[0] == '..' or any(part.startswith('.') for part in parts):
+            return False
+
+        # Never expose directory listings (e.g. the list of patient
+        # folders under assets/laboratory_results/).
+        if os.path.isdir(resolved):
+            return False
+
+        if len(parts) == 1:
+            return parts[0].lower().endswith(self.PUBLIC_ROOT_EXTENSIONS)
+
+        return parts[0] in self.PUBLIC_STATIC_DIRS
+
+    def send_head(self):
+        # send_head() backs both GET and HEAD for static files.
+        if not self._is_public_static_path():
+            self.send_error(404, 'File not found')
+            return None
+        return super().send_head()
+
+    def log_message(self, format, *args):
+        method = getattr(self, 'command', '')
+        path = urllib.parse.urlparse(getattr(self, 'path', '')).path
+        status = 0
+        try:
+            status = int(args[1])
+        except (IndexError, TypeError, ValueError):
+            pass
+        routine_get = method == 'GET' and path in ('/api/queue', '/api/patients', '/api/schedules', '/api/notifications')
+        if routine_get and status in (200, 304):
+            return
+        super().log_message(format, *args)
+
+    def end_headers(self):
+        path = self.path.split('?')[0]
+        is_html_page = (
+            path.endswith(self.NO_CACHE_PAGES)
+            or path == ''
+            or path == '/'
+        )
+
+        is_api = path.startswith('/api/')
+
+        is_laboratory_pdf = path.startswith(
+            '/assets/laboratory_results/'
+        )
+
+        if is_html_page or is_api or is_laboratory_pdf:
+            # Never cache HTML pages OR live data endpoints —
+            # this is the fix for real-time sync between devices
+            self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
+        else:
+            # Let the browser cache CSS, JS, and images normally — big speed win on LAN
+            self.send_header('Cache-Control', 'public, max-age=3600')
+
+        super().end_headers()
+
+    def _send_json(self, data, status=200):
+        body = json.dumps(data).encode('utf-8')
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parsed_url = urllib.parse.urlparse(
+            self.path
+        )
+
+        request_path = parsed_url.path
+
+        if request_path == '/api/patients':
+            archive_old_patients()
+            self._send_json(
+                read_patients()
+            )
+
+        elif request_path == '/api/queue':
+            transfer_due_appointments_to_queue()
+            self._send_json(read_queue())
+
+        elif request_path == '/api/schedules':
+            transfer_due_appointments_to_queue()
+            self._send_json(schedule_api_records())
+
+        elif request_path == '/api/laboratory-readings':
+            delete_expired_unread_laboratory_readings()
+            records = [item for item in read_lab_readings() if item.get('status') != 'removed']
+            records.sort(key=lambda item: item.get('uploadedAt', ''), reverse=True)
+            self._send_json({'records': records, 'role': 'host' if is_host_request(self) else 'doctor'})
+
+        elif request_path == '/api/notifications':
+            query = urllib.parse.parse_qs(
+                parsed_url.query
+            )
+
+            try:
+                after_sequence = int(
+                    query.get(
+                        'after',
+                        ['0']
+                    )[0]
+                )
+            except (TypeError, ValueError):
+                after_sequence = 0
+
+            notifications = [
+                notification
+                for notification
+                in read_notifications()
+                if int(
+                    notification.get(
+                        'sequence',
+                        0
+                    )
+                ) > after_sequence
+            ]
+
+            self._send_json(
+                {
+                    'events': notifications,
+                    'latestSequence': (
+                        max(
+                            (
+                                int(
+                                    item.get(
+                                        'sequence',
+                                        0
+                                    )
+                                )
+                                for item
+                                in read_notifications()
+                            ),
+                            default=0
+                        )
+                    )
+                }
+            )
+
+        else:
+            super().do_GET()
+
+    def do_POST(self):
+        if self.path == '/api/patients':
+            length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(length)
+            try:
+                new_patient = json.loads(body)
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400)
+                return
+
+            new_patient_name = normalize_patient_name(
+                new_patient.get('name')
+            )
+
+            if not new_patient_name:
+                self._send_json(
+                    {
+                        'error': (
+                            'The patient full name '
+                            'is required.'
+                        )
+                    },
+                    400
+                )
+                return
+
+            with DATA_LOCK:
+                patients = read_patients()
+
+                # Reject duplicate IDs.
+                existing_ids = [
+                    patient.get('id')
+                    for patient in patients
+                ]
+
+                if new_patient.get('id') in existing_ids:
+                    self._send_json(
+                        {
+                            'error': 'Duplicate patient ID',
+                            'code': 'duplicate_patient_id'
+                        },
+                        409
+                    )
+                    return
+
+                # Reject duplicate patient names.
+                duplicate_name_exists = any(
+                    normalize_patient_name(
+                        patient.get('name')
+                    ) == new_patient_name
+                    for patient in patients
+                )
+
+                if duplicate_name_exists:
+                    self._send_json(
+                        {
+                            'error': (
+                                'A patient with this full name '
+                                'is already registered.'
+                            ),
+                            'code': 'duplicate_patient_name'
+                        },
+                        409
+                    )
+                    return
+
+                patients.append(new_patient)
+                write_patients(patients)
+
+            self._send_json(
+                {
+                    'success': True,
+                    'patient': new_patient
+                }
+            )
+        
+        elif self.path == '/api/laboratory-readings':
+            if not is_host_request(self):
+                self._send_json({'error': 'Laboratory reading uploads are allowed only from the host computer.'}, 403); return
+            length = int(self.headers.get('Content-Length', 0))
+            if length > MAX_QUEUE_REQUEST_BYTES * 4:
+                self._send_json({'error': 'The request is too large.'}, 413); return
+            try:
+                payload = json.loads(self.rfile.read(length) or b'{}')
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400); return
+            patient_id = str(payload.get('patientId', '')).strip()
+            files = payload.get('files') or []
+            if not patient_id or not isinstance(files, list) or not files:
+                self._send_json({'error': 'Patient and laboratory files are required.'}, 400); return
+            with DATA_LOCK:
+                patients = read_patients()
+                patient = next((item for item in patients if str(item.get('id')) == patient_id), None)
+                if patient is None:
+                    self._send_json({'error': 'Patient not found.'}, 404); return
+                delete_expired_unread_laboratory_readings()
+                records = read_lab_readings()
+                today_key = datetime.date.today().isoformat()
+                already_has_today = any(
+                    record.get('patientId') == patient_id
+                    and record.get('status') != 'removed'
+                    and str(record.get('uploadedAt', ''))[:10] == today_key
+                    for record in records
+                )
+                if already_has_today:
+                    self._send_json(
+                        {'error': 'This patient already has a pending or reviewed laboratory result for today. Remove it before uploading another.'},
+                        409
+                    )
+                    return
+                saved_records = []
+                for file_item in files:
+                    try:
+                        saved = save_named_laboratory_pdf(patient_id, patient.get('name', 'Patient'), file_item.get('dataUrl', ''), 'Laboratory Reading', datetime.date.today().isoformat(), file_item.get('originalFilename', ''))
+                    except ValueError as error:
+                        self._send_json({'error': str(error)}, 400); return
+                    record = {
+                        'readingId': 'READ-' + datetime.datetime.now().strftime('%Y%m%d') + '-' + uuid.uuid4().hex[:6].upper(),
+                        'patientId': patient_id, 'patientName': patient.get('name', ''),
+                        'displayName': saved['displayName'], 'fileUrl': saved['url'],
+                        'originalFilename': saved.get('originalFilename', ''), 'uploadedAt': saved['uploadedAt'],
+                        'status': 'pending', 'doctorFindings': '', 'reviewedAt': None, 'removedAt': None
+                    }
+                    records.append(record); saved_records.append(record)
+                write_lab_readings(records)
+            self._send_json({'success': True, 'records': saved_records}, 201)
+
+        elif self.path == '/api/notifications':
+            length = int(
+                self.headers.get(
+                    'Content-Length',
+                    0
+                )
+            )
+
+            body = self.rfile.read(length)
+
+            try:
+                request_data = json.loads(
+                    body or b'{}'
+                )
+            except json.JSONDecodeError:
+                self._send_json(
+                    {'error': 'Invalid JSON'},
+                    400
+                )
+                return
+
+            notification_type = request_data.get(
+                'type'
+            )
+
+            if notification_type != 'assistant_call':
+                self._send_json(
+                    {
+                        'error': (
+                            'Unsupported notification type.'
+                        )
+                    },
+                    400
+                )
+                return
+
+            notification = append_notification(
+                'assistant_call',
+                (
+                    request_data.get('message')
+                    or 'Doctor Needs Assistance'
+                ),
+                {
+                    'source': (
+                        request_data.get('source')
+                        or 'dashboard'
+                    )
+                }
+            )
+
+            self._send_json(
+                {
+                    'success': True,
+                    'event': notification
+                },
+                201
+            )
+
+        elif re.match(
+            r'^/api/schedules/([A-Za-z0-9\-]+)/laboratory$',
+            urllib.parse.urlparse(self.path).path
+        ):
+            request_path = urllib.parse.urlparse(self.path).path
+            laboratory_match = re.match(
+                r'^/api/schedules/([A-Za-z0-9\-]+)/laboratory$',
+                request_path
+            )
+            appointment_id = laboratory_match.group(1)
+
+            length = int(self.headers.get('Content-Length', 0))
+
+            if length > MAX_QUEUE_REQUEST_BYTES:
+                self._send_json(
+                    {'error': 'The request is too large.'},
+                    413
+                )
+                return
+
+            try:
+                request_data = json.loads(
+                    self.rfile.read(length) or b'{}'
+                )
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400)
+                return
+
+            laboratory_pdf_data = request_data.get(
+                'labResultPdf',
+                ''
+            )
+
+            if not laboratory_pdf_data:
+                self._send_json(
+                    {'error': 'A laboratory PDF is required.'},
+                    400
+                )
+                return
+
+            with DATA_LOCK:
+                schedules = read_schedules()
+
+                appointment = next(
+                    (
+                        item
+                        for item in schedules
+                        if item.get('id') == appointment_id
+                    ),
+                    None
+                )
+
+                if appointment is None:
+                    self._send_json(
+                        {'error': 'Appointment not found.'},
+                        404
+                    )
+                    return
+
+                patient_id = str(
+                    appointment.get('patientId', '')
+                ).strip()
+
+                patients = read_patients()
+
+                patient = next(
+                    (
+                        item
+                        for item in patients
+                        if str(item.get('id', '')) == patient_id
+                    ),
+                    None
+                )
+
+                if patient is None:
+                    self._send_json(
+                        {'error': 'Patient not found.'},
+                        404
+                    )
+                    return
+
+                try:
+                    laboratory_result = save_named_laboratory_pdf(
+                        patient_id,
+                        patient.get(
+                            'name',
+                            appointment.get(
+                                'patientName',
+                                'Patient'
+                            )
+                        ),
+                        laboratory_pdf_data,
+                        'Laboratory',
+                        appointment.get('appointmentDate', ''),
+                        '',
+                        appointment_id
+                    )
+                except ValueError as error:
+                    self._send_json(
+                        {'error': str(error)},
+                        400
+                    )
+                    return
+
+                patient.setdefault(
+                    'laboratoryResults',
+                    []
+                ).append(laboratory_result)
+
+                appointment.setdefault(
+                    'laboratoryResults',
+                    []
+                ).append(
+                    {
+                        'id': laboratory_result['id'],
+                        'title': laboratory_result['title'],
+                        'url': laboratory_result['url']
+                    }
+                )
+
+                appointment['updatedAt'] = (
+                    datetime.datetime.now().isoformat()
+                )
+
+                queue = read_queue()
+                linked = next((item for item in queue if item.get('id') == appointment.get('queueEntryId') or item.get('appointmentId') == appointment_id), None)
+                if linked and linked.get('status') not in ('completed', 'done'):
+                    linked['laboratoryResults'] = [dict(item) for item in appointment.get('laboratoryResults', [])]
+                    write_queue(queue)
+                write_patients(patients)
+                write_schedules(schedules)
+
+            self._send_json(
+                {
+                    'success': True,
+                    'appointment': appointment,
+                    'patient': patient,
+                    'laboratoryResult': laboratory_result
+                },
+                201
+            )
+
+        elif self.path == '/api/schedules':
+            length = int(self.headers.get('Content-Length', 0))
+            if length > MAX_QUEUE_REQUEST_BYTES:
+                self._send_json({'error': 'The request is too large.'}, 413)
+                return
+            try:
+                appointment = json.loads(self.rfile.read(length) or b'{}')
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400)
+                return
+            patient_id = str(appointment.get('patientId', '')).strip()
+            appointment_date = str(appointment.get('appointmentDate', '')).strip()
+            chief_complaint = str(appointment.get('chiefComplaint', '')).strip()
+            try:
+                parsed_date = datetime.date.fromisoformat(appointment_date)
+            except ValueError:
+                self._send_json({'error': 'Appointment date must use YYYY-MM-DD.'}, 400)
+                return
+            if parsed_date < datetime.date.today():
+                self._send_json({'error': 'Past appointment dates are not allowed.'}, 400)
+                return
+            if not patient_id or not chief_complaint:
+                self._send_json({'error': 'Patient and chief complaint are required.'}, 400)
+                return
+            blood_pressure = str(appointment.get('bloodPressure', '')).strip()
+            if blood_pressure and not re.fullmatch(r'\d{2,3}\s*/\s*\d{2,3}', blood_pressure):
+                self._send_json({'error': 'Blood Pressure must be in the format 120/80.'}, 400)
+                return
+            laboratory_pdf_data = appointment.pop('labResultPdf', '')
+            laboratory_pdf_data_list = appointment.pop('labResultPdfs', [])
+            if laboratory_pdf_data and not laboratory_pdf_data_list:
+                laboratory_pdf_data_list = [laboratory_pdf_data]
+            if not isinstance(laboratory_pdf_data_list, list):
+                laboratory_pdf_data_list = []
+            with DATA_LOCK:
+                patients = read_patients()
+                patient = next((item for item in patients if item.get('id') == patient_id), None)
+                if patient is None:
+                    self._send_json({'error': 'Patient not found.'}, 404)
+                    return
+                schedules = read_schedules()
+                duplicate = next(
+                    (
+                        item
+                        for item in schedules
+                        if item.get('patientId') == patient_id
+                        and item.get('appointmentDate') == appointment_date
+                        and str(item.get('status', 'scheduled')).strip().lower()
+                        != 'cancelled'
+                    ),
+                    None
+                )
+                if duplicate:
+                    self._send_json({'error': 'This patient already has an appointment on that date.', 'code': 'duplicate_same_date'}, 409)
+                    return
+                appointment_id = 'ACSC-' + uuid.uuid4().hex[:10].upper()
+                laboratory_results_saved = []
+                for laboratory_pdf_item in laboratory_pdf_data_list:
+                    if not laboratory_pdf_item:
+                        continue
+                    try:
+                        saved = save_named_laboratory_pdf(patient_id, patient.get('name', appointment.get('patientName', 'Patient')), laboratory_pdf_item, 'Laboratory', appointment_date, appointment.get('originalFilename', ''), appointment_id)
+                    except ValueError as error:
+                        self._send_json({'error': str(error)}, 400)
+                        return
+                    patient.setdefault('laboratoryResults', []).append(saved)
+                    laboratory_results_saved.append(saved)
+                if laboratory_results_saved:
+                    write_patients(patients)
+                appointment.update({'id': appointment_id, 'patientName': patient.get('name', appointment.get('patientName', '')), 'appointmentDate': appointment_date, 'chiefComplaint': chief_complaint, 'status': 'scheduled', 'createdAt': datetime.datetime.now().isoformat(), 'laboratoryResults': []})
+                for saved in laboratory_results_saved:
+                    appointment['laboratoryResults'].append({'id': saved['id'], 'title': saved['title'], 'url': saved['url']})
+                laboratory_result = laboratory_results_saved[0] if laboratory_results_saved else None
+                schedules.append(appointment)
+                write_schedules(schedules)
+            self._send_json({'success': True, 'appointment': appointment, 'patient': patient, 'laboratoryResult': laboratory_result}, 201)
+
+        elif self.path == '/api/queue':
+            length = int(
+                self.headers.get(
+                    'Content-Length',
+                    0
+                )
+            )
+
+            if length > MAX_QUEUE_REQUEST_BYTES:
+                self._send_json(
+                    {
+                        'error': (
+                            'The request is too large. '
+                            'Laboratory PDFs must not exceed 15 MB.'
+                        )
+                    },
+                    413
+                )
+                return
+
+            body = self.rfile.read(length)
+
+            try:
+                entry = json.loads(body)
+            except json.JSONDecodeError:
+                self._send_json(
+                    {'error': 'Invalid JSON'},
+                    400
+                )
+                return
+
+            patient_id = entry.get('patientId')
+            patient_name = entry.get('patientName')
+
+            if not patient_id or not patient_name:
+                self._send_json(
+                    {
+                        'error': (
+                            'Patient information is missing.'
+                        )
+                    },
+                    400
+                )
+                return
+
+            laboratory_pdf_data = entry.pop(
+                'labResultPdf',
+                ''
+            )
+            laboratory_pdf_data_list = entry.pop('labResultPdfs', [])
+            if laboratory_pdf_data and not laboratory_pdf_data_list:
+                laboratory_pdf_data_list = [laboratory_pdf_data]
+            if not isinstance(laboratory_pdf_data_list, list):
+                laboratory_pdf_data_list = []
+
+            new_entry_id = str(uuid.uuid4())
+
+            with DATA_LOCK:
+                patients = read_patients()
+
+                patient = next(
+                    (
+                        item
+                        for item in patients
+                        if item.get('id') == patient_id
+                    ),
+                    None
+                )
+
+                if patient is None:
+                    self._send_json(
+                        {'error': 'Patient not found.'},
+                        404
+                    )
+                    return
+
+                laboratory_results_saved = []
+                for laboratory_pdf_item in laboratory_pdf_data_list:
+                    if not laboratory_pdf_item:
+                        continue
+                    try:
+                        saved = save_laboratory_pdf(patient_id, patient.get('name', patient_name), laboratory_pdf_item, new_entry_id)
+                    except ValueError as error:
+                        self._send_json({'error': str(error)}, 400)
+                        return
+                    except OSError:
+                        self._send_json({'error': 'The laboratory PDF could not be saved.'}, 500)
+                        return
+                    patient.setdefault('laboratoryResults', []).append(saved)
+                    laboratory_results_saved.append(saved)
+                if laboratory_results_saved:
+                    write_patients(patients)
+                laboratory_result = laboratory_results_saved[0] if laboratory_results_saved else None
+
+                queue = read_queue()
+
+                existing_sort_orders = [
+                    item.get('sortOrder', 0)
+                    for item in queue
+                    if item.get('status') == 'waiting'
+                ]
+
+                next_sort_order = (
+                    max(existing_sort_orders) + 1
+                    if existing_sort_orders
+                    else 0
+                )
+
+                entry['id'] = new_entry_id
+                entry['queuedAt'] = (
+                    datetime.datetime.now().isoformat()
+                )
+                entry['status'] = 'waiting'
+                entry['actionAt'] = None
+                entry['sortOrder'] = next_sort_order
+
+                entry['laboratoryResults'] = [
+                    {
+                        'id': item['id'],
+                        'title': item['title'],
+                        'fileName': item.get('fileName', ''),
+                        'url': item['url'],
+                        'uploadedAt': item.get('uploadedAt'),
+                        'originalFilename': item.get('originalFilename', '')
+                    }
+                    for item in laboratory_results_saved
+                ]
+
+                queue.append(entry)
+                write_queue(queue)
+
+                self._send_json(
+                    {
+                        'success': True,
+                        'entry': entry,
+                        'patient': patient,
+                        'laboratoryResult': laboratory_result
+                    }
+                )
+
+        else:
+            laboratory_upload_match = re.match(
+                r'^/api/queue/([A-Za-z0-9\-]+)/laboratory$',
+                urllib.parse.urlparse(self.path).path
+            )
+
+            if laboratory_upload_match:
+                target_entry_id = (
+                    laboratory_upload_match.group(1)
+                )
+
+                length = int(
+                    self.headers.get(
+                        'Content-Length',
+                        0
+                    )
+                )
+
+                if length > MAX_QUEUE_REQUEST_BYTES:
+                    self._send_json(
+                        {
+                            'error': (
+                                'The request is too large. '
+                                'Laboratory PDFs must not exceed 15 MB.'
+                            )
+                        },
+                        413
+                    )
+                    return
+
+                body = self.rfile.read(length)
+
+                try:
+                    upload_data = json.loads(body)
+                except json.JSONDecodeError:
+                    self._send_json(
+                        {'error': 'Invalid JSON'},
+                        400
+                    )
+                    return
+
+                pdf_data_url = upload_data.get(
+                    'labResultPdf',
+                    ''
+                )
+
+                if not pdf_data_url:
+                    self._send_json(
+                        {
+                            'error': (
+                                'No laboratory file was provided.'
+                            )
+                        },
+                        400
+                    )
+                    return
+
+                with DATA_LOCK:
+                    queue = read_queue()
+
+                    target_entry = next(
+                        (
+                            item
+                            for item in queue
+                            if item.get('id') ==
+                            target_entry_id
+                        ),
+                        None
+                    )
+
+                    if target_entry is None:
+                        self._send_json(
+                            {'error': 'Queue entry not found.'},
+                            404
+                        )
+                        return
+
+                    if target_entry.get('status') != 'waiting':
+                        self._send_json(
+                            {
+                                'error': (
+                                    'Laboratory files can only be '
+                                    'added while the patient is '
+                                    'still active in the queue.'
+                                )
+                            },
+                            409
+                        )
+                        return
+
+                    patients = read_patients()
+
+                    target_patient = next(
+                        (
+                            item
+                            for item in patients
+                            if item.get('id') ==
+                            target_entry.get('patientId')
+                        ),
+                        None
+                    )
+
+                    if target_patient is None:
+                        self._send_json(
+                            {'error': 'Patient not found.'},
+                            404
+                        )
+                        return
+
+                    try:
+                        new_laboratory_result = save_laboratory_pdf(
+                            target_patient.get('id'),
+                            target_patient.get('name', ''),
+                            pdf_data_url,
+                            target_entry_id
+                        )
+                    except ValueError as error:
+                        self._send_json(
+                            {'error': str(error)},
+                            400
+                        )
+                        return
+                    except OSError:
+                        self._send_json(
+                            {
+                                'error': (
+                                    'The laboratory PDF '
+                                    'could not be saved.'
+                                )
+                            },
+                            500
+                        )
+                        return
+
+                    target_patient.setdefault(
+                        'laboratoryResults',
+                        []
+                    ).append(new_laboratory_result)
+
+                    write_patients(patients)
+
+                    target_entry.setdefault(
+                        'laboratoryResults',
+                        []
+                    ).append(
+                        {
+                            'id': new_laboratory_result['id'],
+                            'title': new_laboratory_result['title'],
+                            'url': new_laboratory_result['url']
+                        }
+                    )
+
+                    write_queue(queue)
+
+                    # A laboratory file added from today's queue must also
+                    # appear in Edit Schedule Details for the linked appointment.
+                    appointment_id = str(target_entry.get('appointmentId') or '').strip()
+                    if appointment_id:
+                        schedules = read_schedules()
+                        linked_appointment = next(
+                            (item for item in schedules if str(item.get('id', '')) == appointment_id),
+                            None
+                        )
+                        if (
+                            linked_appointment
+                            and linked_appointment.get('appointmentDate') == datetime.date.today().isoformat()
+                        ):
+                            linked_appointment.setdefault('laboratoryResults', []).append(
+                                {
+                                    'id': new_laboratory_result['id'],
+                                    'title': new_laboratory_result['title'],
+                                    'url': new_laboratory_result['url']
+                                }
+                            )
+                            linked_appointment['updatedAt'] = datetime.datetime.now().isoformat()
+                            write_schedules(schedules)
+
+                self._send_json(
+                    {
+                        'success': True,
+                        'entry': target_entry,
+                        'patient': target_patient,
+                        'laboratoryResult': new_laboratory_result
+                    }
+                )
+                return
+
+            self.send_response(404)
+            self.end_headers()
+
+    def do_PATCH(self):
+        request_path = urllib.parse.urlparse(
+            self.path
+        ).path
+
+        reading_match = re.match(r'^/api/laboratory-readings/([A-Za-z0-9\-]+)$', request_path)
+        if reading_match:
+            if is_host_request(self):
+                self._send_json({'error': 'Doctor findings can only be entered from a LAN workstation.'}, 403); return
+            length = int(self.headers.get('Content-Length', 0))
+            try:
+                updates = json.loads(self.rfile.read(length) or b'{}')
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400); return
+            with DATA_LOCK:
+                records = read_lab_readings()
+                record = next((item for item in records if item.get('readingId') == reading_match.group(1)), None)
+                if record is None:
+                    self._send_json({'error': 'Laboratory reading not found.'}, 404); return
+                findings = str(updates.get('doctorFindings', '')).strip()
+                record['doctorFindings'] = findings
+                record['status'] = 'reviewed' if findings else 'pending'
+                record['reviewedAt'] = datetime.datetime.now().isoformat() if findings else None
+                write_lab_readings(records)
+            self._send_json({'success': True, 'record': record}); return
+
+        schedule_match = re.match(
+            r'^/api/schedules/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if schedule_match:
+            appointment_id = schedule_match.group(1)
+            length = int(self.headers.get('Content-Length', 0))
+            try:
+                updates = json.loads(self.rfile.read(length) or b'{}')
+            except json.JSONDecodeError:
+                self._send_json({'error': 'Invalid JSON'}, 400); return
+
+            with DATA_LOCK:
+                schedules = read_schedules()
+                queue = read_queue()
+                appointment = next((item for item in schedules if item.get('id') == appointment_id), None)
+                if appointment is None:
+                    self._send_json({'error': 'Appointment not found.'}, 404); return
+
+                requested_status = str(updates.get('status', '')).strip().lower()
+                if requested_status == 'cancelled':
+                    try:
+                        appointment_day = datetime.date.fromisoformat(str(appointment.get('appointmentDate', '')))
+                    except ValueError:
+                        appointment_day = datetime.date.min
+                    if appointment_day < datetime.date.today():
+                        self._send_json({'error': 'Past appointments are read-only and cannot be cancelled.'}, 409); return
+                    if appointment.get('status') == 'completed':
+                        self._send_json({'error': 'Completed consultations require a separate correction process.'}, 409); return
+                    linked = next((item for item in queue if item.get('id') == appointment.get('queueEntryId') or item.get('appointmentId') == appointment_id), None)
+                    if linked and linked.get('status') in ('completed', 'done'):
+                        self._send_json({'error': 'Completed consultations require a separate correction process.'}, 409); return
+                    appointment['status'] = 'cancelled'
+                    appointment['cancelledAt'] = datetime.datetime.now().isoformat()
+                    appointment['updatedAt'] = appointment['cancelledAt']
+                    if linked and linked.get('status') in ('waiting', 'in-progress', 'queued'):
+                        linked['status'] = 'cancelled'
+                        linked['cancelledAt'] = appointment['cancelledAt']
+                        write_queue(queue)
+                    write_schedules(schedules)
+                    self._send_json({'success': True, 'appointment': appointment}); return
+
+                chief_complaint = str(updates.get('chiefComplaint', appointment.get('chiefComplaint', ''))).strip()
+                appointment_date = str(updates.get('appointmentDate', appointment.get('appointmentDate', ''))).strip()
+                if not chief_complaint:
+                    self._send_json({'error': 'Chief Complaint is required.'}, 400); return
+                try:
+                    parsed_date = datetime.date.fromisoformat(appointment_date)
+                except ValueError:
+                    self._send_json({'error': 'Appointment date must use YYYY-MM-DD.'}, 400); return
+                if parsed_date < datetime.date.today():
+                    self._send_json({'error': 'Past appointment dates are not allowed.'}, 400); return
+                duplicate = next(
+                    (
+                        item
+                        for item in schedules
+                        if item.get('id') != appointment_id
+                        and item.get('patientId') == appointment.get('patientId')
+                        and item.get('appointmentDate') == appointment_date
+                        and str(item.get('status', 'scheduled')).strip().lower()
+                        != 'cancelled'
+                    ),
+                    None
+                )
+                if duplicate:
+                    self._send_json({'error': 'This patient already has an appointment on that date.', 'code': 'duplicate_same_date'}, 409); return
+                blood_pressure = str(updates.get('bloodPressure', '')).strip()
+                if blood_pressure and not re.fullmatch(r'\d{2,3}\s*/\s*\d{2,3}', blood_pressure):
+                    self._send_json({'error': 'Blood Pressure must be in the format 120/80.'}, 400); return
+
+                linked = next((item for item in queue if item.get('id') == appointment.get('queueEntryId') or item.get('appointmentId') == appointment_id), None)
+                if linked and linked.get('status') in ('completed', 'done'):
+                    self._send_json({'error': 'Completed consultations require a separate correction process.'}, 409); return
+
+                appointment.update({'appointmentDate': appointment_date, 'chiefComplaint': chief_complaint, 'weight': str(updates.get('weight', '')).strip(), 'bloodPressure': blood_pressure, 'pulseRate': str(updates.get('pulseRate', '')).strip(), 'temperature': str(updates.get('temperature', '')).strip(), 'updatedAt': datetime.datetime.now().isoformat()})
+                appointment['vitals'] = {key: appointment[key] for key in ('weight','bloodPressure','pulseRate','temperature')}
+                if linked and appointment.get('status') == 'queued':
+                    for key in ('chiefComplaint','weight','bloodPressure','pulseRate','temperature'):
+                        linked[key] = appointment[key]
+                    linked['vitals'] = dict(appointment['vitals'])
+                    linked['laboratoryResults'] = [dict(item) for item in (appointment.get('laboratoryResults') or [])]
+                    linked['updatedAt'] = appointment['updatedAt']
+                    write_queue(queue)
+                write_schedules(schedules)
+
+            updated_record = next((item for item in schedule_api_records() if item.get('id') == appointment_id), appointment)
+            self._send_json({'success': True, 'appointment': updated_record}); return
+
+        match = re.match(
+            r'^/api/queue/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if not match:
+            self._send_json(
+                {'error': 'Endpoint not found.'},
+                404
+            )
+            return
+
+        entry_id = match.group(1)
+
+        length = int(
+            self.headers.get(
+                'Content-Length',
+                0
+            )
+        )
+
+        body = self.rfile.read(length)
+
+        try:
+            updates = json.loads(body)
+        except json.JSONDecodeError:
+            self._send_json(
+                {'error': 'Invalid JSON'},
+                400
+            )
+            return
+
+        with DATA_LOCK:
+            queue = read_queue()
+
+            if updates.get('action') == 'reorder':
+                direction = updates.get(
+                    'direction'
+                )
+
+                if direction not in (
+                    'up',
+                    'down'
+                ):
+                    self._send_json(
+                        {
+                            'error': (
+                                'Invalid reorder direction.'
+                            )
+                        },
+                        400
+                    )
+                    return
+
+                waiting = sorted(
+                    [
+                        entry
+                        for entry in queue
+                        if entry.get('status') ==
+                        'waiting'
+                    ],
+                    key=lambda entry: (
+                        entry.get('sortOrder')
+                        if isinstance(entry.get('sortOrder'), (int, float))
+                        else 10**9,
+                        entry.get('queuedAt', '')
+                    )
+                )
+
+                # Normalize the active waiting order before swapping. This
+                # repairs older entries with missing or duplicate sortOrder
+                # values and makes the up/down controls deterministic.
+                for position, waiting_entry in enumerate(waiting):
+                    waiting_entry['sortOrder'] = position
+
+                index = next(
+                    (
+                        position
+                        for position, entry
+                        in enumerate(waiting)
+                        if entry.get('id') ==
+                        entry_id
+                    ),
+                    None
+                )
+
+                if index is None:
+                    self._send_json(
+                        {
+                            'error': (
+                                'Entry not found in '
+                                'the waiting list.'
+                            )
+                        },
+                        404
+                    )
+                    return
+
+                swap_index = (
+                    index - 1
+                    if direction == 'up'
+                    else index + 1
+                )
+
+                if (
+                    swap_index < 0
+                    or swap_index >= len(waiting)
+                ):
+                    self._send_json(
+                        {'success': True}
+                    )
+                    return
+
+                (
+                    waiting[index]['sortOrder'],
+                    waiting[swap_index]['sortOrder']
+                ) = (
+                    waiting[swap_index][
+                        'sortOrder'
+                    ],
+                    waiting[index][
+                        'sortOrder'
+                    ]
+                )
+
+                write_queue(queue)
+
+                self._send_json(
+                    {'success': True}
+                )
+                return
+
+            if updates.get('action') == 'updateDetails':
+
+                target_entry = next(
+                    (
+                        entry
+                        for entry in queue
+                        if entry.get('id') == entry_id
+                    ),
+                    None
+                )
+
+                if target_entry is None:
+                    self._send_json(
+                        {'error': 'Queue entry not found.'},
+                        404
+                    )
+                    return
+
+                if target_entry.get('status') != 'waiting':
+                    self._send_json(
+                        {
+                            'error': (
+                                'Only an active (waiting) queue '
+                                'entry can be edited.'
+                            )
+                        },
+                        409
+                    )
+                    return
+
+                new_chief_complaint = str(
+                    updates.get('chiefComplaint', '')
+                ).strip()
+
+                if not new_chief_complaint:
+                    self._send_json(
+                        {'error': 'Chief Complaint is required.'},
+                        400
+                    )
+                    return
+
+                incoming_vitals = (
+                    updates.get('vitals') or {}
+                )
+
+                def clean_vital_value(value):
+                    return str(value or '').strip()
+
+                target_entry['chiefComplaint'] = (
+                    new_chief_complaint
+                )
+
+                target_entry['vitals'] = {
+                    'weight': clean_vital_value(
+                        incoming_vitals.get('weight')
+                    ),
+                    'bloodPressure': clean_vital_value(
+                        incoming_vitals.get('bloodPressure')
+                    ),
+                    'pulseRate': clean_vital_value(
+                        incoming_vitals.get('pulseRate')
+                    ),
+                    'temperature': clean_vital_value(
+                        incoming_vitals.get('temperature')
+                    )
+                }
+
+                write_queue(queue)
+
+                # Keep today's linked schedule record synchronized with edits
+                # made from queue.html or the Dashboard queue panel.
+                today_key = datetime.date.today().isoformat()
+                appointment_id = str(target_entry.get('appointmentId') or '').strip()
+                if appointment_id:
+                    schedules = read_schedules()
+                    linked_appointment = next(
+                        (item for item in schedules if str(item.get('id', '')) == appointment_id),
+                        None
+                    )
+                    if (
+                        linked_appointment
+                        and linked_appointment.get('appointmentDate') == today_key
+                    ):
+                        linked_appointment['chiefComplaint'] = new_chief_complaint
+                        linked_appointment['vitals'] = dict(target_entry['vitals'])
+                        for vital_key, vital_value in target_entry['vitals'].items():
+                            linked_appointment[vital_key] = vital_value
+                        linked_appointment['updatedAt'] = datetime.datetime.now().isoformat()
+                        write_schedules(schedules)
+
+                self._send_json(
+                    {
+                        'success': True,
+                        'entry': target_entry
+                    }
+                )
+                return
+
+            requested_status = updates.get(
+                'status'
+            )
+
+            if requested_status not in (
+                'waiting',
+                'in_consultation',
+                'completed',
+                'noshow'
+            ):
+                self._send_json(
+                    {
+                        'error': (
+                            'Invalid queue status.'
+                        )
+                    },
+                    400
+                )
+                return
+
+            selected_entry = next(
+                (
+                    entry
+                    for entry in queue
+                    if entry.get('id') ==
+                    entry_id
+                ),
+                None
+            )
+
+            if selected_entry is None:
+                self._send_json(
+                    {'error': 'Queue entry not found.'},
+                    404
+                )
+                return
+
+            previous_status = selected_entry.get(
+                'status'
+            )
+
+            if requested_status == 'in_consultation':
+                active_entries = sorted(
+                    [
+                        entry for entry in queue
+                        if entry.get('status') in ('waiting', 'in_consultation')
+                    ],
+                    key=lambda entry: (
+                        entry.get('sortOrder')
+                        if isinstance(entry.get('sortOrder'), (int, float))
+                        else 10**9,
+                        entry.get('queuedAt', '')
+                    )
+                )
+                active_consultation = next(
+                    (entry for entry in active_entries if entry.get('status') == 'in_consultation'),
+                    None
+                )
+                if active_consultation and active_consultation.get('id') != entry_id:
+                    self._send_json({'error': 'Another patient is already in consultation.'}, 409)
+                    return
+                if not active_entries or active_entries[0].get('id') != entry_id:
+                    self._send_json({'error': 'Only the first patient in the queue can start consultation.'}, 409)
+                    return
+                if previous_status not in ('waiting', 'in_consultation'):
+                    self._send_json({'error': 'This patient is no longer active in the queue.'}, 409)
+                    return
+
+            if requested_status == 'waiting' and previous_status != 'in_consultation':
+                self._send_json({'error': 'Only an active consultation can be cancelled.'}, 409)
+                return
+
+            if requested_status == 'completed' and previous_status != 'in_consultation':
+                self._send_json({'error': 'The patient must be in consultation before completion.'}, 409)
+                return
+
+            if requested_status == 'completed':
+                selected_entry['symptoms'] = str(updates.get('symptoms', selected_entry.get('chiefComplaint', ''))).strip()
+                selected_entry['historyPresentIllness'] = str(updates.get('historyPresentIllness', '')).strip()
+                selected_entry['diagnosis'] = str(updates.get('diagnosis', '')).strip()
+                prescription = updates.get('prescription', [])
+                selected_entry['prescription'] = prescription if isinstance(prescription, list) else []
+                selected_entry['additionalNotes'] = str(updates.get('additionalNotes', '')).strip()
+                selected_entry['followUpDate'] = str(updates.get('followUpDate', '')).strip()
+                selected_entry['followUpTime'] = str(updates.get('followUpTime', '')).strip()
+
+            selected_entry['status'] = (
+                requested_status
+            )
+
+            selected_entry['actionAt'] = (
+                datetime.datetime.now().isoformat()
+            )
+
+            # ----------------------------------------------------
+            # Feature: No Show laboratory cleanup.
+            #
+            # A lab uploaded while the patient was still waiting
+            # was never part of a real consultation if that visit
+            # ends in No Show — delete the file from disk and
+            # remove it from the patient's record entirely.
+            #
+            # Only runs on the transition INTO 'noshow', so
+            # re-sending the same status twice does nothing extra.
+            # ----------------------------------------------------
+            if (
+                requested_status == 'noshow'
+                and previous_status != 'noshow'
+            ):
+                pending_lab_ids = [
+                    item.get('id')
+                    for item in (
+                        selected_entry.get(
+                            'laboratoryResults'
+                        ) or []
+                    )
+                    if item.get('id')
+                ]
+
+                # Backward compatibility with the older
+                # singular field, in case it's still present
+                # on an entry created before this update.
+                legacy_pending_lab = selected_entry.get(
+                    'laboratoryResult'
+                )
+
+                if (
+                    isinstance(legacy_pending_lab, dict)
+                    and legacy_pending_lab.get('id')
+                ):
+                    pending_lab_ids.append(
+                        legacy_pending_lab['id']
+                    )
+
+                if pending_lab_ids:
+                    no_show_patient_id = (
+                        selected_entry.get('patientId')
+                    )
+
+                    patients = read_patients()
+
+                    no_show_patient = next(
+                        (
+                            item
+                            for item in patients
+                            if item.get('id') ==
+                            no_show_patient_id
+                        ),
+                        None
+                    )
+
+                    if no_show_patient:
+                        remaining_results = []
+
+                        for result in no_show_patient.get(
+                            'laboratoryResults',
+                            []
+                        ):
+                            if result.get('id') in pending_lab_ids:
+                                delete_laboratory_file(
+                                    no_show_patient_id,
+                                    result.get('fileName', '')
+                                )
+                            else:
+                                remaining_results.append(
+                                    result
+                                )
+
+                        no_show_patient['laboratoryResults'] = (
+                            remaining_results
+                        )
+
+                        write_patients(patients)
+
+                selected_entry['laboratoryResults'] = []
+                selected_entry.pop('laboratoryResult', None)
+
+            write_queue(queue)
+
+            # ----------------------------------------------------
+            # Feature: Last Check-Up date.
+            #
+            # This must ONLY update when a consultation is
+            # successfully completed (doctor clicks "Check" in
+            # queue.html, i.e. requested_status == 'completed').
+            #
+            # It must NOT update for:
+            #   - No Show ('noshow')
+            #   - Removal from the queue (handled by do_DELETE,
+            #     never reaches this code path)
+            #   - Cancellation back to Waiting
+            #   - Simply being added to the queue (that's a POST
+            #     to /api/queue, not this PATCH endpoint)
+            #
+            # The previous_status != 'completed' guard also stops
+            # a second PATCH to an already-completed entry from
+            # re-touching the date.
+            # ----------------------------------------------------
+            if (
+                requested_status == 'completed'
+                and previous_status != 'completed'
+            ):
+                checked_up_patient_id = (
+                    selected_entry.get('patientId')
+                )
+
+                if checked_up_patient_id:
+                    patients = read_patients()
+
+                    for patient in patients:
+                        if patient.get('id') == checked_up_patient_id:
+                            # Stable YYYY-MM-DD format, using the
+                            # host server's actual current date.
+                            patient['lastCheckupDate'] = (
+                                datetime.date.today().isoformat()
+                            )
+                            break
+
+                    write_patients(patients)
+
+        finish_notification = None
+
+        # Create the finished-consultation bell only when
+        # an entry actually transitions into Completed.
+        if (
+            requested_status == 'completed'
+            and previous_status != 'completed'
+        ):
+            patient_name = selected_entry.get(
+                'patientName',
+                'Patient'
+            )
+
+            finish_notification = (
+                append_notification(
+                    'consultation_finished',
+                    (
+                        'Consultation finished for ' +
+                        str(patient_name) +
+                        '.'
+                    ),
+                    {
+                        'entryId': entry_id,
+                        'patientId': (
+                            selected_entry.get(
+                                'patientId'
+                            )
+                        ),
+                        'patientName': patient_name
+                    }
+                )
+            )
+
+        self._send_json(
+            {
+                'success': True,
+                'entry': selected_entry,
+                'notification': finish_notification
+            }
+        )
+
+    def do_DELETE(self):
+        request_path = urllib.parse.urlparse(self.path).path
+
+        consultation_history_match = re.match(
+            r'^/api/consultation-history/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if consultation_history_match:
+            history_entry_id = consultation_history_match.group(1)
+
+            with DATA_LOCK:
+                queue = read_queue()
+                history_entry = next(
+                    (item for item in queue if item.get('id') == history_entry_id),
+                    None
+                )
+
+                if history_entry is None:
+                    self._send_json({'error': 'Consultation history not found.'}, 404)
+                    return
+
+                if history_entry.get('status') != 'completed':
+                    self._send_json(
+                        {'error': 'Only completed consultations can be removed from medical history.'},
+                        409
+                    )
+                    return
+
+                history_entry['historyDeleted'] = True
+                history_entry['historyDeletedAt'] = datetime.datetime.now().isoformat()
+                write_queue(queue)
+
+            self._send_json({'success': True, 'entryId': history_entry_id})
+            return
+
+        reading_match = re.match(r'^/api/laboratory-readings/([A-Za-z0-9\-]+)$', request_path)
+        if reading_match:
+            if not is_host_request(self):
+                self._send_json({'error': 'Removal is available only from the host computer.'}, 403); return
+            with DATA_LOCK:
+                records = read_lab_readings()
+                record = next((item for item in records if item.get('readingId') == reading_match.group(1)), None)
+                if record is None:
+                    self._send_json({'error': 'Laboratory reading not found.'}, 404); return
+                # Hard delete: remove the record from the JSON file entirely
+                # (not a soft 'removed' status) and delete the PDF from disk.
+                # Leaving the old file behind is what causes the next
+                # upload for the same patient/day to be renamed with a
+                # " (2)", " (3)", " (4)" suffix even though the original
+                # reading is gone.
+                delete_laboratory_reading_file(record.get('patientId', ''), record.get('displayName', ''))
+                records = [item for item in records if item.get('readingId') != reading_match.group(1)]
+                write_lab_readings(records)
+            self._send_json({'success': True, 'record': record}); return
+
+        schedule_laboratory_match = re.match(
+            r'^/api/schedules/([A-Za-z0-9\-]+)/laboratory/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if schedule_laboratory_match:
+            appointment_id = schedule_laboratory_match.group(1)
+            laboratory_result_id = schedule_laboratory_match.group(2)
+
+            with DATA_LOCK:
+                schedules = read_schedules()
+
+                appointment = next(
+                    (
+                        item
+                        for item in schedules
+                        if item.get('id') == appointment_id
+                    ),
+                    None
+                )
+
+                if appointment is None:
+                    self._send_json(
+                        {'error': 'Appointment not found.'},
+                        404
+                    )
+                    return
+
+                laboratory_results = (
+                    appointment.get('laboratoryResults')
+                    or []
+                )
+
+                appointment_laboratory = next(
+                    (
+                        result
+                        for result in laboratory_results
+                        if result.get('id') ==
+                        laboratory_result_id
+                    ),
+                    None
+                )
+
+                if appointment_laboratory is None:
+                    self._send_json(
+                        {'error': 'Laboratory result not found.'},
+                        404
+                    )
+                    return
+
+                patient_id = str(
+                    appointment.get('patientId', '')
+                )
+
+                patients = read_patients()
+
+                patient = next(
+                    (
+                        item
+                        for item in patients
+                        if str(item.get('id', '')) ==
+                        patient_id
+                    ),
+                    None
+                )
+
+                patient_laboratory = None
+
+                if patient is not None:
+                    patient_laboratory = next(
+                        (
+                            result
+                            for result in patient.get(
+                                'laboratoryResults',
+                                []
+                            )
+                            if result.get('id') ==
+                            laboratory_result_id
+                        ),
+                        None
+                    )
+
+                if patient_laboratory:
+                    delete_laboratory_file(
+                        patient_id,
+                        patient_laboratory.get(
+                            'fileName',
+                            ''
+                        )
+                    )
+
+                    patient['laboratoryResults'] = [
+                        result
+                        for result in patient.get(
+                            'laboratoryResults',
+                            []
+                        )
+                        if result.get('id') !=
+                        laboratory_result_id
+                    ]
+
+                    write_patients(patients)
+
+                appointment['laboratoryResults'] = [
+                    result
+                    for result in laboratory_results
+                    if result.get('id') !=
+                    laboratory_result_id
+                ]
+
+                appointment['updatedAt'] = (
+                    datetime.datetime.now().isoformat()
+                )
+
+                queue = read_queue()
+                linked = next((item for item in queue if item.get('id') == appointment.get('queueEntryId') or item.get('appointmentId') == appointment_id), None)
+                if linked and linked.get('status') not in ('completed', 'done'):
+                    linked['laboratoryResults'] = [dict(item) for item in appointment.get('laboratoryResults', [])]
+                    write_queue(queue)
+                write_schedules(schedules)
+
+            self._send_json(
+                {
+                    'success': True,
+                    'appointment': appointment
+                }
+            )
+            return
+
+        laboratory_match = re.match(
+            r'^/api/patients/([A-Za-z0-9\-]+)/laboratory-results/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if laboratory_match:
+            patient_id = laboratory_match.group(1)
+            laboratory_result_id = laboratory_match.group(2)
+
+            with DATA_LOCK:
+                patients = read_patients()
+
+                patient = next(
+                    (
+                        item
+                        for item in patients
+                        if item.get('id') == patient_id
+                    ),
+                    None
+                )
+
+                if patient is None:
+                    self._send_json(
+                        {'error': 'Patient not found.'},
+                        404
+                    )
+                    return
+
+                laboratory_results = patient.get(
+                    'laboratoryResults',
+                    []
+                )
+
+                laboratory_result = next(
+                    (
+                        result
+                        for result in laboratory_results
+                        if result.get('id') == laboratory_result_id
+                    ),
+                    None
+                )
+
+                if laboratory_result is None:
+                    self._send_json(
+                        {'error': 'Laboratory result not found.'},
+                        404
+                    )
+                    return
+
+                patient_lab_directory = os.path.realpath(
+                    os.path.join(
+                        LAB_RESULTS_DIR,
+                        sanitize_filename_part(patient_id)
+                    )
+                )
+
+                delete_laboratory_file(
+                    patient_id,
+                    laboratory_result.get('fileName', '')
+                )
+
+                patient['laboratoryResults'] = [
+                    result
+                    for result in laboratory_results
+                    if result.get('id') != laboratory_result_id
+                ]
+
+                write_patients(patients)
+
+                queue = read_queue()
+                queue_changed = False
+
+                for entry in queue:
+                    # Backward compatibility: some older entries
+                    # may still carry the singular field.
+                    legacy_queue_laboratory = entry.get(
+                        'laboratoryResult'
+                    )
+
+                    if (
+                        isinstance(legacy_queue_laboratory, dict)
+                        and legacy_queue_laboratory.get('id')
+                        == laboratory_result_id
+                    ):
+                        entry.pop(
+                            'laboratoryResult',
+                            None
+                        )
+
+                        queue_changed = True
+
+                    queue_laboratories = entry.get(
+                        'laboratoryResults'
+                    )
+
+                    if isinstance(queue_laboratories, list):
+                        filtered_laboratories = [
+                            item
+                            for item in queue_laboratories
+                            if item.get('id') !=
+                            laboratory_result_id
+                        ]
+
+                        if (
+                            len(filtered_laboratories)
+                            != len(queue_laboratories)
+                        ):
+                            entry['laboratoryResults'] = (
+                                filtered_laboratories
+                            )
+
+                            queue_changed = True
+
+                if queue_changed:
+                    write_queue(queue)
+
+                # Keep scheduled appointments synchronized with the
+                # patient's Laboratory Results. Only the laboratory
+                # result that was deleted is removed; every other
+                # attached laboratory file remains unchanged.
+                schedules = read_schedules()
+                schedules_changed = False
+
+                for appointment in schedules:
+                    # Backward compatibility for older appointment
+                    # records that stored one laboratory file only.
+                    legacy_schedule_laboratory = appointment.get(
+                        'laboratoryResult'
+                    )
+
+                    if (
+                        isinstance(legacy_schedule_laboratory, dict)
+                        and legacy_schedule_laboratory.get('id')
+                        == laboratory_result_id
+                    ):
+                        appointment.pop(
+                            'laboratoryResult',
+                            None
+                        )
+                        appointment['updatedAt'] = (
+                            datetime.datetime.now().isoformat()
+                        )
+                        schedules_changed = True
+
+                    schedule_laboratories = appointment.get(
+                        'laboratoryResults'
+                    )
+
+                    if isinstance(schedule_laboratories, list):
+                        filtered_schedule_laboratories = [
+                            item
+                            for item in schedule_laboratories
+                            if item.get('id') !=
+                            laboratory_result_id
+                        ]
+
+                        if (
+                            len(filtered_schedule_laboratories)
+                            != len(schedule_laboratories)
+                        ):
+                            appointment['laboratoryResults'] = (
+                                filtered_schedule_laboratories
+                            )
+                            appointment['updatedAt'] = (
+                                datetime.datetime.now().isoformat()
+                            )
+                            schedules_changed = True
+
+                if schedules_changed:
+                    write_schedules(schedules)
+
+                try:
+                    if (
+                        os.path.isdir(patient_lab_directory)
+                        and not os.listdir(patient_lab_directory)
+                    ):
+                        os.rmdir(patient_lab_directory)
+                except OSError:
+                    pass
+
+            self._send_json(
+                {
+                    'success': True,
+                    'patient': patient,
+                    'deletedLaboratoryResultId':
+                        laboratory_result_id
+                }
+            )
+
+            return
+
+        patient_match = re.match(
+            r'^/api/patients/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if patient_match:
+            patient_id = patient_match.group(1)
+
+            with DATA_LOCK:
+                # Remove the patient profile.
+                patients = read_patients()
+                patients = [
+                    patient
+                    for patient in patients
+                    if str(patient.get('id')) != patient_id
+                ]
+                write_patients(patients)
+
+                # Remove the patient from the active queue.
+                queue = read_queue()
+                queue = [
+                    entry
+                    for entry in queue
+                    if str(entry.get('patientId')) != patient_id
+                ]
+                write_queue(queue)
+
+                # Remove every scheduled appointment connected to the patient.
+                # The Schedule page polls /api/schedules and also listens for a
+                # cross-tab refresh event, so deleted appointments disappear
+                # immediately without manually refreshing the page.
+                schedules = read_schedules()
+                remaining_schedules = [
+                    appointment
+                    for appointment in schedules
+                    if str(appointment.get('patientId')) != patient_id
+                ]
+                removed_schedule_count = (
+                    len(schedules) - len(remaining_schedules)
+                )
+                write_schedules(remaining_schedules)
+
+                # Remove every Lab Reading record connected to this patient.
+                laboratory_readings = read_lab_readings()
+                remaining_readings = [
+                    record
+                    for record in laboratory_readings
+                    if str(record.get('patientId')) != patient_id
+                ]
+                removed_reading_count = (
+                    len(laboratory_readings) - len(remaining_readings)
+                )
+                write_lab_readings(remaining_readings)
+
+                # Remove normal laboratory-result files.
+                patient_lab_directory = os.path.join(
+                    LAB_RESULTS_DIR,
+                    sanitize_filename_part(patient_id)
+                )
+                shutil.rmtree(
+                    patient_lab_directory,
+                    ignore_errors=True
+                )
+
+                # Remove all PDF files uploaded as Lab Readings.
+                patient_reading_directory = os.path.join(
+                    LAB_READING_DIR,
+                    sanitize_filename_part(patient_id)
+                )
+                shutil.rmtree(
+                    patient_reading_directory,
+                    ignore_errors=True
+                )
+
+            self._send_json({
+                'success': True,
+                'removedLaboratoryReadings': removed_reading_count,
+                'removedSchedules': removed_schedule_count
+            })
+
+        elif request_path == '/api/queue':
+            write_queue([])
+            self._send_json({'success': True})
+
+        else:
+            self.send_response(404)
+            self.end_headers()
+    
+    def do_PUT(self):
+        request_path = urllib.parse.urlparse(
+            self.path
+        ).path
+
+        match = re.match(
+            r'^/api/patients/([A-Za-z0-9\-]+)$',
+            request_path
+        )
+
+        if not match:
+            self._send_json(
+                {'error': 'Endpoint not found.'},
+                404
+            )
+            return
+
+        patient_id = match.group(1)
+
+        length = int(
+            self.headers.get(
+                'Content-Length',
+                0
+            )
+        )
+
+        body = self.rfile.read(length)
+
+        try:
+            updated_data = json.loads(body)
+        except json.JSONDecodeError:
+            self._send_json(
+                {'error': 'Invalid JSON'},
+                400
+            )
+            return
+
+        updated_name = normalize_patient_name(
+            updated_data.get('name')
+        )
+
+        if not updated_name:
+            self._send_json(
+                {
+                    'error': (
+                        'The patient full name '
+                        'is required.'
+                    )
+                },
+                400
+            )
+            return
+
+        with DATA_LOCK:
+            patients = read_patients()
+
+            duplicate_name_exists = any(
+                patient.get('id') != patient_id
+                and normalize_patient_name(
+                    patient.get('name')
+                ) == updated_name
+                for patient in patients
+            )
+
+            if duplicate_name_exists:
+                self._send_json(
+                    {
+                        'error': (
+                            'Another patient already uses '
+                            'this full name.'
+                        ),
+                        'code': 'duplicate_patient_name'
+                    },
+                    409
+                )
+                return
+
+            patient_index = next(
+                (
+                    index
+                    for index, patient
+                    in enumerate(patients)
+                    if patient.get('id') == patient_id
+                ),
+                None
+            )
+
+            if patient_index is None:
+                self._send_json(
+                    {'error': 'Patient not found.'},
+                    404
+                )
+                return
+
+            existing_patient = patients[
+                patient_index
+            ]
+
+            merged_patient = dict(
+                existing_patient
+            )
+
+            merged_patient.update(
+                updated_data
+            )
+
+            # The ID from the URL remains authoritative.
+            merged_patient['id'] = patient_id
+
+            patients[patient_index] = (
+                merged_patient
+            )
+
+            write_patients(patients)
+
+            # Propagate name and photo changes into
+            # all existing queue entries.
+            queue = read_queue()
+            queue_changed = False
+
+            for entry in queue:
+                if (
+                    entry.get('patientId') ==
+                    patient_id
+                ):
+                    entry['patientName'] = (
+                        merged_patient.get(
+                            'name',
+                            entry.get('patientName')
+                        )
+                    )
+
+                    entry['patientPhoto'] = (
+                        merged_patient.get(
+                            'photo',
+                            entry.get('patientPhoto')
+                        )
+                    )
+
+                    queue_changed = True
+
+            if queue_changed:
+                write_queue(queue)
+
+        self._send_json(
+            {
+                'success': True,
+                'patient': merged_patient
+            }
+        )
+
+
+def migrate_laboratory_visit_ids():
+    """
+    One-time migration: tags every existing laboratory record on
+    every patient with the queue-entry visitId it belongs to,
+    where that can be confidently determined from queue.json.
+    Records that can't be matched (e.g. their queue entry was
+    already gone before this update) are left with visitId: None
+    rather than guessed at or deleted.
+
+    Backs up patients.json before writing anything, and only
+    runs once (guarded by a marker file).
+    """
+    ensure_data_file()
+    ensure_queue_file()
+
+    marker_path = os.path.join(
+        DATA_DIR,
+        '.lab_visit_migration_done'
+    )
+
+    if os.path.exists(marker_path):
+        return
+
+    with DATA_LOCK:
+        patients = read_patients()
+        queue = read_queue()
+
+        lab_id_to_visit_id = {}
+        queue_changed = False
+
+        for entry in queue:
+            entry_id = entry.get('id')
+
+            legacy_lab = entry.get('laboratoryResult')
+
+            if (
+                isinstance(legacy_lab, dict)
+                and legacy_lab.get('id')
+            ):
+                lab_id_to_visit_id[
+                    legacy_lab['id']
+                ] = entry_id
+
+                existing_array = (
+                    entry.get('laboratoryResults') or []
+                )
+
+                if not any(
+                    item.get('id') == legacy_lab.get('id')
+                    for item in existing_array
+                ):
+                    existing_array = existing_array + [
+                        {
+                            'id': legacy_lab.get('id'),
+                            'title': legacy_lab.get('title'),
+                            'url': legacy_lab.get('url')
+                        }
+                    ]
+
+                entry['laboratoryResults'] = existing_array
+                entry.pop('laboratoryResult', None)
+                queue_changed = True
+
+            for lab_item in entry.get(
+                'laboratoryResults'
+            ) or []:
+                if lab_item.get('id'):
+                    lab_id_to_visit_id[
+                        lab_item['id']
+                    ] = entry_id
+
+        needs_backup = False
+
+        for patient in patients:
+            for lab_record in patient.get(
+                'laboratoryResults',
+                []
+            ):
+                if 'visitId' not in lab_record:
+                    needs_backup = True
+                    break
+            if needs_backup:
+                break
+
+        if needs_backup:
+            backup_path = os.path.join(
+                DATA_DIR,
+                'patients.backup-' +
+                datetime.datetime.now().strftime(
+                    '%Y%m%d%H%M%S'
+                ) +
+                '.json'
+            )
+
+            with open(
+                backup_path,
+                'w',
+                encoding='utf-8'
+            ) as backup_file:
+                json.dump(
+                    patients,
+                    backup_file,
+                    indent=2
+                )
+
+            for patient in patients:
+                for lab_record in patient.get(
+                    'laboratoryResults',
+                    []
+                ):
+                    if 'visitId' not in lab_record:
+                        lab_record['visitId'] = (
+                            lab_id_to_visit_id.get(
+                                lab_record.get('id')
+                            )
+                        )
+
+            write_patients(patients)
+
+        if queue_changed:
+            write_queue(queue)
+
+        with open(
+            marker_path,
+            'w',
+            encoding='utf-8'
+        ) as marker_file:
+            marker_file.write(
+                datetime.datetime.now().isoformat()
+            )
+
+
+if __name__ == '__main__':
+    ensure_data_file()
+    ensure_queue_file()
+    ensure_schedules_file()
+    ensure_notifications_file()
+    ensure_lab_results_dir()
+    ensure_archived_data_file()
+    archive_old_patients()
+    migrate_laboratory_visit_ids()
+    transfer_due_appointments_to_queue()
+    delete_expired_unread_laboratory_readings()
+    threading.Thread(target=due_appointment_worker, daemon=True, name='schedule-transfer').start()
+    threading.Thread(
+        target=unread_laboratory_cleanup_worker,
+        daemon=True,
+        name='unread-laboratory-cleanup'
+    ).start()
+
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+
+    handler = functools.partial(
+        Handler,
+        directory=BASE_DIR
+    )
+
+    with socketserver.ThreadingTCPServer(
+        ("0.0.0.0", PORT),
+        handler
+    ) as httpd:
+        print(f"Accucheck server running — open http://localhost:{PORT} in your browser")
+        print("Other devices on the same LAN can reach it via this computer's local IP address.")
+        httpd.serve_forever()

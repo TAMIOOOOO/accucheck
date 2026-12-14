@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <script>
+        /* iOS zooms in when a text field under 16px is tapped and stays zoomed.
+           maximum-scale stops that on iOS only (iOS still allows pinch zoom). */
+        (function () {
+            var ua = navigator.userAgent || '';
+            var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (!isIOS) return;
+            var meta = document.querySelector('meta[name="viewport"]');
+            if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0');
+        })();
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Accucheck Diagnostic Clinic</title>
+
+    <link rel="icon" type="image/png" href="images/logo-small.png">
+
+    <link rel="stylesheet" href="css/style.css?v=5">
+
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="brand-panel">
+
+             <iframe
+                class="brand-map"
+                src="https://maps.google.com/maps?q=14.3865427,120.8829404&z=17&output=embed"
+                title="Accucheck Diagnostic Clinic Location"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+            <div class="map-interact-layer" id="mapInteractLayer"></div>
+
+            <div class="brand-map__overlay"></div>
+            <div class="brand-map__blend"></div>
+
+            <div class="brand-content">
+
+                <div class="brand-mark">
+                    <span class="brand-mark__dot"></span>
+                    <span class="brand-mark__text">ACCUCHECK</span>
+                </div>
+
+                <h1 class="brand-title">Accucheck<br>Diagnostic Clinic</h1>
+                <p class="brand-subtitle">By Dr.Angelita Soberano, Internal Medicine</p>
+
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-card">
+
+                <h2 class="form-title">Sign in</h2>
+                <p class="form-subtitle">Enter your credentials to access your dashboard.</p>
+
+                <form class="login-form" id="loginForm" novalidate>
+
+                    <div class="field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <p class="form-error" id="formError" hidden>Please fill in both fields.</p>
+
+                    <button type="submit" class="btn-primary">Sign in</button>
+
+                </form>
+
+                <p class="form-footer">Having trouble logging in? Contact the clinic administrator.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/script.js?v=23"></script>
+
+</body>
+</html> 

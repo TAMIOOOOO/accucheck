@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Accucheck Diagnostic Clinic</title>
+
+    <link rel="icon" type="image/png" href="images/logo-small.png">
+
+    <link rel="stylesheet" href="css/style.css?v=21">
+    <link rel="stylesheet" href="css/dashboard.css?v=21">
+    <link rel="stylesheet" href="css/schedule.css?v=48">
+
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <button
+                class="sidebar-close-toggle"
+                id="sidebarCloseToggle"
+                type="button"
+                aria-label="Close menu"
+                aria-controls="sidebar"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+
+            <div class="sidebar-brand">
+                <img src="images/logo-small.png" alt="Accucheck logo" class="sidebar-logo">
+                <span class="sidebar-brand__text">ACCUCHECK</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <img src="images/dashboardico.png" alt="" class="nav-icon">
+                    <span>Dashboard</span>
+                </a>
+                <a href="patients.html" class="nav-link">
+                    <img src="images/patientico.png" alt="" class="nav-icon">
+                    <span>Patients</span>
+                </a>
+                <a href="queue.html" class="nav-link">
+                    <img src="images/listico.png" alt="" class="nav-icon">
+                    <span>Queue</span>
+                </a>
+                <a href="schedule.html" class="nav-link active">
+                    <img src="images/scheduleico.png" alt="" class="nav-icon">
+                    <span>Schedule</span>
+                </a>
+            </nav>
+
+            <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+
+                <div class="topbar-heading">
+                    <h1 class="topbar-title">Schedule</h1>
+                </div>
+
+                <div class="topbar-user">Dr. Angelita Soberano</div>
+            </header>
+
+            <main class="content schedule-content">
+
+                <section class="schedule-page-header">
+
+                    <button type="button" class="schedule-mobile-list-btn" id="openScheduleDrawerBtn">
+                        View Scheduled Patients
+                    </button>
+
+                </section>
+
+                <div class="schedule-layout">
+
+                    <section class="calendar-card">
+
+                        <header class="calendar-toolbar">
+
+                            <div class="calendar-toolbar__title">
+                                <h2 id="calendarMonthTitle">Month Year</h2>
+                                <p id="calendarMonthSummary">0 scheduled appointments</p>
+                            </div>
+
+                            <div class="calendar-toolbar__actions">
+                                <button type="button" class="calendar-control calendar-control--today" id="calendarTodayBtn">Today</button>
+                                <button type="button" class="calendar-control" id="calendarPreviousBtn" aria-label="Previous month">‹</button>
+                                <button type="button" class="calendar-control" id="calendarNextBtn" aria-label="Next month">›</button>
+                            </div>
+
+                        </header>
+
+                        <div class="calendar-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+
+                        <div class="calendar-grid" id="calendarGrid" aria-live="polite"></div>
+
+                    </section>
+
+                    <div class="schedule-drawer-overlay" id="scheduleDrawerOverlay"></div>
+
+                    <aside class="scheduled-sidebar" id="scheduledSidebar">
+
+                        <header class="scheduled-sidebar__header">
+
+                            <div>
+                                <p class="scheduled-sidebar__eyebrow">Scheduled Patients</p>
+                                <h2 id="selectedScheduleDate">Select a date</h2>
+                                <p id="selectedScheduleCount">Choose an active calendar date.</p>
+                            </div>
+
+                            <button type="button" class="scheduled-sidebar__close" id="closeScheduleDrawerBtn" aria-label="Close scheduled patients">
+                                <img src="images/closeico.png" alt="Close">
+                            </button>
+
+                        </header>
+
+                        <div class="scheduled-patient-list" id="scheduledPatientList">
+
+                            <div class="scheduled-empty">
+                                <span class="scheduled-empty__icon">
+                                    <img src="images/scheduleico.png" alt="">
+                                </span>
+
+                                <strong>No date selected</strong>
+                                <p>Select today or a future day from the calendar.</p>
+                            </div>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         SCHEDULE APPOINTMENT DETAILS PANEL
+    =========================================== -->
+    <div class="appointment-overlay" id="appointmentOverlay" aria-hidden="true">
+        <section
+            class="appointment-panel appointment-panel--details"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="appointmentPanelTitle"
+        >
+            <header class="appointment-profile-header">
+                <div class="appointment-profile-main">
+                    <div class="appointment-profile-avatar" id="appointmentAvatarWrap">
+                        <img id="appointmentAvatarImage" src="" alt="Patient avatar" hidden>
+                        <span id="appointmentAvatarFallback">P</span>
+                    </div>
+
+                    <div class="appointment-profile-heading">
+                        <h2 id="appointmentPanelTitle">Patient Appointment</h2>
+                        <span class="appointment-profile-status" id="appointmentStatus">Scheduled</span>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="appointment-profile-close"
+                    id="closeAppointmentBtn"
+                    aria-label="Close appointment details"
+                >
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <div class="appointment-summary-strip">
+                <div>
+                    <span>Patient ID</span>
+                    <strong id="appointmentPatientId">Not provided</strong>
+                </div>
+                <div>
+                    <span>Appointment Date</span>
+                    <strong id="appointmentDate">Not provided</strong>
+                </div>
+                <div>
+                    <span>Created Date</span>
+                    <strong id="appointmentCreatedDate">Not provided</strong>
+                </div>
+                <div>
+                    <span>Contact Number</span>
+                    <strong id="appointmentPatientContact">Not provided</strong>
+                </div>
+            </div>
+
+            <div class="appointment-view-body">
+                <section class="queue-style-section">
+                    <h3>Patient Information</h3>
+                    <div class="appointment-mini-grid">
+                        <div>
+                            <span>Name</span>
+                            <strong id="appointmentPatientName">Not provided</strong>
+                        </div>
+                        <div>
+                            <span>Sex</span>
+                            <strong id="appointmentPatientSex">Not provided</strong>
+                        </div>
+                        <div>
+                            <span>Age</span>
+                            <strong id="appointmentPatientAge">Not provided</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="queue-style-section">
+                    <h3>Chief Complaint</h3>
+                    <p class="appointment-plain-value" id="appointmentComplaint">Not provided</p>
+                </section>
+
+                <section class="queue-style-section">
+                    <h3>Vitals</h3>
+                    <div class="appointment-vitals-grid">
+                        <div>
+                            <span>Weight</span>
+                            <strong id="appointmentWeight">Not provided</strong>
+                        </div>
+                        <div>
+                            <span>Blood Pressure</span>
+                            <strong id="appointmentBloodPressure">Not provided</strong>
+                        </div>
+                        <div>
+                            <span>Pulse Rate</span>
+                            <strong id="appointmentPulseRate">Not provided</strong>
+                        </div>
+                        <div>
+                            <span>Temperature</span>
+                            <strong id="appointmentTemperature">Not provided</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="queue-style-section queue-style-section--lab">
+                    <h3>
+                        <span class="schedule-lab-icon" aria-hidden="true"></span>
+                        Laboratory Results
+                    </h3>
+                    <div class="appointment-laboratory-list" id="appointmentLaboratory">
+                        Not provided
+                    </div>
+                </section>
+
+                <div class="appointment-actions-equal">
+                <button
+                    type="button"
+                    class="appointment-edit-wide"
+                    id="editAppointmentBtn"
+                >
+                    <img src="images/editico.png" alt="">
+                    <span>Edit Schedule Details</span>
+                </button>
+
+                <button
+                    type="button"
+                    class="appointment-cancel-wide"
+                    id="cancelAppointmentBtn"
+                >
+                    <span>Cancel Appointment</span>
+                </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         SEPARATE EDIT SCHEDULE DETAILS PANEL
+    =========================================== -->
+    <div class="appointment-overlay" id="appointmentEditOverlay" aria-hidden="true">
+        <form
+            class="appointment-panel appointment-panel--edit"
+            id="appointmentEditForm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="appointmentEditTitle"
+        >
+            <header class="appointment-edit-header">
+                <h2 id="appointmentEditTitle">Edit Schedule Details</h2>
+
+                <button
+                    type="button"
+                    class="appointment-edit-close"
+                    id="closeAppointmentEditBtn"
+                    aria-label="Close edit schedule details"
+                >
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <div class="appointment-edit-body">
+                <label class="appointment-field appointment-field--wide">
+                    <span>Appointment Date <em>*</em></span>
+                    <input type="date" id="editAppointmentDate" required>
+                </label>
+
+                <label class="appointment-field appointment-field--wide">
+                    <span>
+                        Chief Complaint
+                        <em>*</em>
+                    </span>
+                    <textarea
+                        id="editAppointmentComplaint"
+                        rows="3"
+                        placeholder="Describe the chief complaint..."
+                        required
+                    ></textarea>
+                </label>
+
+                <div class="appointment-form-grid">
+                    <label class="appointment-field">
+                        <span>Weight</span>
+                        <input
+                            type="text"
+                            id="editAppointmentWeight"
+                            placeholder="e.g. 65 kg"
+                        >
+                    </label>
+
+                    <label class="appointment-field">
+                        <span>Blood Pressure</span>
+                        <input
+                            type="text"
+                            id="editAppointmentBloodPressure"
+                            placeholder="e.g. 100/80"
+                        >
+                    </label>
+
+                    <label class="appointment-field">
+                        <span>Pulse Rate</span>
+                        <input
+                            type="text"
+                            id="editAppointmentPulseRate"
+                            placeholder="e.g. 72 bpm"
+                        >
+                    </label>
+
+                    <label class="appointment-field">
+                        <span>Temperature</span>
+                        <input
+                            type="text"
+                            id="editAppointmentTemperature"
+                            placeholder="e.g. 36.5 °C"
+                        >
+                    </label>
+                </div>
+
+                <section class="appointment-edit-lab-block">
+                    <h3>
+                        <span class="schedule-lab-icon" aria-hidden="true"></span>
+                        Laboratory Results
+                    </h3>
+
+                    <div id="appointmentEditLaboratoryList"></div>
+                    <div id="appointmentEditLaboratoryPending"></div>
+
+                    <input
+                        type="file"
+                        id="appointmentLabFileInput"
+                        accept="image/*,application/pdf"
+                        multiple
+                        hidden
+                    >
+
+                    <button
+                        type="button"
+                        class="appointment-lab-add-btn"
+                        id="appointmentLabAddBtn"
+                    >
+                        + Add Laboratory File
+                    </button>
+                </section>
+
+                <p
+                    class="appointment-edit-message"
+                    id="appointmentEditMessage"
+                    aria-live="polite"
+                ></p>
+
+                <div class="appointment-form-actions">
+                    <button
+                        type="button"
+                        class="appointment-btn appointment-btn--secondary"
+                        id="cancelAppointmentEditBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="appointment-btn appointment-btn--primary"
+                        id="saveAppointmentEditBtn"
+                    >
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ==========================================
+         DELETE SCHEDULE LABORATORY CONFIRMATION
+    =========================================== -->
+    <div class="appointment-overlay" id="scheduleLabDeleteOverlay" aria-hidden="true">
+        <section
+            class="schedule-confirm-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="scheduleLabDeleteTitle"
+        >
+            <div class="schedule-confirm-icon" aria-hidden="true">!</div>
+
+            <h2 id="scheduleLabDeleteTitle">
+                REMOVE LABORATORY RESULT
+            </h2>
+
+            <p>
+                Are you sure you want to delete this laboratory PDF from this appointment?
+            </p>
+
+            <div class="schedule-confirm-actions">
+                <button
+                    type="button"
+                    class="appointment-btn appointment-btn--secondary"
+                    id="cancelScheduleLabDeleteBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="appointment-btn schedule-delete-confirm-btn"
+                    id="confirmScheduleLabDeleteBtn"
+                >
+                    Delete
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         CANCEL APPOINTMENT CONFIRMATION
+    =========================================== -->
+    <div class="appointment-overlay" id="cancelAppointmentOverlay" aria-hidden="true">
+        <section class="schedule-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="cancelAppointmentTitle">
+            <div class="schedule-confirm-icon" aria-hidden="true">!</div>
+            <h2 id="cancelAppointmentTitle">CANCEL APPOINTMENT</h2>
+            <p>Are you sure you want to cancel this appointment?</p>
+            <div class="schedule-confirm-actions">
+                <button type="button" class="appointment-btn appointment-btn--secondary" id="keepAppointmentBtn">Keep Appointment</button>
+                <button type="button" class="appointment-btn schedule-cancel-confirm-btn" id="confirmCancelAppointmentBtn">Cancel Appointment</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         SCHEDULE LABORATORY PDF VIEWER
+    =========================================== -->
+    <div class="appointment-overlay" id="scheduleLabPdfOverlay" aria-hidden="true">
+        <section
+            class="schedule-lab-viewer-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="scheduleLabPdfTitle"
+        >
+            <header class="schedule-lab-viewer-header">
+                <div class="schedule-lab-viewer-heading">
+                    <span class="schedule-lab-viewer-icon" aria-hidden="true">
+                        <span></span>
+                    </span>
+                    <div>
+                        <h2 id="scheduleLabPdfTitle">Laboratory Result</h2>
+                        <p>PDF laboratory document</p>
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="appointment-edit-close"
+                    id="closeScheduleLabPdfBtn"
+                    aria-label="Close laboratory PDF"
+                >
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <div class="schedule-lab-viewer-body">
+                <iframe
+                    id="scheduleLabPdfFrame"
+                    src="about:blank"
+                    title="Laboratory result PDF"
+                ></iframe>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/pdf-libs.js?v=1" data-libs="jspdf"></script>
+    <script src="js/auth-guard.js?v=56"></script>
+    <script src="js/live-sync.js?v=2" data-warm-patients></script>
+    <script src="js/script.js?v=25"></script>
+    <script src="js/schedule.js?v=33"></script>
+    <script src="js/clinic-notifications.js?v=22"></script>
+
+</body>
+</html>

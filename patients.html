@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    <script>
+        /* iOS zooms in when a text field under 16px is tapped and stays zoomed.
+           maximum-scale stops that on iOS only (iOS still allows pinch zoom). */
+        (function () {
+            var ua = navigator.userAgent || '';
+            var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (!isIOS) return;
+            var meta = document.querySelector('meta[name="viewport"]');
+            if (meta) meta.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0');
+        })();
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Accucheck Diagnostic Clinic</title>
+
+    <link rel="icon" type="image/png" href="images/logo-small.png">
+
+    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="stylesheet" href="css/dashboard.css?v=20">
+    <link rel="stylesheet" href="css/patients.css?v=78">
+
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <button
+                class="sidebar-close-toggle"
+                id="sidebarCloseToggle"
+                type="button"
+                aria-label="Close menu"
+                aria-controls="sidebar"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+
+            <div class="sidebar-brand">
+                <img src="images/logo-small.png" alt="Accucheck logo" class="sidebar-logo">
+                <span class="sidebar-brand__text">ACCUCHECK</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-link">
+                    <img src="images/dashboardico.png" alt="" class="nav-icon">
+                    <span>Dashboard</span>
+                </a>
+                <a href="patients.html" class="nav-link active">
+                    <img src="images/patientico.png" alt="" class="nav-icon">
+                    <span>Patients</span>
+                </a>
+                <a href="queue.html" class="nav-link">
+                    <img src="images/listico.png" alt="" class="nav-icon">
+                    <span>Queue</span>
+                </a>
+                <a href="schedule.html" class="nav-link">
+                    <img src="images/scheduleico.png" alt="" class="nav-icon">
+                    <span>Schedule</span>
+                </a>
+            </nav>
+
+            <button class="btn-logout" id="logoutBtn" type="button">Log out</button>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">☰</button>
+
+                <div class="topbar-heading">
+                    <h1 class="topbar-title">Patients</h1>
+                </div>
+
+                <div class="topbar-user">Dr. Angelita Soberano</div>
+            </header>
+
+            <main class="content">
+
+                <div class="content-header">
+
+                    <div class="search-wrap">
+                        <input type="text" id="patientSearchInput" class="search-input" placeholder="Search Name or ID" autocomplete="off">
+
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+
+                    <div class="content-header-actions">
+
+                        <button class="btn-download-list" id="downloadPatientListBtn" type="button">
+                            <span class="icon icon--downloadlist" aria-hidden="true"></span>
+                            Download List
+                        </button>
+
+                        <button class="btn-register" id="openRegisterBtn" type="button">+ Register Patient</button>
+
+                    </div>
+                </div>
+
+                <div class="patient-sync-status" id="patientSyncStatus" role="status" aria-live="polite" hidden></div>
+
+                <div class="patient-list" id="patientList">
+                    <!-- Patient cards injected here by JS (one page at a time) -->
+                </div>
+
+                <div class="patient-list-empty" id="patientListEmpty" hidden>
+                    <p class="patient-list-empty__title">No patients registered yet</p>
+                    <p class="patient-list-empty__message">Use <strong>+ Register Patient</strong> to add the first patient.</p>
+                </div>
+
+                <div class="patient-pagination" id="patientPagination" hidden>
+                    <p class="patient-pagination__summary" id="patientPaginationSummary"></p>
+
+                    <nav class="patient-pagination__pages" id="patientPaginationPages" aria-label="Patient list pages"></nav>
+
+                    <label class="patient-pagination__size">
+                        Show
+                        <select id="patientPageSizeSelect" aria-label="Patients per page">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                        </select>
+                        per page
+                    </label>
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- ===========================
+         MEDICAL CERTIFICATE MODAL
+    =========================== -->
+    <div class="modal-overlay" id="medCertOverlay">
+        <div class="modal-box modal-box--medcert" id="medCertModal">
+
+            <div class="medcert-paper" id="medCertPrintArea">
+
+                <div class="medcert-header">
+                    <img src="images/logo.png" alt="Accucheck logo" class="medcert-logo">
+                    <div class="medcert-header-text">
+                        <p class="medcert-clinic-name">ACCUCHECK DIAGNOSTIC CLINIC</p>
+                        <p class="medcert-clinic-line">#41 Gen. Trias St, Brgy. Bagumbayan, General Trias City, Cavite</p>
+                        <p class="medcert-clinic-line">Tel. No. 046-4377880 / Mobile No. 09257814492</p>
+                    </div>
+                </div>
+
+                <h2 class="medcert-title">MEDICAL CERTIFICATE</h2>
+
+                                <p class="medcert-body">
+                    To whom it may concern,
+                </p>
+
+                <p class="medcert-body medcert-body--indented">
+                    This is to certify that Mr. / Ms. / Mrs.
+                    <strong id="medCertName">&nbsp;</strong>,
+                    <strong id="medCertAge">&nbsp;</strong> years old,
+                    sought consultation on
+                    <strong id="medCertDate">&nbsp;</strong>
+                    due to
+                    <span class="medcert-blank medcert-blank--inline">&nbsp;</span>.
+                </p>
+
+                <p class="medcert-field">
+                    <span class="medcert-field-label">Diagnosis:</span>
+                    <span class="medcert-blank medcert-blank--full">&nbsp;</span>
+                </p>
+
+                <div class="medcert-field medcert-field--recommendation">
+                    <div class="medcert-recommendation-first-line">
+                        <span class="medcert-field-label">Recommendation:</span>
+                        <span class="medcert-blank medcert-blank--full">&nbsp;</span>
+                    </div>
+
+                    <div class="medcert-recommendation-lines" aria-label="Recommendation writing area">
+                        <span class="medcert-recommendation-line">&nbsp;</span>
+                        <span class="medcert-recommendation-line">&nbsp;</span>
+                    </div>
+                </div>
+
+                <div class="medcert-signature">
+
+                    <div
+                        class="medcert-signature-line"
+                        aria-hidden="true"
+                    ></div>
+
+                    <p class="medcert-doctor-name">
+                        Angelita San Gabriel-Soberano, M.D.
+                    </p>
+
+                    <p class="medcert-doctor-detail">
+                        Internal Medicine
+                    </p>
+
+                    <p class="medcert-doctor-detail">
+                        License No. 73885
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="medcert-actions">
+                <button type="button" class="medcert-btn medcert-btn--cancel" id="cancelMedCertBtn">
+                    <img src="images/closeico.png" alt="" class="medcert-btn__icon">
+                    Cancel
+                </button>
+                <button type="button" class="medcert-btn medcert-btn--print" id="printMedCertBtn">
+                    <img src="images/printico.png" alt="" class="medcert-btn__icon">
+                    Print Document
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         CP CLEARANCE PREVIEW MODAL
+         Non-host workstations only
+    =========================== -->
+    <div class="modal-overlay cp-clearance-overlay" id="cpClearanceOverlay" aria-hidden="true">
+        <div class="modal-box modal-box--cp-clearance" id="cpClearanceModal">
+
+            <div class="cp-clearance-paper" id="cpClearancePrintArea">
+
+                <div class="cp-clearance-header">
+                    <img src="images/logo.png" alt="Accucheck logo" class="cp-clearance-logo">
+                    <div class="cp-clearance-header-text">
+                        <p class="cp-clearance-clinic-name">ACCUCHECK DIAGNOSTIC CLINIC</p>
+                        <p class="cp-clearance-clinic-line">41 General Trias Street, Barangay Bagumbayan, General Trias City, Cavite</p>
+                        <p class="cp-clearance-clinic-line">Tel. No. 046-4377880 / Mobile No. 09257814492</p>
+                    </div>
+                </div>
+
+                <h2 class="cp-clearance-title">CARDIOPULMONARY CLEARANCE</h2>
+
+                <section class="cp-clearance-identification">
+                    <div class="cp-clearance-row cp-clearance-row--name-age">
+                        <div class="cp-clearance-field cp-clearance-field--grow">
+                            <span class="cp-clearance-label">NAME:</span>
+                            <span class="cp-clearance-value-line" id="cpClearanceName">&nbsp;</span>
+                        </div>
+                        <div class="cp-clearance-field cp-clearance-field--age">
+                            <span class="cp-clearance-label">AGE:</span>
+                            <span class="cp-clearance-value-line" id="cpClearanceAge">&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="cp-clearance-row">
+                        <div class="cp-clearance-field cp-clearance-field--sex">
+                            <span class="cp-clearance-label">SEX:</span>
+                            <span class="cp-clearance-value-line" id="cpClearanceSex">&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="cp-clearance-row">
+                        <div class="cp-clearance-field cp-clearance-field--medium">
+                            <span class="cp-clearance-label">REFERRED BY:</span>
+                            <span class="cp-clearance-write-line">&nbsp;</span>
+                        </div>
+                    </div>
+
+                    <div class="cp-clearance-row cp-clearance-row--procedure">
+                        <div class="cp-clearance-field cp-clearance-field--grow">
+                            <span class="cp-clearance-label">SURGICAL PROCEDURE:</span>
+                            <span class="cp-clearance-write-line">&nbsp;</span>
+                        </div>
+                        <div class="cp-clearance-field cp-clearance-field--anesthesia">
+                            <span class="cp-clearance-label">ANESTHESIA:</span>
+                            <span class="cp-clearance-write-line">&nbsp;</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--present-problem">
+                    <h3 class="cp-clearance-section-title">PRESENT MEDICAL PROBLEM/S:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--problem"></div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--physical">
+                    <h3 class="cp-clearance-section-title">PHYSICAL EXAMINATION FINDINGS:</h3>
+
+                    <div class="cp-clearance-vitals-line">
+                        <span class="cp-clearance-label">BP:</span><span class="cp-clearance-short-line">&nbsp;</span>
+                        <span class="cp-clearance-label">CR:</span><span class="cp-clearance-short-line">&nbsp;</span>
+                        <span class="cp-clearance-label">RR:</span><span class="cp-clearance-short-line">&nbsp;</span>
+                        <span class="cp-clearance-label">Temp:</span><span class="cp-clearance-short-line">&nbsp;</span>
+                    </div>
+
+                    <div class="cp-clearance-exam-item cp-clearance-exam-item--heent">
+                        <span class="cp-clearance-label">HEENT:</span>
+                        <div class="cp-clearance-writing-space cp-clearance-writing-space--small"></div>
+                    </div>
+
+                    <div class="cp-clearance-exam-item">
+                        <span class="cp-clearance-label">Chest &amp; Lungs:</span>
+                        <div class="cp-clearance-writing-space cp-clearance-writing-space--small"></div>
+                    </div>
+
+                    <div class="cp-clearance-exam-item">
+                        <span class="cp-clearance-label">Heart:</span>
+                        <div class="cp-clearance-writing-space cp-clearance-writing-space--small"></div>
+                    </div>
+
+                    <div class="cp-clearance-exam-item">
+                        <span class="cp-clearance-label">Abdomen:</span>
+                        <div class="cp-clearance-writing-space cp-clearance-writing-space--small"></div>
+                    </div>
+
+                    <div class="cp-clearance-exam-item">
+                        <span class="cp-clearance-label">Extremities:</span>
+                        <div class="cp-clearance-writing-space cp-clearance-writing-space--small"></div>
+                    </div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--laboratory cp-clearance-section--expanded">
+                    <h3 class="cp-clearance-section-title">LABORATORY EXAMINATION &amp; ANCILLARY PROCEDURES:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--medium"></div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--expanded">
+                    <h3 class="cp-clearance-section-title">PAST MEDICAL HISTORY:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--medium"></div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--expanded">
+                    <h3 class="cp-clearance-section-title">FAMILY HISTORY:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--medium"></div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--expanded">
+                    <h3 class="cp-clearance-section-title">DIAGNOSIS:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--medium"></div>
+                </section>
+
+                <section class="cp-clearance-section cp-clearance-section--plans cp-clearance-section--expanded">
+                    <h3 class="cp-clearance-section-title">PLANS &amp; RECOMMENDATIONS:</h3>
+                    <div class="cp-clearance-writing-space cp-clearance-writing-space--plans"></div>
+                </section>
+
+                <footer class="cp-clearance-footer">
+                    <div class="cp-clearance-clearance-line">
+                        <span class="cp-clearance-label">CP CLEARANCE BY:</span>
+                        <span class="cp-clearance-signature-line">&nbsp;</span>
+                        <span class="cp-clearance-label">M.D.</span>
+                    </div>
+
+                    <div class="cp-clearance-date-line">
+                        <span class="cp-clearance-label">DATE:</span>
+                        <span class="cp-clearance-footer-write-line">&nbsp;</span>
+                    </div>
+                </footer>
+
+            </div>
+
+            <div class="cp-clearance-actions">
+                <button type="button" class="cp-clearance-btn cp-clearance-btn--cancel" id="cancelCpClearanceBtn">
+                    <img src="images/closeico.png" alt="" class="cp-clearance-btn__icon">
+                    Cancel
+                </button>
+
+                <button type="button" class="cp-clearance-btn cp-clearance-btn--print" id="printCpClearanceBtn">
+                    <img src="images/printico.png" alt="" class="cp-clearance-btn__icon">
+                    Print Document
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         REGISTER PATIENT MODAL
+    =========================== -->
+    <div class="modal-overlay" id="registerOverlay">
+        <div class="modal-box" id="registerModal">
+
+            <button class="modal-close" id="closeRegisterBtn" type="button" aria-label="Close">
+                <img src="images/closeico.png" alt="Close">
+            </button>
+
+          <h2 class="modal-title">Register Patient</h2>
+
+            <div class="avatar-section">
+                <div class="avatar-circle" id="avatarCircle">
+                    <img id="avatarPreview" class="avatar-preview" hidden alt="Patient photo">
+                    <span class="avatar-placeholder" id="avatarPlaceholder">+</span>
+
+                    <button type="button" class="avatar-remove" id="avatarRemoveBtn" hidden aria-label="Remove photo">
+                        <img src="images/closeico.png" alt="">
+                    </button>
+                </div>
+
+                <div class="avatar-buttons">
+                    <button type="button" class="avatar-btn" id="cameraBtn">
+                        <span class="icon icon--camera"></span>
+                        Camera
+                    </button>
+                    <button type="button" class="avatar-btn" id="uploadBtn">
+                        <span class="icon icon--upload"></span>
+                        Upload
+                    </button>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+
+                <canvas id="avatarCanvas" hidden></canvas>
+            </div>
+
+            <form class="modal-form two-col patient-information-form" id="registerForm" novalidate>
+
+                <div class="field">
+                    <label for="patientId">Patient ID</label>
+                    <input
+                        type="text"
+                        id="patientId"
+                        name="patientId"
+                        readonly
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="fullName">
+                        Full Name <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Dela Cruz, Juan D."
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="birthday">
+                        Birthday <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="birthday"
+                        name="birthday"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="sex">
+                        Sex <span class="required-mark">*</span>
+                    </label>
+
+                    <select
+                        id="sex"
+                        name="sex"
+                        class="theme-select"
+                        required
+                    >
+                        <option value="" disabled selected>Select sex</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="contact">
+                        Contact Number <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contact"
+                        name="contact"
+                        placeholder="09XX XXX XXXX"
+                        required
+                    >
+                </div>
+
+                <div class="field field--full">
+                    <label for="address">
+                        Address <span class="required-mark">*</span>
+                    </label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="2"
+                        placeholder="Complete residential address"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-section-heading field--full">
+                    <h3>Medical Information</h3>
+                    <p>Optional information that may help during consultation.</p>
+                </div>
+
+                <div class="field field--full">
+                    <label for="allergies">
+                        Allergies
+                        <span class="optional-mark">(Optional)</span>
+                    </label>
+
+                    <textarea
+                        id="allergies"
+                        name="allergies"
+                        rows="2"
+                        placeholder="Any known allergies"
+                    ></textarea>
+                </div>
+
+                <div class="field field--full">
+                    <label for="existingConditions">
+                        Existing Conditions
+                        <span class="optional-mark">(Optional)</span>
+                    </label>
+
+                    <textarea
+                        id="existingConditions"
+                        name="existingConditions"
+                        rows="2"
+                        placeholder="E.g. Hypertension, Diabetes"
+                    ></textarea>
+                </div>
+
+                <div class="field field--full">
+                    <label for="familyHistory">
+                        Family History
+                        <span class="optional-mark">(Optional)</span>
+                    </label>
+
+                    <p class="field-description">
+                        Hereditary diseases or chronic illnesses in immediate family members.
+                    </p>
+
+                    <textarea
+                        id="familyHistory"
+                        name="familyHistory"
+                        rows="3"
+                        placeholder="E.g. Father has hypertension, mother has diabetes"
+                    ></textarea>
+                </div>
+
+                <div class="field field--full">
+                    <label for="pastMedicalHistory">
+                        Past Medical History
+                        <span class="optional-mark">(Optional)</span>
+                    </label>
+
+                    <p class="field-description">
+                        Previous illnesses, hospitalizations, surgeries, or significant medical events.
+                    </p>
+
+                    <textarea
+                        id="pastMedicalHistory"
+                        name="pastMedicalHistory"
+                        rows="3"
+                        placeholder="E.g. Appendectomy in 2015, hospitalized for pneumonia in 2020"
+                    ></textarea>
+                </div>
+
+                <fieldset class="social-history-fieldset field--full">
+
+                    <legend>
+                        Personal / Social History
+                        <span class="optional-mark">(Optional)</span>
+                    </legend>
+
+                    <p class="field-description">
+                        Lifestyle habits that may be relevant to health.
+                    </p>
+
+                    <div class="social-history-options">
+
+                        <label class="social-history-option">
+                            <input
+                                type="checkbox"
+                                id="isSmoker"
+                                name="isSmoker"
+                            >
+
+                            <span>Smoker</span>
+                        </label>
+
+                        <label class="social-history-option">
+                            <input
+                                type="checkbox"
+                                id="drinksAlcohol"
+                                name="drinksAlcohol"
+                            >
+
+                            <span>Alcoholic beverage drinker</span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <div class="field field--full">
+                    <button type="submit" class="btn-primary">
+                        Register Patient
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         CAMERA CAPTURE MODAL
+    =========================== -->
+    <div class="modal-overlay" id="cameraOverlay">
+        <div class="modal-box modal-box--camera" id="cameraModal">
+
+            <h2 class="modal-title">Take Photo</h2>
+
+            <div class="camera-preview-wrap">
+                <video id="avatarVideo" class="camera-video" autoplay playsinline></video>
+            </div>
+
+            <div class="avatar-buttons">
+                <button type="button" class="avatar-btn avatar-btn--primary" id="captureBtn">Capture</button>
+                <button type="button" class="avatar-btn" id="cancelCameraBtn">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         VIEW PATIENT MODAL
+    =========================== -->
+    <div class="modal-overlay" id="viewOverlay">
+        <div class="modal-box modal-box--profile" id="viewModal">
+
+            <div class="profile-toolbar">
+
+                <div
+                    class="profile-actions"
+                    role="group"
+                    aria-label="Patient profile actions"
+                >
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--edit"
+                        id="editProfileBtn"
+                    >
+                        <span
+                            class="icon icon--edit"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Edit
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--medcert"
+                        id="medCertBtn"
+                    >
+                        <span
+                            class="icon icon--print"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Med. Certificate
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--medrecord"
+                        id="downloadMedicalRecordBtn"
+                    >
+                        <span
+                            class="icon icon--laboratory"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Download Record
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--queue"
+                        id="addToQueueBtn"
+                    >
+                        <span
+                            class="icon icon--addqueue"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Add to Queue
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--schedule"
+                        id="scheduleBtn"
+                    >
+                        <span
+                            class="icon icon--schedule"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Schedule
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--reading host-only-lab-reading"
+                        id="openLabReadingUploadBtn"
+                        hidden
+                     style="display:none !important;">
+                        <span
+                            class="icon icon--laboratory-reading"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            Lab Reading
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="profile-action-btn profile-action-btn--cp-clearance non-host-only-cp-clearance"
+                        id="cpClearanceBtn"
+                        hidden
+                    >
+                        <span
+                            class="icon icon--cp-clearance"
+                            aria-hidden="true"
+                        ></span>
+
+                        <span class="profile-action-btn__label">
+                            CP Clearance
+                        </span>
+                    </button>
+
+                </div>
+
+                <button
+                    class="modal-close"
+                    id="closeViewBtn"
+                    type="button"
+                    aria-label="Close patient profile"
+                >
+                    <img
+                        src="images/closeico.png"
+                        alt=""
+                    >
+                </button>
+
+            </div>
+
+            <div class="profile-layout">
+
+                <!-- LEFT COLUMN: basic information and medical alerts -->
+                <div class="profile-left-column">
+
+                    <div class="profile-card">
+
+                        <div class="profile-header">
+                            <button
+                                type="button"
+                                class="avatar-circle avatar-circle--profile avatar-circle--clickable"
+                                id="viewAvatarTrigger"
+                                aria-label="View larger patient photo"
+                            >
+                                <img id="viewAvatar" class="avatar-preview" hidden alt="Patient photo">
+                                <span class="avatar-placeholder" id="viewAvatarPlaceholder">?</span>
+                            </button>
+
+                            <h2 class="profile-name" id="viewName"></h2>
+                            <p class="profile-id" id="viewId"></p>
+                        </div>
+
+                        <div class="profile-meta">
+
+                            <div class="profile-meta-row">
+                                <span class="icon icon--birthday"></span>
+
+                                <div class="profile-meta-text">
+                                    <span class="profile-meta-title" id="viewAge"></span>
+                                    <span class="profile-meta-subtitle" id="viewBirthday"></span>
+                                </div>
+                            </div>
+
+                            <div class="profile-meta-row">
+                                <span class="icon" id="viewSexIcon" aria-hidden="true"></span>
+                                <span id="viewSex"></span>
+                            </div>
+
+                            <div class="profile-meta-row">
+                                <span class="icon icon--contact"></span>
+                                <span id="viewContact"></span>
+                            </div>
+
+                            <div class="profile-meta-row profile-meta-row--address">
+
+                                <span
+                                    class="icon icon--location"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <div class="profile-meta-text">
+                                    <span
+                                        class="profile-meta-title profile-meta-title--address"
+                                        id="viewAddress"
+                                    >
+                                        No address recorded
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <!-- Last Check-Up: reflects the date the doctor last
+                                 clicked "Check" to complete a consultation for
+                                 this patient. Updated automatically from queue.html. -->
+                            <div class="profile-meta-row profile-meta-row--checkup">
+
+                                <span
+                                    class="icon icon--lastcheckup"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <div class="profile-meta-text">
+                                    <span class="profile-meta-subtitle">
+                                        Last Check-Up
+                                    </span>
+
+                                    <span
+                                        class="profile-meta-title"
+                                        id="viewLastCheckup"
+                                    >
+                                        No check-up recorded yet
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <section
+                        class="medical-information-card"
+                        aria-labelledby="medicalInformationTitle"
+                    >
+
+                        <div class="medical-information-card__header">
+
+                            <span
+                                class="medical-information-card__warning"
+                                aria-hidden="true"
+                            >
+                                ⚠
+                            </span>
+
+                            <h3
+                                class="medical-information-card__title"
+                                id="medicalInformationTitle"
+                            >
+                                Medical Alerts
+                            </h3>
+
+                        </div>
+
+                        <div class="medical-information-card__body">
+
+                            <div class="medical-information-item">
+                                <h4>Allergies</h4>
+                                <p id="viewAllergies">None reported</p>
+                            </div>
+
+                            <div class="medical-information-item">
+                                <h4>Existing Conditions</h4>
+                                <p id="viewExistingConditions">None reported</p>
+                            </div>
+
+                            <div class="medical-information-item">
+                                <h4>Family History</h4>
+                                <p id="viewFamilyHistory">None reported</p>
+                            </div>
+
+                            <div class="medical-information-item">
+                                <h4>Past Medical History</h4>
+                                <p id="viewPastMedicalHistory">None reported</p>
+                            </div>
+
+                            <div class="medical-information-item">
+                                <h4>Personal / Social History</h4>
+
+                                <div
+                                    class="social-history-display"
+                                    id="viewSocialHistory"
+                                >
+                                    None reported
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- RIGHT COLUMN: laboratory records -->
+                <div class="profile-details">
+
+                    <section
+                        class="consultation-history-card"
+                        aria-labelledby="consultationHistoryTitle"
+                    >
+                        <div class="consultation-history-card__header">
+                            <div class="consultation-history-card__icon-wrap" aria-hidden="true">
+                                <img src="images/consultico.png" alt="" class="consultation-history-card__icon">
+                            </div>
+
+                            <div class="consultation-history-card__heading">
+                                <h3 class="consultation-history-card__title" id="consultationHistoryTitle">
+                                    Consultation History
+                                </h3>
+                                <p class="consultation-history-card__subtitle">
+                                    Previous completed consultations and recorded details
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="consultation-history-card__body">
+                            <div id="consultationHistoryList" class="consultation-history-list"></div>
+
+                            <div id="consultationHistoryEmpty" class="consultation-history-empty">
+                                <img src="images/consultico.png" alt="" class="consultation-history-empty__icon">
+                                <p class="consultation-history-empty__title">
+                                    No consultation history yet
+                                </p>
+                                <p class="consultation-history-empty__message">
+                                    Completed consultations for this patient will appear here.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section
+                        class="laboratory-results-card"
+                        aria-labelledby="laboratoryResultsTitle"
+                    >
+
+                        <div class="laboratory-results-card__header">
+
+                            <div
+                                class="laboratory-results-card__icon-wrap"
+                                aria-hidden="true"
+                            >
+                                <span class="icon icon--laboratory"></span>
+                            </div>
+
+                            <div class="laboratory-results-card__heading">
+
+                                <h3
+                                    class="laboratory-results-card__title"
+                                    id="laboratoryResultsTitle"
+                                >
+                                    Laboratory Results
+                                </h3>
+
+                                <p class="laboratory-results-card__subtitle">
+                                    Patient diagnostic and laboratory records
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="laboratory-results-card__body">
+
+                            <div
+                                class="laboratory-results-list"
+                                id="laboratoryResultsList"
+                            ></div>
+
+                            <div
+                                class="laboratory-results-empty"
+                                id="laboratoryResultsEmpty"
+                            >
+
+                                <span
+                                    class="icon icon--laboratory laboratory-results-empty__icon"
+                                    aria-hidden="true"
+                                ></span>
+
+                                <p class="laboratory-results-empty__title">
+                                    No laboratory results yet
+                                </p>
+
+                                <p class="laboratory-results-empty__message">
+                                    Laboratory results added for this patient will appear here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+                    <section
+                        class="profile-reading-card"
+                        aria-labelledby="profileReadingTitle"
+                    >
+                        <div class="profile-reading-card__header">
+                            <div class="profile-reading-card__icon-wrap" aria-hidden="true">
+                                <span class="icon icon--laboratory-reading"></span>
+                            </div>
+
+                            <div class="profile-reading-card__heading">
+                                <h3 class="profile-reading-card__title" id="profileReadingTitle">
+                                    Laboratory Reading
+                                </h3>
+                                <p class="profile-reading-card__subtitle">
+                                    Files submitted for the doctor’s review and findings
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="profile-reading-card__body">
+                            <div id="profileLabReadingList" class="profile-reading-list">
+                                <div class="profile-reading-empty">
+                                    <span
+                                        class="icon icon--laboratory-reading profile-reading-empty__icon"
+                                        aria-hidden="true"
+                                    ></span>
+
+                                    <p class="profile-reading-empty__title">
+                                        No laboratory reading yet
+                                    </p>
+
+                                    <p class="profile-reading-empty__message">
+                                        Laboratory readings added for this patient will appear here.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         EDIT PATIENT MODAL
+    =========================== -->
+                            <div class="modal-overlay" id="editOverlay">
+                                <div class="modal-box" id="editModal">
+
+                                    <button class="modal-close" id="closeEditBtn" type="button" aria-label="Close">
+                                        <img src="images/closeico.png" alt="Close">
+                                    </button>
+
+                                    <h2 class="modal-title">Edit Patient</h2>
+
+                                    <div class="avatar-section">
+                                        <div class="avatar-circle" id="editAvatarCircle">
+                                            <img id="editAvatarPreview" class="avatar-preview" hidden alt="Patient photo">
+                                            <span class="avatar-placeholder" id="editAvatarPlaceholder">+</span>
+
+                                            <button type="button" class="avatar-remove" id="editAvatarRemoveBtn" hidden aria-label="Remove photo">
+                                                <img src="images/closeico.png" alt="">
+                                            </button>
+                                        </div>
+
+                                        <div class="avatar-buttons">
+                                            <button type="button" class="avatar-btn" id="editCameraBtn">
+                                                <span class="icon icon--camera"></span>
+                                                Camera
+                                            </button>
+                                            <button type="button" class="avatar-btn" id="editUploadBtn">
+                                                <span class="icon icon--upload"></span>
+                                                Upload
+                                            </button>
+                                            <input type="file" id="editFileInput" accept="image/*" hidden>
+                                        </div>
+                                    </div>
+
+                                    <form class="modal-form two-col patient-information-form" id="editForm" novalidate>
+
+                                        <div class="field">
+                                            <label for="editPatientId">Patient ID</label>
+
+                                            <input
+                                                type="text"
+                                                id="editPatientId"
+                                                name="editPatientId"
+                                                readonly
+                                            >
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="editFullName">
+                                                Full Name <span class="required-mark">*</span>
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="editFullName"
+                                                name="editFullName"
+                                                placeholder="Dela Cruz, Juan D."
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="editBirthday">
+                                                Birthday <span class="required-mark">*</span>
+                                            </label>
+
+                                            <input
+                                                type="date"
+                                                id="editBirthday"
+                                                name="editBirthday"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="editSex">
+                                                Sex <span class="required-mark">*</span>
+                                            </label>
+
+                                            <select
+                                                id="editSex"
+                                                name="editSex"
+                                                class="theme-select"
+                                                required
+                                            >
+                                                <option value="" disabled>Select sex</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="editContact">
+                                                Contact Number <span class="required-mark">*</span>
+                                            </label>
+
+                                            <input
+                                                type="tel"
+                                                id="editContact"
+                                                name="editContact"
+                                                placeholder="09XX XXX XXXX"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="field field--full">
+                                            <label for="editAddress">
+                                                Address <span class="required-mark">*</span>
+                                            </label>
+
+                                            <textarea
+                                                id="editAddress"
+                                                name="editAddress"
+                                                rows="2"
+                                                placeholder="Complete residential address"
+                                                required
+                                            ></textarea>
+                                        </div>
+
+                                        <div class="form-section-heading field--full">
+                                            <h3>Medical Information</h3>
+                                            <p>Optional information that may help during consultation.</p>
+                                        </div>
+
+                                        <div class="field field--full">
+                                            <label for="editAllergies">
+                                                Allergies
+                                                <span class="optional-mark">(Optional)</span>
+                                            </label>
+
+                                            <textarea
+                                                id="editAllergies"
+                                                name="editAllergies"
+                                                rows="2"
+                                                placeholder="Any known allergies"
+                                            ></textarea>
+                                        </div>
+
+                                        <div class="field field--full">
+                                            <label for="editExistingConditions">
+                                                Existing Conditions
+                                                <span class="optional-mark">(Optional)</span>
+                                            </label>
+
+                                            <textarea
+                                                id="editExistingConditions"
+                                                name="editExistingConditions"
+                                                rows="2"
+                                                placeholder="E.g. Hypertension, Diabetes"
+                                            ></textarea>
+                                        </div>
+
+                                        <div class="field field--full">
+                                            <label for="editFamilyHistory">
+                                                Family History
+                                                <span class="optional-mark">(Optional)</span>
+                                            </label>
+
+                                            <p class="field-description">
+                                                Hereditary diseases or chronic illnesses in immediate family members.
+                                            </p>
+
+                                            <textarea
+                                                id="editFamilyHistory"
+                                                name="editFamilyHistory"
+                                                rows="3"
+                                                placeholder="E.g. Father has hypertension, mother has diabetes"
+                                            ></textarea>
+                                        </div>
+
+                                        <div class="field field--full">
+                                            <label for="editPastMedicalHistory">
+                                                Past Medical History
+                                                <span class="optional-mark">(Optional)</span>
+                                            </label>
+
+                                            <p class="field-description">
+                                                Previous illnesses, hospitalizations, surgeries, or significant medical events.
+                                            </p>
+
+                                            <textarea
+                                                id="editPastMedicalHistory"
+                                                name="editPastMedicalHistory"
+                                                rows="3"
+                                                placeholder="E.g. Appendectomy in 2015, hospitalized for pneumonia in 2020"
+                                            ></textarea>
+                                        </div>
+
+                                        <fieldset class="social-history-fieldset field--full">
+
+                                            <legend>
+                                                Personal / Social History
+                                                <span class="optional-mark">(Optional)</span>
+                                            </legend>
+
+                                            <p class="field-description">
+                                                Lifestyle habits that may be relevant to health.
+                                            </p>
+
+                                            <div class="social-history-options">
+
+                                                <label class="social-history-option">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="editIsSmoker"
+                                                        name="editIsSmoker"
+                                                    >
+
+                                                    <span>Smoker</span>
+                                                </label>
+
+                                                <label class="social-history-option">
+                                                    <input
+                                                        type="checkbox"
+                                                        id="editDrinksAlcohol"
+                                                        name="editDrinksAlcohol"
+                                                    >
+
+                                                    <span>Alcoholic beverage drinker</span>
+                                                </label>
+
+                                            </div>
+
+                                        </fieldset>
+
+                                        <div class="field field--full">
+                                            <button type="submit" class="btn-primary">
+                                                Save Profile
+                                            </button>
+                                        </div>
+
+                                    </form>
+
+                                </div>
+                            </div>
+
+    <!-- ===========================
+         EDIT CONFIRMATION MODAL
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="editConfirmOverlay"
+    >
+        <div
+            class="modal-box modal-box--confirmation"
+            id="editConfirmModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="editConfirmTitle"
+            aria-describedby="editConfirmMessage"
+        >
+
+            <div
+                class="confirmation-icon"
+                aria-hidden="true"
+            >
+                <span class="confirmation-icon__mark">?</span>
+            </div>
+
+            <h2
+                class="confirmation-title"
+                id="editConfirmTitle"
+            >
+                Save Profile Changes?
+            </h2>
+
+            <p
+                class="confirmation-message"
+                id="editConfirmMessage"
+            >
+                Are you sure you want to save the changes made to this patient profile?
+            </p>
+
+            <div class="confirmation-actions">
+
+                <button
+                    type="button"
+                    class="confirmation-btn confirmation-btn--cancel"
+                    id="cancelEditConfirmBtn"
+                >
+                    No, Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="confirmation-btn confirmation-btn--confirm"
+                    id="confirmEditSaveBtn"
+                >
+                    Yes, Save Changes
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+     DELETE PATIENT CONFIRMATION
+=========================== -->
+<div
+    class="modal-overlay"
+    id="deletePatientConfirmOverlay"
+>
+    <div
+        class="modal-box modal-box--confirmation modal-box--confirmation-delete"
+        id="deletePatientConfirmModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="deletePatientConfirmTitle"
+        aria-describedby="deletePatientConfirmMessage"
+    >
+
+        <div
+            class="confirmation-icon confirmation-icon--delete"
+            aria-hidden="true"
+        >
+            <span
+                class="icon icon--delete confirmation-delete-icon"
+            ></span>
+        </div>
+
+        <h2
+            class="confirmation-title confirmation-title--delete"
+            id="deletePatientConfirmTitle"
+        >
+            Delete Patient Profile?
+        </h2>
+
+        <p
+            class="confirmation-message"
+            id="deletePatientConfirmMessage"
+        >
+            Are you sure you want to permanently delete this patient profile?
+        </p>
+
+        <p
+            class="confirmation-patient-name"
+            id="deletePatientConfirmName"
+        ></p>
+
+        <p class="confirmation-warning">
+            This will also remove the patient from the queue and delete their stored laboratory records.
+        </p>
+
+        <div class="confirmation-actions">
+
+            <button
+                type="button"
+                class="confirmation-btn confirmation-btn--cancel"
+                id="cancelDeletePatientBtn"
+            >
+                No, Cancel
+            </button>
+
+            <button
+                type="button"
+                class="confirmation-btn confirmation-btn--delete"
+                id="confirmDeletePatientBtn"
+            >
+                Yes, Delete Patient
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+    <!-- ===========================
+         DELETE LABORATORY RESULT CONFIRMATION
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="deleteLabConfirmOverlay"
+    >
+        <div
+            class="modal-box modal-box--confirmation modal-box--confirmation-delete"
+            id="deleteLabConfirmModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deleteLabConfirmTitle"
+            aria-describedby="deleteLabConfirmMessage"
+        >
+
+            <div class="confirmation-icon confirmation-icon--delete" aria-hidden="true">
+                <span class="icon icon--delete confirmation-delete-icon"></span>
+            </div>
+
+            <h2 class="confirmation-title confirmation-title--delete" id="deleteLabConfirmTitle">
+                Delete Laboratory Result?
+            </h2>
+
+            <p class="confirmation-message" id="deleteLabConfirmMessage">
+                Are you sure you want to permanently delete this laboratory result?
+            </p>
+
+            <p class="confirmation-patient-name" id="deleteLabConfirmName"></p>
+
+            <p class="confirmation-warning">
+                This action cannot be undone. The stored PDF file will also be removed.
+            </p>
+
+            <div class="confirmation-actions">
+                <button type="button" class="confirmation-btn confirmation-btn--cancel" id="cancelDeleteLabBtn">
+                    No, Cancel
+                </button>
+                <button type="button" class="confirmation-btn confirmation-btn--delete" id="confirmDeleteLabBtn">
+                    Yes, Delete Result
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         DELETE LABORATORY READING CONFIRMATION
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="deleteLabReadingConfirmOverlay"
+    >
+        <div
+            class="modal-box modal-box--confirmation modal-box--confirmation-delete"
+            id="deleteLabReadingConfirmModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deleteLabReadingConfirmTitle"
+            aria-describedby="deleteLabReadingConfirmMessage"
+        >
+
+            <div class="confirmation-icon confirmation-icon--delete" aria-hidden="true">
+                <span class="icon icon--delete confirmation-delete-icon"></span>
+            </div>
+
+            <h2 class="confirmation-title confirmation-title--delete" id="deleteLabReadingConfirmTitle">
+                Delete Laboratory Reading?
+            </h2>
+
+            <p class="confirmation-message" id="deleteLabReadingConfirmMessage">
+                Are you sure you want to permanently delete this laboratory reading?
+            </p>
+
+            <p class="confirmation-patient-name" id="deleteLabReadingConfirmName"></p>
+
+            <p class="confirmation-warning">
+                This action cannot be undone. The stored PDF file will also be removed, and if it was today's reading it will also disappear from the Lab For Reading listing.
+            </p>
+
+            <div class="confirmation-actions">
+                <button type="button" class="confirmation-btn confirmation-btn--cancel" id="cancelDeleteLabReadingBtn">
+                    No, Cancel
+                </button>
+                <button type="button" class="confirmation-btn confirmation-btn--delete" id="confirmDeleteLabReadingBtn">
+                    Yes, Delete Reading
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+    <!-- ===========================
+         CONSULTATION HISTORY VIEWER
+    =========================== -->
+    <div class="consultation-record-overlay" id="consultationRecordOverlay" aria-hidden="true">
+        <section class="consultation-record-panel" role="dialog" aria-modal="true" aria-labelledby="consultationRecordTitle">
+            <div class="consultation-record-panel__header">
+                <div>
+                    <p class="consultation-record-panel__eyebrow">Patient Medical History</p>
+                    <h2 class="consultation-record-panel__title" id="consultationRecordTitle">Consultation Record</h2>
+                    <p class="consultation-record-panel__subtitle" id="consultationRecordSubtitle"></p>
+                </div>
+                <div class="consultation-record-panel__header-actions">
+                    <button type="button" class="consultation-record-print" id="printConsultationRxBtn">
+                        <span class="consultation-record-print__icon" aria-hidden="true"></span>
+                        <span>Print RX</span>
+                    </button>
+                    <button type="button" class="consultation-record-close" id="closeConsultationRecordBtn" aria-label="Close consultation record">
+                        <img src="images/closeico.png" alt="Close">
+                    </button>
+                </div>
+            </div>
+            <div class="consultation-record-panel__body" id="consultationRecordBody"></div>
+        </section>
+    </div>
+
+    <!-- ===========================
+         PRINT RX PREVIEW
+    =========================== -->
+    <div class="rx-preview-overlay" id="rxPreviewOverlay" aria-hidden="true">
+        <section class="rx-preview-panel" role="dialog" aria-modal="true" aria-labelledby="rxPreviewTitle">
+            <div class="rx-preview-panel__header">
+                <div>
+                    <p class="rx-preview-panel__eyebrow">Prescription Preview</p>
+                    <h2 class="rx-preview-panel__title" id="rxPreviewTitle">Print RX</h2>
+                </div>
+            </div>
+            <div class="rx-preview-panel__body" id="rxPreviewBody"></div>
+            <div class="rx-preview-panel__actions">
+                <button type="button" class="rx-preview-btn rx-preview-btn--cancel" id="cancelRxPreviewBtn">
+                    <img src="images/closeico.png" alt="">
+                    <span>Cancel</span>
+                </button>
+                <button type="button" class="rx-preview-btn rx-preview-btn--print" id="confirmPrintRxBtn">
+                    <span class="rx-preview-btn__print-icon" aria-hidden="true"></span>
+                    <span>Print RX</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===========================
+         DELETE CONSULTATION HISTORY CONFIRMATION
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="deleteConsultationHistoryConfirmOverlay"
+        aria-hidden="true"
+    >
+        <div
+            class="modal-box modal-box--confirmation modal-box--confirmation-delete"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deleteConsultationHistoryConfirmTitle"
+            aria-describedby="deleteConsultationHistoryConfirmMessage"
+        >
+            <div class="confirmation-icon confirmation-icon--delete" aria-hidden="true">
+                <span class="icon icon--delete confirmation-delete-icon"></span>
+            </div>
+
+            <h2 class="confirmation-title confirmation-title--delete" id="deleteConsultationHistoryConfirmTitle">
+                Delete Consultation History?
+            </h2>
+
+            <p class="confirmation-message" id="deleteConsultationHistoryConfirmMessage">
+                Are you sure you want to permanently remove this consultation from the patient's medical history?
+            </p>
+
+            <p class="confirmation-patient-name" id="deleteConsultationHistoryConfirmName"></p>
+
+            <p class="confirmation-warning">
+                This action cannot be undone.
+            </p>
+
+            <div class="confirmation-actions">
+                <button type="button" class="confirmation-btn confirmation-btn--cancel" id="cancelDeleteConsultationHistoryBtn">
+                    No, Cancel
+                </button>
+                <button type="button" class="confirmation-btn confirmation-btn--delete" id="confirmDeleteConsultationHistoryBtn">
+                    Yes, Delete History
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===========================
+     SCHEDULE APPOINTMENT MODAL
+=========================== -->
+<div class="modal-overlay" id="scheduleOverlay">
+
+    <div class="modal-box modal-box--schedule" id="scheduleModal">
+
+        <button
+            class="modal-close"
+            id="closeScheduleBtn"
+            type="button"
+            aria-label="Close schedule form"
+        >
+            <img src="images/closeico.png" alt="Close">
+        </button>
+
+        <h2 class="modal-title modal-title--left">
+            Schedule Appointment
+        </h2>
+
+        <p class="modal-subtitle" id="scheduleSubtitle">
+            Create an appointment for this patient.
+        </p>
+
+        <form id="scheduleForm" novalidate>
+
+            <div class="field field--full">
+
+                <label for="appointmentDate">
+                    Appointment Date
+                    <span class="required-mark">*</span>
+                </label>
+
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+            </div>
+
+            <div class="field field--full">
+
+                <label for="scheduleChiefComplaint">
+                    Chief Complaint
+                    <span class="required-mark">*</span>
+                </label>
+
+                <textarea
+                    id="scheduleChiefComplaint"
+                    placeholder="Brief reason for appointment"
+                    required
+                ></textarea>
+
+            </div>
+
+            <p class="section-label">
+                Vitals
+                <span class="optional-mark">(optional)</span>
+            </p>
+
+            <div class="vitals-grid">
+
+                <div class="field">
+
+                    <label for="scheduleWeight">
+                        Weight
+                    </label>
+
+                    <input
+                        type="text"
+                        id="scheduleWeight"
+                        placeholder="e.g. 65 kg"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="scheduleBP">
+                        Blood Pressure
+                    </label>
+
+                    <input
+                        type="text"
+                        id="scheduleBP"
+                        placeholder="e.g. 120/80"
+                        inputmode="numeric"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="schedulePulse">
+                        Pulse Rate
+                    </label>
+
+                    <input
+                        type="text"
+                        id="schedulePulse"
+                        placeholder="e.g. 72 bpm"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="scheduleTemp">
+                        Temperature
+                    </label>
+
+                    <input
+                        type="text"
+                        id="scheduleTemp"
+                        placeholder="e.g. 36.5 °C"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="queue-edit__section queue-edit__section--noheader">
+
+                <h3>
+                    <span
+                        class="icon icon--laboratory"
+                        aria-hidden="true"
+                    ></span>
+
+                    Laboratory Results
+                </h3>
+
+                <p
+                    class="queue-edit__empty queue-details-lab-empty"
+                    id="scheduleLabEmpty"
+                >
+                    No laboratory result uploaded for this appointment.
+                </p>
+
+                <div id="scheduleLabPending"></div>
+
+                <input
+                    type="file"
+                    id="scheduleLabInput"
+                    accept="image/*,application/pdf"
+                    multiple
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="queue-edit__lab-add-btn"
+                    id="scheduleAddLabBtn"
+                >
+                    + Add Laboratory File
+                </button>
+
+                <p
+                    class="queue-edit__status"
+                    id="scheduleStatusMessage"
+                    hidden
+                ></p>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary schedule-submit-btn"
+            >
+                Save Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+    <!-- ===========================
+         ADD TO QUEUE MODAL
+    =========================== -->
+    <div class="modal-overlay" id="queueOverlay">
+        <div class="modal-box modal-box--queue" id="queueModal">
+
+            <button class="modal-close" id="closeQueueBtn" type="button" aria-label="Close">
+                <img src="images/closeico.png" alt="Close">
+            </button>
+
+            <h2 class="modal-title modal-title--left">Add to Queue</h2>
+            <p class="modal-subtitle" id="queueSubtitle">Place patient in the waiting queue.</p>
+
+            <form id="queueForm" novalidate>
+
+                <div class="field field--full">
+                    <label for="chiefComplaint">Chief Complaint <span class="required-mark">*</span></label>
+                    <textarea id="chiefComplaint" placeholder="Brief reason for visit" required></textarea>
+                </div>
+
+                <p class="section-label">Vitals <span class="optional-mark">(optional)</span></p>
+
+                <div class="vitals-grid">
+                    <div class="field">
+                        <label for="vitalWeight">Weight</label>
+                        <input type="text" id="vitalWeight" placeholder="e.g. 65 kg">
+                    </div>
+                    <div class="field">
+                        <label for="vitalBP">Blood Pressure</label>
+                        <input type="text" id="vitalBP" placeholder="e.g. 100/80">
+                    </div>
+                    <div class="field">
+                        <label for="vitalPulse">Pulse Rate</label>
+                        <input type="text" id="vitalPulse" placeholder="e.g. 72 bpm">
+                    </div>
+                    <div class="field">
+                        <label for="vitalTemp">Temperature</label>
+                        <input type="text" id="vitalTemp" placeholder="e.g. 36.5 °C">
+                    </div>
+                </div>
+
+                <div class="queue-edit__section queue-edit__section--noheader">
+
+                    <h3><span class="icon icon--laboratory" aria-hidden="true"></span>Laboratory Results</h3>
+
+                    <div id="queueLabList"></div>
+                    <div id="queueLabPending"></div>
+
+                    <input type="file" id="labFileInput" accept="image/*,application/pdf" multiple hidden>
+
+                    <button type="button" class="queue-edit__lab-add-btn" id="attachLabBtn">
+                        + Add Laboratory File
+                    </button>
+
+                    <p class="queue-edit__status" id="labStatusMessage" hidden></p>
+
+                </div>
+
+                <button type="submit" class="btn-primary queue-submit-btn">Add to Queue</button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         REMOVE LABORATORY CONFIRMATION
+    =========================== -->
+    <div class="modal-overlay" id="removeCurrentLabOverlay" aria-hidden="true">
+        <div class="modal-box confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="removeCurrentLabTitle">
+            <h2 class="modal-title" id="removeCurrentLabTitle">REMOVE LABORATORY</h2>
+            <p class="confirmation-modal__message">Are you sure you want to remove this laboratory file?</p>
+            <div class="confirmation-modal__actions">
+                <button type="button" class="btn-secondary" id="cancelRemoveCurrentLabBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmRemoveCurrentLabBtn">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===========================
+     LABORATORY PDF VIEWER
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="labPdfOverlay"
+    >
+        <div
+            class="modal-box modal-box--lab-pdf"
+            id="labPdfModal"
+        >
+
+            <button
+                class="modal-close lab-pdf-close"
+                id="closeLabPdfBtn"
+                type="button"
+                aria-label="Close laboratory result"
+            >
+                <img
+                    src="images/closeico.png"
+                    alt=""
+                >
+            </button>
+
+            <div class="lab-pdf-header">
+
+                <div class="lab-pdf-header__icon">
+                    <span
+                        class="icon icon--laboratory"
+                        aria-hidden="true"
+                    ></span>
+                </div>
+
+                <div class="lab-pdf-header__text">
+
+                    <h2
+                        class="lab-pdf-title"
+                        id="labPdfTitle"
+                    >
+                        Laboratory Result
+                    </h2>
+
+                    <p class="lab-pdf-subtitle">
+                        PDF laboratory document
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="lab-pdf-viewer">
+
+                <iframe
+                    class="lab-pdf-frame"
+                    id="labPdfFrame"
+                    src="about:blank"
+                    title="Laboratory result PDF"
+                ></iframe>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+     LABORATORY READING PDF VIEWER
+     (pastel violet theme)
+    =========================== -->
+    <div
+        class="modal-overlay"
+        id="labReadingPdfOverlay"
+    >
+        <div
+            class="modal-box modal-box--lab-reading-pdf"
+            id="labReadingPdfModal"
+        >
+
+            <button
+                class="modal-close lab-reading-pdf-close"
+                id="closeLabReadingPdfBtn"
+                type="button"
+                aria-label="Close laboratory reading"
+            >
+                <img
+                    src="images/closeico.png"
+                    alt=""
+                >
+            </button>
+
+            <div class="lab-reading-pdf-header">
+
+                <div class="lab-reading-pdf-header__icon">
+                    <span
+                        class="icon icon--laboratory-reading"
+                        aria-hidden="true"
+                    ></span>
+                </div>
+
+                <div class="lab-reading-pdf-header__text">
+
+                    <h2
+                        class="lab-reading-pdf-title"
+                        id="labReadingPdfTitle"
+                    >
+                        Laboratory Reading
+                    </h2>
+
+                    <p class="lab-reading-pdf-subtitle">
+                        PDF laboratory document
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="lab-reading-pdf-viewer">
+
+                <iframe
+                    class="lab-reading-pdf-frame"
+                    id="labReadingPdfFrame"
+                    src="about:blank"
+                    title="Laboratory reading PDF"
+                ></iframe>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===========================
+         PATIENT AVATAR LIGHTBOX
+    =========================== -->
+    <div
+        class="modal-overlay avatar-lightbox-overlay"
+        id="avatarLightboxOverlay"
+    >
+        <div
+            class="avatar-lightbox-box"
+            id="avatarLightboxBox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Enlarged patient photo"
+        >
+            <button
+                class="modal-close avatar-lightbox-close"
+                id="closeAvatarLightboxBtn"
+                type="button"
+                aria-label="Close enlarged photo"
+            >
+                <img src="images/closeico.png" alt="">
+            </button>
+
+            <img
+                class="avatar-lightbox-image"
+                id="avatarLightboxImage"
+                src=""
+                alt="Enlarged patient photo"
+            >
+        </div>
+    </div>
+
+
+
+    <!-- ===========================
+         ACTIVE CONSULTATION PANEL
+    =========================== -->
+    <div class="consultation-overlay" id="consultationOverlay" aria-hidden="true">
+        <section class="consultation-panel" role="dialog" aria-modal="true" aria-labelledby="consultationTitle">
+            <header class="consultation-panel__header">
+                <div>
+                    <p class="consultation-panel__eyebrow">PATIENT CONSULTATION</p>
+                    <h2 class="consultation-panel__title" id="consultationTitle">Consultation in Progress</h2>
+                    <p class="consultation-panel__patient" id="consultationPatientName"></p>
+                </div>
+                <button type="button" class="consultation-panel__close" id="closeConsultationBtn" aria-label="Close consultation panel">
+                    <img src="images/closeico.png" alt="">
+                </button>
+            </header>
+
+            <div class="consultation-panel__body">
+                <div class="consultation-panel__placeholder">
+                    <img src="images/consultico.png" alt="" class="consultation-panel__icon">
+                    <h3>Consultation Workspace</h3>
+                    <p>The consultation form and medical tools can be added here in the next update.</p>
+                </div>
+            </div>
+
+            <footer class="consultation-panel__footer">
+                <p class="consultation-panel__message" id="consultationMessage" aria-live="polite"></p>
+                <button type="button" class="consultation-finish-btn" id="finishConsultationBtn">
+                    Finish Consultation
+                </button>
+            </footer>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/pdf-libs.js?v=1" data-libs="jspdf,pdflib"></script>
+    <script src="js/auth-guard.js?v=56"></script>
+    <script src="js/live-sync.js?v=2"></script>
+    <script src="js/script.js?v=25"></script>
+    <script src="js/patients.js?v=93"></script>
+    <script src="js/clinic-notifications.js?v=22"></script>
+    
+
+    <div class="modal-overlay" id="labReadingUploadOverlay" aria-hidden="true">
+      <div class="modal-box lab-reading-upload-modal">
+        <button class="modal-close" id="closeLabReadingUploadBtn" type="button"><img src="images/closeico.png" alt=""></button>
+
+        <div class="lab-reading-upload-header">
+            <span class="icon icon--laboratory lab-reading-upload-header__icon" aria-hidden="true"></span>
+            <div class="lab-reading-upload-header__text">
+                <h2 class="lab-reading-upload-header__title">LABORATORY RESULTS</h2>
+                <p id="labReadingPatientInfo" class="lab-reading-upload-header__subtitle"></p>
+            </div>
+        </div>
+
+        <div class="queue-edit__section queue-edit__section--noheader lab-reading-upload-section">
+
+            <p
+                class="queue-edit__empty queue-details-lab-empty lab-reading-empty"
+                id="labReadingEmptyMessage"
+            >
+                No laboratory result uploaded for this consultation.
+            </p>
+
+            <div id="labReadingPendingList" class="lab-reading-pending-list"></div>
+
+            <input
+                type="file"
+                id="labReadingFileInput"
+                accept="image/*,application/pdf"
+                multiple
+                hidden
+            >
+
+            <button
+                type="button"
+                class="queue-edit__lab-add-btn lab-reading-add-btn"
+                id="labReadingAddBtn"
+            >
+                + Add Laboratory File
+            </button>
+
+        </div>
+
+        <p id="labReadingUploadMessage"></p>
+        <div class="modal-actions"><button type="button" class="btn-secondary" id="cancelLabReadingUploadBtn">Cancel</button><button type="button" class="btn-primary" id="submitLabReadingUploadBtn">Upload</button></div>
+      </div>
+    </div>
+</body>
+</html>

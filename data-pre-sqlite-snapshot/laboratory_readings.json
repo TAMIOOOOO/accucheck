@@ -1,0 +1,15 @@
+[
+  {
+    "readingId": "READ-20260725-14F742",
+    "patientId": "ACPT-0765",
+    "patientName": "Lawrence",
+    "displayName": "Lawrence Laboratory Reading July 25, 2026.pdf",
+    "fileUrl": "/assets/laboratory_readings/ACPT-0765/Lawrence%20Laboratory%20Reading%20July%2025%2C%202026.pdf",
+    "originalFilename": "Lawrence Medical Record.pdf",
+    "uploadedAt": "2026-07-25T05:07:38.441735",
+    "status": "removed",
+    "doctorFindings": "",
+    "reviewedAt": null,
+    "removedAt": "2026-07-25T05:40:36.333372"
+  }
+]
